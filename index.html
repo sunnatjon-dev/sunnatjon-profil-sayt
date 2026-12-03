@@ -52,7 +52,7 @@
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- "?v=..." — versiya raqami: brauzer eski faylni xotirasidan olmasligi uchun.
        style.css yoki js/ fayllarini o'zgartirsangiz, bu raqamni yangilang (masalan, bugungi sana). -->
-  <link rel="stylesheet" href="style.css?v=20261203">
+  <link rel="stylesheet" href="style.css?v=20261203c">
 </head>
 <body>
 
@@ -137,6 +137,22 @@
       <p class="prose" data-en="Hi! I’m Sunnatjon, a 9th-grade student. I started programming in November 2026 and try to learn a little every day.">Salom! Men Sunnatjon, 9-sinf o‘quvchisiman. Dasturlashni 2026-yil noyabrida boshladim va har kuni ozgina bo‘lsa ham o‘rganishga harakat qilaman.</p>
       <p class="prose" data-en="I love football, physics, cars and music — you’ll see them in my projects too.">Futbol, fizika, mashinalar va musiqani yaxshi ko‘raman — loyihalarimda ham shular aks etadi.</p>
 
+      <!-- Shiorim — xohlasangiz o'z so'zlaringiz bilan almashtiring -->
+      <blockquote class="shior"><p data-en="“A little every day — but every day.”">“Har kuni ozgina — lekin har kuni.”</p></blockquote>
+
+      <ul class="qiziqish" aria-label="Qiziqishlarim" data-en-aria-label="My interests">
+        <li data-en="⚽ Football">⚽ Futbol</li>
+        <li data-en="🔭 Physics">🔭 Fizika</li>
+        <li data-en="🚗 Cars">🚗 Mashinalar</li>
+        <li data-en="🎧 Music">🎧 Musiqa</li>
+      </ul>
+
+      <!-- Dasturlashdagi kunlar: data-boshlangan — boshlagan sanam. Raqamni sayt har kuni o'zi hisoblaydi (js/asosiy.js) -->
+      <div class="kunlar" id="kunlar" data-boshlangan="2026-11-13">
+        <b class="display" id="kun-son">—</b>
+        <span><strong id="kun-matn">Dasturlashdagi kunlarim</strong><small data-en="since 13 Nov 2026 · updates itself every day">13.11.2026 dan beri · har kuni o‘zi yangilanadi</small></span>
+      </div>
+
       <div class="facts gh" aria-live="polite">
         <div><b class="display" id="gh-commits">—</b><small data-en="Commits">Commit</small></div>
         <div><b class="display" id="gh-repos">—</b><small data-en="Repos">Repo</small></div>
@@ -147,9 +163,21 @@
 
     <!-- 002 — Loyihalar -->
     <section class="panel c-7" id="loyihalar" aria-labelledby="h-loyihalar">
-      <header class="panel__head"><span class="idx">002</span><h2 id="h-loyihalar" data-en="Projects">Loyihalar</h2><span class="code" data-en="2 total">2 ta</span></header>
+      <header class="panel__head"><span class="idx">002</span><h2 id="h-loyihalar" data-en="Projects">Loyihalar</h2><span class="code" data-en="3 total">3 ta</span></header>
 
       <ol class="projects">
+        <li class="proj">
+          <span class="proj__n mono">#003</span>
+          <div class="proj__body">
+            <h3><a href="#lab" data-tab="tab-penalti" data-en="Penalty game ⚽">Penalti o‘yini ⚽</a></h3>
+            <p data-en="Football meets physics: the ball flies in 3D, the keeper guesses a side, and a harder kick is faster but less accurate. Records and a shot map are saved in the browser.">Futbol va fizika birga: to‘p uch o‘lchamda uchadi, darvozabon tomonni taxmin qiladi, kuchli zarba tezroq, lekin aniqligi pastroq. Rekordlar va zarbalar xaritasi brauzerda saqlanadi.</p>
+            <ul class="tags" aria-label="Texnologiyalar" data-en-aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li data-en="3D projection">3D proyeksiya</li></ul>
+          </div>
+          <div class="proj__links">
+            <a href="#lab" data-tab="tab-penalti" data-en="Play">O‘ynash</a>
+            <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/lab-penalti.js" target="_blank" rel="noopener" data-en="Code ↗">Kod ↗</a>
+          </div>
+        </li>
         <li class="proj">
           <span class="proj__n mono">#002</span>
           <div class="proj__body">
@@ -226,6 +254,7 @@
             <canvas id="lab-canvas" role="img" aria-label="To‘pning uchish yo‘li (traektoriyasi) chizilgan grafik" data-en-aria-label="A graph of the ball’s flight path (trajectory)"></canvas>
           </div>
           <p class="small" data-en='Pick an angle and a speed, then press <b>Launch</b>. Land the ball on the purple target. Try the Moon or Mars too! <a href="loyihalar/fizika-laboratoriyasi.html">How it works →</a>'>Burchak va tezlikni tanlang, keyin <b>Otish</b>ni bosing. To‘pni binafsha nishonga tushiring. Oy yoki Marsda nima o‘zgarishini ham sinab ko‘ring! <a href="loyihalar/fizika-laboratoriyasi.html">Qanday ishlaydi →</a></p>
+          <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="On the Moon gravity is about <b>6 times weaker</b> than on Earth, so the same throw flies <b>6 times farther</b>. In 1971 Apollo 14 astronaut Alan Shepard even hit golf balls on the Moon!">Oyda tortishish kuchi Yerdagidan <b>taxminan 6 marta kuchsiz</b> — shuning uchun bir xil otilgan to‘p u yerda <b>6 marta uzoqroq</b> uchadi. 1971-yilda “Apollon-14” kosmonavti Alan Shepard Oyda hatto golf to‘pini urgan!</p></div>
         </div>
 
         <form class="lab__controls" id="lab-form">
@@ -270,6 +299,7 @@
             <canvas id="m-canvas" role="img" aria-label="Tebranayotgan mayatnik" data-en-aria-label="A swinging pendulum"></canvas>
           </div>
           <p class="small" id="m-izoh" data-en="Pick the string length and the starting angle, then press <b>Release</b>. The site measures the time of one full swing — the period — by itself.">Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.</p>
+          <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="As a student in Pisa (in the 1580s), <b>Galileo</b> timed a swinging cathedral chandelier with his own pulse and noticed that its period hardly depends on how wide it swings. Based on this idea, <b>Huygens</b> built the first pendulum clock in 1656.">Yosh <b>Galiley</b> 1580-yillarda Piza soborida tebranayotgan qandilni o‘z yurak urishi bilan o‘lchab, uning davri tebranish kengligiga deyarli bog‘liq emasligini sezgan. Shu g‘oya asosida <b>Gyuygens</b> 1656-yilda birinchi mayatnikli soatni yasagan.</p></div>
         </div>
 
         <form class="lab__controls" id="m-form">
@@ -315,6 +345,7 @@
             <canvas id="n-canvas" role="img" aria-label="Ikki muhit chegarasida sinayotgan yorug‘lik nuri"></canvas>
           </div>
           <p class="small" data-en="<b>Drag the light source with your mouse or finger</b>, or use the slider. Swap the materials and watch how the ray bends.">Nur manbaini <b>sichqoncha yoki barmoq bilan sudrang</b> yoki surgichdan foydalaning. Muhitlarni almashtirib, nur qanday sinishini kuzating.</p>
+          <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="In a vacuum light travels about <b>300,000 km per second</b>. In diamond it is 2.42 times slower — about <b>124,000 km/s</b>. That number, 2.42, is exactly diamond’s refractive index <b>n</b>.">Yorug‘lik vakuumda sekundiga <b>taxminan 300 000 km</b> yuradi. Olmosda esa 2.42 marta sekinroq — <b>taxminan 124 000 km/s</b>. Mana shu 2.42 soni olmosning sindirish ko‘rsatkichi <b>n</b> ning o‘zi.</p></div>
         </div>
 
         <div class="lab__controls" id="n-form">
@@ -358,6 +389,7 @@
             <canvas id="p-canvas" role="img" aria-label="Penalti: darvoza, darvozabon va to‘p — zarba beruvchi tomondan ko‘rinish" data-en-aria-label="Penalty: the goal, the keeper and the ball, seen from behind the kicker"></canvas>
           </div>
           <p class="small" data-en="<b>Tap anywhere on the goal</b> to aim there (or use the sliders). Then press <b>Shoot!</b> A harder kick beats the keeper sooner, but it is less accurate.">Darvozaning <b>istalgan joyiga bosing</b> — mo‘ljal o‘sha yerga o‘rnatiladi (yoki surgichlardan foydalaning). Keyin <b>Zarba!</b> Kuchli zarba darvozabondan tezroq yetib boradi, lekin aniqligi pasayadi.</p>
+          <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="A professional player kicks a penalty at about <b>30 m/s (108 km/h)</b> — the ball reaches the goal in <b>under 0.4 seconds</b>. A keeper’s reaction alone takes about <b>0.2 seconds</b>, so keepers usually guess a side and dive before the kick.">Professional futbolchi penaltini <b>taxminan 30 m/s (108 km/soat)</b> tezlikda tepadi — to‘p darvozaga <b>0.4 soniyadan kam</b> vaqtda yetadi. Darvozabonning reaksiyasining o‘zi <b>taxminan 0.2 soniya</b>, shuning uchun ular ko‘pincha zarbadan oldin bir tomonni taxmin qilib sakraydi.</p></div>
         </div>
 
         <form class="lab__controls" id="p-form">
@@ -397,6 +429,27 @@
           </div>
           <p class="lab__msg" id="p-msg" role="status"></p>
         </form>
+
+        <!-- Penalti statistikasi: rekordlar va zarbalar xaritasi (brauzer xotirasida saqlanadi — js/lab-penalti.js) -->
+        <div class="pstat">
+          <div class="pstat__karta">
+            <p class="label label--row"><span data-en="🏆 My records">🏆 Rekordlarim</span><span data-en="saved in this browser">shu brauzerda saqlanadi</span></p>
+            <div class="facts readout">
+              <div><b class="display" id="p-rek-seriya">—</b><small data-en="Best shoot-out">Eng yaxshi seriya</small></div>
+              <div><b class="display" id="p-rek-gol">0</b><small data-en="Total goals">Jami gollar</small></div>
+              <div><b class="display" id="p-rek-yutuq">0</b><small data-en="Shoot-outs won">Yutilgan seriya</small></div>
+            </div>
+            <div class="pstat__aniqlik">
+              <p class="label label--row"><span data-en="Accuracy (goals / kicks)">Aniqlik (gol / zarba)</span><span id="p-rek-foiz">—</span></p>
+              <div class="pstat__bar" aria-hidden="true"><i id="p-rek-bar"></i></div>
+            </div>
+            <button class="pstat__tozala" type="button" id="p-rek-tozala" data-en="Clear records">Rekordlarni tozalash</button>
+          </div>
+          <div class="pstat__karta">
+            <p class="label label--row"><span data-en="🎯 My shot map">🎯 Zarbalarim xaritasi</span><span data-en="● goal · ✕ no goal">● gol · ✕ o‘tmadi</span></p>
+            <svg class="pstat__xarita" id="p-xarita" viewBox="0 0 600 230" role="img" aria-label="Oxirgi zarbalar darvozaning qayeriga ketgani" data-en-aria-label="Where my last shots went"></svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -597,19 +650,19 @@
   </dialog>
 
   <!-- Skriptlar mavzular bo'yicha bo'lingan; "defer" — sahifa tayyor bo'lgach, shu tartibda ishga tushadi -->
-  <script src="js/asosiy.js?v=20261203" defer></script>
-  <script src="js/til.js?v=20261203" defer></script>
-  <script src="js/effektlar.js?v=20261203" defer></script>
-  <script src="js/github.js?v=20261203" defer></script>
-  <script src="js/kundalik.js?v=20261203" defer></script>
-  <script src="js/lab.js?v=20261203" defer></script>
-  <script src="js/lab-mayatnik.js?v=20261203" defer></script>
-  <script src="js/lab-nur.js?v=20261203" defer></script>
-  <script src="js/lab-penalti.js?v=20261203" defer></script>
-  <script src="js/lab-tablar.js?v=20261203" defer></script>
-  <script src="js/terminal.js?v=20261203" defer></script>
-  <script src="js/kosmos.js?v=20261203" defer></script>
-  <script src="js/buyruqlar.js?v=20261203" defer></script>
-  <script src="js/pwa.js?v=20261203" defer></script>
+  <script src="js/asosiy.js?v=20261203c" defer></script>
+  <script src="js/til.js?v=20261203c" defer></script>
+  <script src="js/effektlar.js?v=20261203c" defer></script>
+  <script src="js/github.js?v=20261203c" defer></script>
+  <script src="js/kundalik.js?v=20261203c" defer></script>
+  <script src="js/lab.js?v=20261203c" defer></script>
+  <script src="js/lab-mayatnik.js?v=20261203c" defer></script>
+  <script src="js/lab-nur.js?v=20261203c" defer></script>
+  <script src="js/lab-penalti.js?v=20261203c" defer></script>
+  <script src="js/lab-tablar.js?v=20261203c" defer></script>
+  <script src="js/terminal.js?v=20261203c" defer></script>
+  <script src="js/kosmos.js?v=20261203c" defer></script>
+  <script src="js/buyruqlar.js?v=20261203c" defer></script>
+  <script src="js/pwa.js?v=20261203c" defer></script>
 </body>
 </html>

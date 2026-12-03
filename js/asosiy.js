@@ -183,7 +183,20 @@ document.addEventListener("click", (e) => {
 });
 
 
-// ----- 10. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
+// ----- 10. Dasturlashdagi kunlar hisoblagichi ("Men haqimda" bo'limida) -----
+// Boshlagan kun — 1-kun. Sana HTML'da: <div id="kunlar" data-boshlangan="2026-11-13">
+function kunlarniYoz() {
+  const quti = document.getElementById("kunlar");
+  if (!quti) return;
+  const kun = Math.floor((Date.now() - new Date(quti.dataset.boshlangan + "T00:00:00")) / 864e5) + 1;
+  document.getElementById("kun-son").textContent = kun;
+  document.getElementById("kun-matn").textContent = T(`Dasturlashdagi ${kun}-kunim`, `Day ${kun} of my coding journey`);
+}
+kunlarniYoz();
+document.addEventListener("til:almashdi", kunlarniYoz);
+
+
+// ----- 11. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
 console.log(
   "%c" + T("Salom, dasturchi! 👋", "Hi, developer! 👋") + "\n%c" +
   T("Kodimni ko‘ryapsizmi? Bu mening birinchi loyiham. Yashirin sovg‘a ham bor — terminalga “sir” deb yozing 😉",

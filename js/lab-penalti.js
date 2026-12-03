@@ -402,8 +402,18 @@
     if (farq > 0.2) matn += T(` (Kuchli zarba: to‘p mo‘ljaldan ${farq.toFixed(1)} m og‘di.)`, ` (Power shot: the ball drifted ${farq.toFixed(1)} m off target.)`);
     xabarEl.textContent = matn;
 
+    // Rekordlar va xarita uchun: to'p darvoza chizig'ini qayerda kesib o'tdi
+    rekord.gollar += gol ? 1 : 0;
+    rekord.jami += 1;
+    if (n) {
+      rekord.zarbalar.push({ x: Math.round(n.x * 100) / 100, y: Math.round(n.y * 100) / 100, gol });
+      if (rekord.zarbalar.length > XARITADA) rekord.zarbalar.shift();
+    }
+
     if (p.seriya.length === SERIYA) {
       const soni = p.seriya.filter(Boolean).length;
+      rekord.eng = Math.max(rekord.eng ?? 0, soni);
+      if (soni >= KERAK) rekord.yutuq++;
       if (soni >= KERAK) {
         p.yutuqlar++;
         seriyaEl.textContent = T(`🏆 Seriya yutildi: ${soni} / ${SERIYA}! Yana bittasi?`, `🏆 Shoot-out won: ${soni} / ${SERIYA}! One more?`);
@@ -412,6 +422,8 @@
         seriyaEl.textContent = T(`Seriya: ${soni} / ${SERIYA}. Yana urinib ko‘ring — kamida ${KERAK} ta kerak.`, `Shoot-out: ${soni} / ${SERIYA}. Try again — you need at least ${KERAK}.`);
       }
     }
+    saqla();
+    rekordlarniYoz();
     chiz();
   }
 
@@ -420,7 +432,62 @@
   }
 
 
-  // --- 5. Boshqaruv ---
+  // --- 5. Rekordlar va zarbalar xaritasi ---
+  // Brauzer xotirasida (localStorage) saqlanadi: sahifani yopib-ochsangiz ham yo'qolmaydi.
+  const REKORD_KALIT = "penalti-rekord";
+  const XARITADA = 12;                                     // xaritada nechta oxirgi zarba ko'rinadi
+  const bosh = () => ({ eng: null, gollar: 0, jami: 0, yutuq: 0, zarbalar: [] });
+  let rekord = bosh();
+  try { rekord = { ...bosh(), ...JSON.parse(localStorage.getItem(REKORD_KALIT) || "{}") }; } catch (e) {}
+  const saqla = () => { try { localStorage.setItem(REKORD_KALIT, JSON.stringify(rekord)); } catch (e) {} };
+
+  function rekordlarniYoz() {
+    document.getElementById("p-rek-seriya").textContent = rekord.eng === null ? "—" : `${rekord.eng}/${SERIYA}`;
+    document.getElementById("p-rek-gol").textContent = rekord.gollar;
+    document.getElementById("p-rek-yutuq").textContent = rekord.yutuq;
+    const foiz = rekord.jami ? Math.round((rekord.gollar / rekord.jami) * 100) : 0;
+    document.getElementById("p-rek-foiz").textContent = rekord.jami ? `${foiz}% · ${rekord.gollar} / ${rekord.jami}` : "—";
+    document.getElementById("p-rek-bar").style.width = foiz + "%";
+    xaritaniChiz();
+  }
+
+  // Darvozaning old tomondan sxemasi: 1 metr = 55 piksel, nuqtalar — oxirgi zarbalar
+  function xaritaniChiz() {
+    const svg = document.getElementById("p-xarita");
+    if (!svg) return;
+    const K = 55, X0 = 300, Y0 = 215;                      // markaz va yer chizig'i
+    const px = (m) => Math.min(588, Math.max(12, X0 + m * K));
+    const py = (m) => Math.min(Y0 - 4, Math.max(12, Y0 - m * K));
+    const chap = X0 - ENI * K, ong = X0 + ENI * K, tepa = Y0 - BOYI * K;
+    let s = `<path d="M0 ${Y0} H600" stroke="rgba(242,238,255,.3)"/>`;
+    for (let x = chap + 22; x < ong; x += 22) s += `<path d="M${x} ${tepa} V${Y0}" stroke="rgba(196,181,253,.13)"/>`;
+    for (let y = tepa + 22; y < Y0; y += 22) s += `<path d="M${chap} ${y} H${ong}" stroke="rgba(196,181,253,.13)"/>`;
+    s += `<path d="M${chap} ${Y0} V${tepa} H${ong} V${Y0}" fill="none" stroke="${ranglar.ink}" stroke-width="6"/>`;
+
+    rekord.zarbalar.forEach((z, i) => {
+      const x = px(z.x), y = py(z.y);
+      s += z.gol
+        ? `<circle cx="${x}" cy="${y}" r="8" fill="${ranglar.accent}" stroke="${ranglar.ink}" stroke-width="1.5"/>`
+        : `<path d="M${x - 6} ${y - 6}l12 12M${x + 6} ${y - 6}l-12 12" stroke="${ranglar.muted}" stroke-width="3" stroke-linecap="round"/>`;
+      if (i === rekord.zarbalar.length - 1) {                 // eng oxirgi zarba — halqa bilan
+        s += `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${css("--accent-text")}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      }
+    });
+    if (!rekord.zarbalar.length) {
+      s += `<text x="300" y="${(tepa + Y0) / 2}" text-anchor="middle" dominant-baseline="middle" fill="${ranglar.muted}" font-family="JetBrains Mono, monospace" font-size="15">${T("Hali zarba yo‘q — birinchisini tepib ko‘ring!", "No shots yet — take your first one!")}</text>`;
+    }
+    svg.innerHTML = s;
+  }
+
+  document.getElementById("p-rek-tozala")?.addEventListener("click", () => {
+    if (!confirm(T("Barcha rekordlar va xarita o‘chirilsinmi?", "Delete all records and the shot map?"))) return;
+    rekord = bosh();
+    saqla();
+    rekordlarniYoz();
+  });
+
+
+  // --- 6. Boshqaruv ---
   function surgichlar() {
     const yon = Number(yonInput.value);
     const tomon = yon === 0 ? T("to‘g‘riga", "straight") : `${Math.abs(yon)}° ${yon < 0 ? T("chapga", "left") : T("o‘ngga", "right")}`;
@@ -498,6 +565,7 @@
 
   // Til almashganda yozuvlarni yangilaymiz
   document.addEventListener("til:almashdi", () => {
+    rekordlarniYoz();
     surgichlar();
     seriyaniYoz();
     ballEl.textContent = T(`Gol: ${p.gollar} / ${p.zarbalar}`, `Goals: ${p.gollar} / ${p.zarbalar}`);
@@ -517,4 +585,6 @@
 
   surgichlar();
   seriyaniYoz();
+  ballEl.textContent = T("Gol: 0 / 0", "Goals: 0 / 0");
+  rekordlarniYoz();
 })();

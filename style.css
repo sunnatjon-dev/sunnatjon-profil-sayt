@@ -1466,3 +1466,100 @@ kbd {
 @media (max-width: 420px) {
   .mast__pf { display: none; }      /* juda tor ekranda "Portfolio · " qismini yashiramiz */
 }
+
+
+/* =========================================================
+   14. "MEN HAQIMDA" QO'SHIMCHALARI, "BILASIZMI?" VA PENALTI STATISTIKASI
+   ========================================================= */
+/* Shior */
+.shior {
+  margin-top: 20px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Qiziqishlar belgilari */
+.qiziqish { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.qiziqish li {
+  padding: 5px 11px;
+  border: 1px solid var(--frame);
+  background: var(--field);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+/* Dasturlashdagi kunlar hisoblagichi */
+.kunlar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--frame);
+  background: var(--field);
+}
+.kunlar b { font-size: 44px; font-variant-numeric: tabular-nums; }
+.kunlar span { display: grid; gap: 3px; }
+.kunlar strong { color: var(--ink); font-size: var(--fs-base); font-weight: 600; }
+.kunlar small { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
+#haqimda .facts { padding-top: 22px; }
+
+/* "Bilasizmi?" kartochkasi — har bir tajribada */
+.fakt {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--frame);
+  border-left: 4px solid var(--accent);
+  background: var(--field);
+}
+.fakt p { color: var(--text); font-size: var(--fs-md); line-height: 1.6; text-wrap: pretty; }
+.fakt b { color: var(--ink); font-weight: 600; }
+
+/* Penalti: rekordlar va zarbalar xaritasi — tajriba ostida, butun kenglik bo'ylab */
+.pstat {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+}
+.pstat__karta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--frame);
+  background: var(--field);
+}
+.pstat__karta .facts { margin-top: 0; padding-top: 0; }
+.pstat__karta .facts b { font-size: 30px; }
+.pstat__xarita { width: 100%; height: auto; display: block; }
+.pstat__tozala {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pstat__tozala:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .pstat { grid-template-columns: minmax(0, 1fr); }
+}
+/* Aniqlik chizig'i (gollar ulushi) */
+.pstat__aniqlik { display: grid; gap: 8px; margin-top: 4px; }
+.pstat__aniqlik .label--row span:last-child { color: var(--ink); }
+.pstat__bar { height: 6px; background: var(--track); }
+.pstat__bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--btn-from), #c084fc); transition: width .6s var(--ease); }
