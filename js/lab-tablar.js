@@ -1,5 +1,5 @@
 // =========================================================
-// lab-tablar.js — laboratoriyadagi 3 ta tajribani almashtiruvchi tablar
+// lab-tablar.js — laboratoriyadagi 4 ta tajribani almashtiruvchi tablar
 // =========================================================
 // Qulaylik (WAI-ARIA "Tabs" namunasi): sichqoncha bilan bosish, klaviaturada ← → Home End.
 (() => {
@@ -26,4 +26,10 @@
       tanla(tablar[(keyingi + tablar.length) % tablar.length], true);
     });
   });
+
+  // Manzil oxirida "#penalti" bo'lsa (masalan, ilova yorlig'idan) — darhol penalti o'yinini ochamiz
+  if (location.hash === "#penalti") {
+    const tab = document.getElementById("tab-penalti");
+    if (tab) { tanla(tab); document.getElementById("lab").scrollIntoView(); }
+  }
 })();

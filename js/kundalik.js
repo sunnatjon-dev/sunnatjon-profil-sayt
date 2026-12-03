@@ -11,16 +11,22 @@ const KORINADIGAN = 5;                                        // dastlab nechta 
 
 document.getElementById("log-total").textContent = String(yozuvlar.length).padStart(2, "0");
 const oxirgiSana = yozuvlar[0]?.querySelector("time")?.textContent.slice(0, 5);
-if (oxirgiSana) document.getElementById("log-count").textContent = "Oxirgi: " + oxirgiSana;
+
+// Sayt tiliga qarab yoziladigan yozuvlar
+function kundalikMatnlari() {
+  if (oxirgiSana) document.getElementById("log-count").textContent = T("Oxirgi: ", "Latest: ") + oxirgiSana;
+  const yopiqmi = kundalik.classList.contains("is-collapsed");
+  kundalikTugma.textContent = yopiqmi ? T("Hammasini ko‘rsatish", "Show all") : T("Kamroq ko‘rsatish", "Show less");
+}
 
 if (yozuvlar.length > KORINADIGAN) {
   kundalik.classList.add("is-collapsed");
   kundalikTugma.hidden = false;
   kundalikTugma.addEventListener("click", () => {
     const yopiqmi = kundalik.classList.toggle("is-collapsed");
-    kundalikTugma.textContent = yopiqmi ? "Hammasini ko‘rsatish" : "Kamroq ko‘rsatish";
     kundalikTugma.setAttribute("aria-expanded", String(!yopiqmi));
+    kundalikMatnlari();
   });
 }
-
-
+kundalikMatnlari();
+document.addEventListener("til:almashdi", kundalikMatnlari);

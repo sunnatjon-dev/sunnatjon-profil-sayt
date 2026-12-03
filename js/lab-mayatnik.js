@@ -72,29 +72,35 @@
     const saqlangan = { ...m };
     m.theta = m.theta0; m.omega = 0; m.t = 0; m.oxirgiChekka = 0;
     while (m.oxirgiChekka === 0 && m.t < 60) qadam(false);   // birinchi marta o'ng chekkaga qaytguncha
-    const T = m.oxirgiChekka;
+    const davr = m.oxirgiChekka;
     Object.assign(m, saqlangan);
-    return T;
+    return davr;
   }
 
   // --- Davr o'lchandi ---
-  function olchandi(T) {
-    m.olchanganT = T;
-    natija.olchangan.textContent = T.toFixed(2);
+  function olchandi(davr) {
+    m.olchanganT = davr;
+    natija.olchangan.textContent = davr.toFixed(2);
 
     // Katta burchakda formula bilan farqni tushuntiramiz
-    const farq = ((T / formulaT() - 1) * 100);
+    const farq = ((davr / formulaT() - 1) * 100);
     izohEl.innerHTML = farq >= 1
-      ? `O‘lchangan davr formuladan <b>${farq.toFixed(1)}% uzun</b>. Maktab formulasi faqat kichik burchaklar (≈15° gacha) uchun aniq — katta burchakda mayatnik sekinroq tebranadi.`
-      : `O‘lchangan davr formulaga juda yaqin (farq ${Math.abs(farq).toFixed(1)}%) — kichik burchakda formula aniq ishlaydi.`;
+      ? T(`O‘lchangan davr formuladan <b>${farq.toFixed(1)}% uzun</b>. Maktab formulasi faqat kichik burchaklar (≈15° gacha) uchun aniq — katta burchakda mayatnik sekinroq tebranadi.`,
+          `The measured period is <b>${farq.toFixed(1)}% longer</b> than the formula. The school formula is only exact for small angles (up to ≈15°) — at large angles a pendulum swings more slowly.`)
+      : T(`O‘lchangan davr formulaga juda yaqin (farq ${Math.abs(farq).toFixed(1)}%) — kichik burchakda formula aniq ishlaydi.`,
+          `The measured period is very close to the formula (${Math.abs(farq).toFixed(1)}% off) — at small angles the formula works well.`);
 
-    if (Math.abs(T - m.maqsadT) <= ANIQLIK) {
+    if (Math.abs(davr - m.maqsadT) <= ANIQLIK) {
       m.ball++;
-      ballEl.textContent = "Bajarildi: " + m.ball;
-      xabarEl.textContent = `🎯 Topdingiz! Davr ${T.toFixed(2)} s. Keyingi vazifa tayyor.`;
+      ballEl.textContent = T("Bajarildi: ", "Solved: ") + m.ball;
+      xabarEl.textContent = T(`🎯 Topdingiz! Davr ${davr.toFixed(2)} s. Keyingi vazifa tayyor.`, `🎯 Got it! Period ${davr.toFixed(2)} s. Next task is ready.`);
       setTimeout(yangiVazifa, 1600);
     } else {
-      xabarEl.textContent = `Davr ${T.toFixed(2)} s — maqsaddan ${T > m.maqsadT ? "uzun" : "qisqa"}. ${T > m.maqsadT ? "Ipni qisqartiring" : "Ipni uzaytiring"}.`;
+      const uzun = davr > m.maqsadT;
+      xabarEl.textContent = T(
+        `Davr ${davr.toFixed(2)} s — maqsaddan ${uzun ? "uzun" : "qisqa"}. ${uzun ? "Ipni qisqartiring" : "Ipni uzaytiring"}.`,
+        `Period ${davr.toFixed(2)} s — too ${uzun ? "long" : "short"}. ${uzun ? "Shorten the string" : "Lengthen the string"}.`
+      );
     }
   }
 
@@ -106,8 +112,9 @@
     let yangi;
     do { yangi = Math.round((quyi + Math.random() * (yuqori - quyi)) * 10) / 10; } while (yangi === m.maqsadT);
     m.maqsadT = yangi;
-    vazifaEl.textContent = `Davrni ${m.maqsadT.toFixed(1)} s qiling`;
+    vazifaYoz();
   }
+  const vazifaYoz = () => (vazifaEl.textContent = T(`Davrni ${m.maqsadT.toFixed(1)} s qiling`, `Make the period ${m.maqsadT.toFixed(1)} s`));
 
   // --- Chizish ---
   let olcham = { w: 0, h: 0 };
@@ -179,8 +186,15 @@
       return;
     }
     m.yuryapti = !m.yuryapti;
-    startTugma.firstChild.textContent = m.yuryapti ? "To‘xtatish " : "Davom ettirish ";
+    tugmaYoz();
     if (m.yuryapti) { oldingiVaqt = performance.now(); requestAnimationFrame(kadr); }
+  }
+
+  // Asosiy tugma yozuvi: boshlanmagan → "Qo'yib yuborish", yuryapti → "To'xtatish", to'xtagan → "Davom ettirish"
+  function tugmaYoz() {
+    startTugma.firstChild.textContent = m.yuryapti ? T("To‘xtatish ", "Pause ")
+      : m.t > 0 ? T("Davom ettirish ", "Resume ")
+      : T("Qo‘yib yuborish ", "Release ");
   }
 
   function qaytaQoy() {
@@ -188,7 +202,7 @@
     m.theta = m.theta0; m.omega = 0; m.t = 0;
     m.oxirgiChekka = 0; m.olchanganT = null;
     natija.olchangan.textContent = "—";
-    startTugma.firstChild.textContent = "Qo‘yib yuborish ";
+    tugmaYoz();
     chiz();
   }
 
@@ -197,8 +211,8 @@
     m.theta0 = radian(Number(burchakInput.value));
     document.getElementById("m-out-uzunlik").textContent = m.L.toFixed(2) + " m";
     document.getElementById("m-out-burchak").textContent = burchakInput.value + "°";
-    uzunlikInput.setAttribute("aria-valuetext", m.L.toFixed(2) + " metr");
-    burchakInput.setAttribute("aria-valuetext", burchakInput.value + " gradus");
+    uzunlikInput.setAttribute("aria-valuetext", m.L.toFixed(2) + T(" metr", " metres"));
+    burchakInput.setAttribute("aria-valuetext", burchakInput.value + T(" gradus", " degrees"));
     natija.formula.textContent = formulaT().toFixed(2);
     natija.tezlik.textContent = maksTezlik().toFixed(1);
     xabarEl.textContent = "";
@@ -213,11 +227,21 @@
       m.g = sayyoralar[tanlov.value];
       sozlamalar();
       yangiVazifa();
-      xabarEl.textContent = `g = ${m.g} m/s² — mayatnik endi boshqacha tebranadi!`;
+      xabarEl.textContent = T(`g = ${m.g} m/s² — mayatnik endi boshqacha tebranadi!`, `g = ${m.g} m/s² — the pendulum swings differently now!`);
     })
   );
   document.getElementById("m-form").addEventListener("submit", (e) => { e.preventDefault(); boshlash(); });
   document.getElementById("m-qayta").addEventListener("click", () => { xabarEl.textContent = ""; qaytaQoy(); });
+
+  // Til almashganda — yozuvlarni yangi tilda qayta yozamiz (mayatnik to'xtamaydi)
+  document.addEventListener("til:almashdi", () => {
+    vazifaYoz();
+    tugmaYoz();
+    ballEl.textContent = T("Bajarildi: ", "Solved: ") + m.ball;
+    uzunlikInput.setAttribute("aria-valuetext", m.L.toFixed(2) + T(" metr", " metres"));
+    burchakInput.setAttribute("aria-valuetext", burchakInput.value + T(" gradus", " degrees"));
+    xabarEl.textContent = "";
+  });
 
   // Boshqa tajribaga o'tilsa — mayatnikni to'xtatamiz (batareya tejaladi)
   document.addEventListener("lab:tab", (e) => {
@@ -237,4 +261,5 @@
 
   sozlamalar();
   yangiVazifa();
+  ballEl.textContent = T("Bajarildi: ", "Solved: ") + 0;
 })();

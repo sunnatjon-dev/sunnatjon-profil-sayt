@@ -272,11 +272,14 @@ function qondi(otish) {
   const farq = otish.R - markaz;
   if (Math.abs(farq) <= lab.nishon.eni / 2) {
     lab.tegishlar++;
-    tegishEl.textContent = "Nishon: " + lab.tegishlar;
-    labXabar.textContent = "🎯 Nishonga tegdi! Yangi nishon qo‘yildi.";
+    tegishEl.textContent = T("Nishon: ", "Targets hit: ") + lab.tegishlar;
+    labXabar.textContent = T("🎯 Nishonga tegdi! Yangi nishon qo‘yildi.", "🎯 Bullseye! A new target is set.");
     yangiNishon();
   } else {
-    labXabar.textContent = `${Math.abs(farq).toFixed(1)} m ${farq < 0 ? "qisqa" : "uzoq"} tushdi — yana urinib ko‘ring.`;
+    labXabar.textContent = T(
+      `${Math.abs(farq).toFixed(1)} m ${farq < 0 ? "qisqa" : "uzoq"} tushdi — yana urinib ko‘ring.`,
+      `${Math.abs(farq).toFixed(1)} m too ${farq < 0 ? "short" : "long"} — try again.`
+    );
   }
   chiz();
 }
@@ -291,8 +294,8 @@ function surgichlar() {
   document.getElementById("out-angle").textContent = burchakInput.value + "°";
   document.getElementById("out-speed").textContent = tezlikInput.value + " m/s";
   // Ekran o'quvchi dasturlar raqamni so'z bilan o'qisin
-  burchakInput.setAttribute("aria-valuetext", burchakInput.value + " gradus");
-  tezlikInput.setAttribute("aria-valuetext", tezlikInput.value + " metr sekundiga");
+  burchakInput.setAttribute("aria-valuetext", burchakInput.value + T(" gradus", " degrees"));
+  tezlikInput.setAttribute("aria-valuetext", tezlikInput.value + T(" metr sekundiga", " metres per second"));
   if (!lab.uchayotgan) chiz();
 }
 burchakInput.addEventListener("input", surgichlar);
@@ -305,7 +308,7 @@ document.querySelectorAll('input[name="sayyora"]').forEach((tanlov) => {
     lab.otishlar = [];
     yangiNishon();
     natijalarniTozala();
-    labXabar.textContent = `g = ${lab.g} m/s² — to‘p endi boshqacha uchadi!`;
+    labXabar.textContent = T(`g = ${lab.g} m/s² — to‘p endi boshqacha uchadi!`, `g = ${lab.g} m/s² — the ball flies differently now!`);
     chiz();
   });
 });
@@ -335,7 +338,15 @@ function olchamniYangila() {
 
 yangiNishon();
 natijalarniTozala();
+tegishEl.textContent = T("Nishon: ", "Targets hit: ") + 0;
 new ResizeObserver(olchamniYangila).observe(labCanvas);
+
+// Til almashganda — yozuvlarni yangi tilda qayta yozamiz
+document.addEventListener("til:almashdi", () => {
+  tegishEl.textContent = T("Nishon: ", "Targets hit: ") + lab.tegishlar;
+  labXabar.textContent = "";
+  surgichlar();
+});
 document.fonts?.ready.then(chiz);                   // shrift yuklangach yozuvlarni qayta chizamiz
 
 

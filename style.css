@@ -1191,12 +1191,278 @@ code {
 .lab__canvas--drag canvas:active { cursor: grabbing; }
 
 @media (max-width: 680px) {
-  /* Telefonda: tablar uchta teng ustun, uzun nom ikki qatorga tushadi */
-  .lab__tabs { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  /* Telefonda: tablar to'rtta teng ustun, uzun nom ikki qatorga tushadi */
+  .lab__tabs { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
   .lab__tabs button,
   .lab__tabs button:first-child { justify-content: center; padding: 6px 4px; white-space: normal; text-align: center; line-height: 1.3; }
   .lab__tabs button small { display: none; }
   /* Grafiklar balandroq — tor ekranda ham yaxshi ko'rinsin */
   .lab__canvas { aspect-ratio: 4 / 3; }
   .lab__stage .label--row { flex-wrap: wrap; row-gap: 4px; }
+}
+
+
+/* =========================================================
+   11. ZAMONAVIY EFFEKTLAR
+   ========================================================= */
+
+/* --- Sichqoncha nuri (spotlight): panel foni + ramkasi sichqoncha ortidan yorishadi.
+   --mx / --my — sichqonchaning panel ichidagi joyi (js/asosiy.js yozib turadi).
+   --nur — nur kuchi: 0 (o'chiq) → 1 (yoniq). @property tufayli u silliq o'zgaradi. --- */
+@property --nur {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .panel {
+    border-color: transparent;
+    /* Fon qatlamlari (yuqoridan pastga):
+       1) panel ichidagi yumshoq nur   2) panel rangi
+       3) ramkadagi yorqin nur          4) oddiy ramka rangi */
+    background:
+      radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), rgba(139, 92, 246, calc(0.10 * var(--nur))), transparent 62%) padding-box,
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), rgba(196, 181, 253, calc(1 * var(--nur))), transparent 70%) border-box,
+      linear-gradient(var(--frame), var(--frame)) border-box;
+  }
+  /* ".js .panel" ham yozilgan — paydo bo'lish animatsiyasi (8-bo'lim) bilan birga ishlasin */
+  .panel, .js .panel {
+    transition: --nur .4s var(--ease), opacity .6s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s);
+  }
+  .panel:hover { --nur: 1; }
+}
+
+/* --- Scroll progress chizig'i (eng tepada) --- */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 3px;
+  background: linear-gradient(90deg, var(--btn-from), #c084fc, #f0abfc);
+  box-shadow: 0 0 12px var(--glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* --- Yozuv effekti: miltillovchi kursor --- */
+.typer::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  animation: kursor 1s steps(1) infinite;
+}
+@keyframes kursor { 50% { opacity: 0; } }
+
+/* --- Sahifalar orasida silliq o'tish (View Transitions).
+   Loyiha sahifasiga o'tganda eski sahifa yumshoq yo'qolib, yangisi suzib chiqadi. --- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sahifa-ket .22s var(--ease) both; }
+::view-transition-new(root) { animation: sahifa-kel .38s var(--ease) both; }
+@keyframes sahifa-ket { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes sahifa-kel { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .typer::after { display: none; }   /* yozuv effekti o'chiq — kursor ham kerak emas */
+}
+
+/* --- 04. Penalti: darvozaga bosib mo'ljal olinadi --- */
+.lab__canvas--aim canvas { cursor: crosshair; touch-action: manipulation; }
+
+
+/* =========================================================
+   12. BUYRUQLAR OYNASI (Ctrl + K) VA YASHIRIN SOVG'A
+   ========================================================= */
+.mast__tools { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+/* Tepadagi kichik tugmalar (Qidirish, til) */
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--frame);
+  background: rgba(19, 13, 31, 0.6);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.tool:hover { border-color: var(--accent-text); background: var(--hover); box-shadow: 0 0 18px -6px var(--glow); }
+.tool svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--frame);
+  border-bottom-width: 2px;
+  background: var(--field);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Oynaning o'zi */
+.kbar {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 120px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--frame);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(196, 181, 253, 0.08), 0 30px 90px -20px var(--glow);
+  overflow: hidden;
+}
+.kbar[open] { display: flex; flex-direction: column; animation: kbar-kel .22s var(--ease); }
+.kbar::backdrop { background: rgba(6, 3, 12, 0.66); backdrop-filter: blur(6px); }
+@keyframes kbar-kel { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+
+.kbar__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.kbar__top svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent-text); stroke-width: 2; }
+.kbar__top input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-lg);
+}
+.kbar__top input::placeholder { color: var(--placeholder); }
+
+.kbar__list { flex: 1; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: var(--grey) transparent; }
+.kbar__guruh {
+  padding: 12px 10px 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kbar__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.kbar__item[aria-selected="true"] { background: var(--hover); border-left-color: var(--accent); }
+.kbar__belgi { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); text-align: center; }
+.kbar__item[aria-selected="true"] .kbar__belgi { color: var(--accent-text); }
+.kbar__nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kbar__enter { color: var(--muted); font-family: var(--font-mono); opacity: 0; }
+.kbar__item[aria-selected="true"] .kbar__enter { opacity: 1; }
+.kbar__bosh { padding: 28px 12px; color: var(--muted); text-align: center; font-size: var(--fs-sm); }
+
+.kbar__foot {
+  display: flex;
+  gap: 18px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 11px;
+}
+.kbar__foot span { display: inline-flex; align-items: center; gap: 4px; }
+.kbar__foot i { font-style: normal; margin-left: 2px; }
+
+/* Yashirin sovg'a: "kosmik rejim" — butun ekran ustida */
+.kosmos { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; pointer-events: none; }
+
+@media (max-width: 680px) {
+  .mast__tools { width: 100%; justify-content: space-between; }
+  .tool kbd, .tool .tool__txt { display: none; }      /* telefonda faqat belgi */
+  .tool { padding: 0 9px; min-height: 36px; min-width: 36px; justify-content: center; }
+  .kbar { margin-top: 8vh; }
+  .kbar__foot { display: none; }                       /* telefonda klaviatura yo'q */
+}
+
+
+/* =========================================================
+   13. "HOZIR" BO'LIMI, TIL VA ILOVA TUGMALARI
+   ========================================================= */
+/* 003 — Hozir: to'rtta katakcha yonma-yon */
+.now { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.now__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 22px 4px 0;
+  border-left: 1px solid var(--rule);
+  padding-left: 22px;
+}
+.now__item:first-child { border-left: 0; padding-left: 0; }
+.now__item small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.now__item b { color: var(--ink); font-size: var(--fs-lg); font-weight: 700; font-stretch: 112%; line-height: 1.3; }
+.now__item p { color: var(--text); font-size: var(--fs-sm); line-height: 1.55; text-wrap: pretty; }
+.now__item p a { color: var(--accent-text); text-underline-offset: 3px; }
+/* "Qurayapman" — jonli jarayon: miltillovchi nuqta */
+.now__item--live small::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.4s infinite;
+}
+
+/* Tepadagi tugmalar guruhi */
+.mast__btns { display: flex; align-items: center; gap: 6px; }
+.tool[hidden] { display: none; }    /* "hidden" bo'lsa — ko'rinmasin (display: inline-flex uni bosib ketmasin) */
+.tool--til { min-width: 38px; justify-content: center; padding: 0 8px; font-weight: 700; }
+
+/* Pastki qismdagi maslahat */
+.foot__hint { color: var(--muted); font-size: var(--fs-xs); }
+.foot__hint kbd { min-height: 18px; padding: 0 5px; }
+
+/* Inglizcha tanlangan bo'lsa — matnlar almashguncha sahifani bir lahza yashiramiz ("sakramasin") */
+.til-kutish .mast, .til-kutish .sheet, .til-kutish .foot { visibility: hidden; }
+
+@media (max-width: 860px) {
+  .now { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .now__item:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 680px) {
+  .tool--til { min-width: 36px; }
+}
+@media (max-width: 520px) {
+  .now { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .now__item, .now__item:nth-child(3) { padding: 14px 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .now__item:first-child { padding-top: 0; border-top: 0; }
+}
+@media (max-width: 420px) {
+  .mast__pf { display: none; }      /* juda tor ekranda "Portfolio · " qismini yashiramiz */
 }

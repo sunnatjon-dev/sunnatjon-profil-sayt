@@ -1,0 +1,22 @@
+{
+  "name": "Sunnatjon Gulboyev — bo‘lajak dasturchi",
+  "short_name": "Sunnatjon",
+  "description": "9-sinf o‘quvchisi va bo‘lajak dasturchining sayti: fizika laboratoriyasi, penalti o‘yini, terminal va loyihalar.",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0612",
+  "theme_color": "#0a0612",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "images/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Penalti o‘yini ⚽", "short_name": "Penalti", "url": "./#penalti", "icons": [{ "src": "images/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Fizika laboratoriyasi", "short_name": "Lab", "url": "./#lab", "icons": [{ "src": "images/ikon-192.png", "sizes": "192x192" }] }
+  ]
+}

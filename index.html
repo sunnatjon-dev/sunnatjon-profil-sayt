@@ -4,7 +4,7 @@
   <!-- ===== SAHIFA SOZLAMALARI (ko'rinmaydi, lekin brauzer va Telegram uchun muhim) ===== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sunnatjon Gulboyev — bo‘lajak dasturchi</title>
+  <title data-en="Sunnatjon Gulboyev — future developer">Sunnatjon Gulboyev — bo‘lajak dasturchi</title>
   <meta name="description" content="Sunnatjon Gulboyev — 9-sinf o‘quvchisi va bo‘lajak dasturchi. Fizika va kodni birlashtirib, brauzerda ishlaydigan interaktiv loyihalar yarataman.">
   <meta name="theme-color" content="#0a0612">
   <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
@@ -13,6 +13,7 @@
   <!-- Telegram/Instagramda havola yuborilganda chiqadigan ko'rinish -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uz_UZ">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Sunnatjon Gulboyev — bo‘lajak dasturchi">
   <meta property="og:description" content="Fizika va kodni birlashtirib, brauzerda ishlaydigan interaktiv loyihalar yarataman.">
   <meta property="og:url" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/">
@@ -29,31 +30,72 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Ilova (PWA): saytni telefonga ilova qilib o'rnatish uchun -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Sunnatjon">
 
-  <!-- JavaScript borligini darhol belgilaymiz (animatsiyalar shunga qarab yoqiladi) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- JavaScript borligini darhol belgilaymiz (animatsiyalar shunga qarab yoqiladi).
+       Mehmon oldin inglizchani tanlagan bo'lsa — tilni ham darhol qo'yamiz (matnlar js/til.js'da almashadi). -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("til") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("til-kutish");
+        setTimeout(function () { document.documentElement.classList.remove("til-kutish"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
 
   <!-- Asosiy shriftni oldindan yuklaymiz — sarlavha tezroq chiqadi -->
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- "?v=..." — versiya raqami: brauzer eski faylni xotirasidan olmasligi uchun.
        style.css yoki js/ fayllarini o'zgartirsangiz, bu raqamni yangilang (masalan, bugungi sana). -->
-  <link rel="stylesheet" href="style.css?v=20261118b">
+  <link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <body>
 
-  <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+  <!--
+    IKKI TIL: har bir matnning inglizchasi o'sha elementning data-en="..." atributida turadi.
+    O'zbekcha matnni o'zgartirsangiz — yonidagi data-en'ni ham yangilang.
+    (data-en-placeholder, data-en-aria-label — xuddi shunday, faqat atributlar uchun)
+  -->
+
+  <a class="skip" href="#asosiy" data-en="Skip to content">Asosiy qismga o‘tish</a>
+
+  <!-- Sahifa qanchalik o'qilganini ko'rsatuvchi ingichka chiziq (eng tepada) -->
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 
   <!-- ===== 1. BOSH QISM ===== -->
   <header class="mast">
     <div class="mast__bar">
-      <span class="mono">Portfolio · Jizzax, O‘zbekiston</span>
-      <nav class="mast__nav" aria-label="Asosiy menyu">
-        <a href="#loyihalar">Loyihalar</a>
+      <div class="mast__tools">
+        <span class="mono"><span class="mast__pf">Portfolio · </span><span data-en="Jizzakh, Uzbekistan">Jizzax, O‘zbekiston</span></span>
+        <div class="mast__btns">
+          <!-- Buyruqlar oynasini ochadi (klaviaturada: Ctrl + K yoki "/") -->
+          <button class="tool" type="button" id="kbar-ochish" aria-haspopup="dialog" aria-keyshortcuts="Control+K" aria-label="Qidirish (Ctrl + K)" data-en-aria-label="Search (Ctrl + K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <span class="tool__txt" data-en="Search">Qidirish</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <!-- Til almashtirish: UZ ↔ EN (js/til.js) -->
+          <button class="tool tool--til" type="button" id="til-tugma" aria-label="Switch to English" data-en-aria-label="O‘zbek tiliga o‘tish">
+            <span aria-hidden="true">EN</span>
+          </button>
+          <!-- Ilova qilib o'rnatish (faqat brauzer ruxsat bersa ko'rinadi — js/pwa.js) -->
+          <button class="tool" type="button" id="ornat-tugma" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span class="tool__txt" data-en="Install">O‘rnatish</span>
+          </button>
+        </div>
+      </div>
+      <nav class="mast__nav" aria-label="Asosiy menyu" data-en-aria-label="Main menu">
+        <a href="#loyihalar" data-en="Projects">Loyihalar</a>
         <a href="#lab">Lab</a>
-        <a href="#yol">Yo‘l</a>
-        <a href="#kundalik">Kundalik</a>
-        <a href="#aloqa">Aloqa</a>
+        <a href="#yol" data-en="Path">Yo‘l</a>
+        <a href="#kundalik" data-en="Diary">Kundalik</a>
+        <a href="#aloqa" data-en="Contact">Aloqa</a>
       </nav>
     </div>
 
@@ -61,17 +103,23 @@
 
     <div class="hero">
       <!-- Bu jumla — saytning eng muhim gapi. O'z so'zlaringiz bilan yozing! -->
-      <p class="hero__lead">9-sinf o‘quvchisi va bo‘lajak dasturchi. Fizika va kodni birlashtirib, brauzerda ishlaydigan <em>interaktiv loyihalar</em> yarataman.</p>
+      <p class="hero__lead" data-en="9th-grade student and future developer. I combine physics and code to build <em>interactive projects</em> that run in the browser.">9-sinf o‘quvchisi va bo‘lajak dasturchi. Fizika va kodni birlashtirib, brauzerda ishlaydigan <em>interaktiv loyihalar</em> yarataman.</p>
 
       <div class="hero__side">
-        <p class="status mono"><span class="status__dot" aria-hidden="true"></span>Hozir: JavaScript o‘rganyapman</p>
+        <!-- "Yozuv effekti": data-typer ichidagi jumlalar "|" bilan ajratilgan, navbatma-navbat yoziladi.
+             O'zgartirmoqchi bo'lsangiz — shu yerdagi jumlalarni almashtiring (har biri 34 belgidan oshmasin).
+             data-en-typer — xuddi shu jumlalar inglizchada. -->
+        <p class="status mono"><span class="status__dot" aria-hidden="true"></span><span><span data-en="Now:">Hozir:</span> <span class="typer"
+          data-typer="JavaScript o‘rganyapman | fizika tajribalari yasayapman | futbol o‘yini kodlayapman"
+          data-en-typer="learning JavaScript | building physics experiments | coding a football game"
+          data-en="learning JavaScript">JavaScript o‘rganyapman</span></span></p>
         <div class="hero__cta">
-          <a class="btn" href="#loyihalar">Loyihalarni ko‘rish
+          <a class="btn" href="#loyihalar"><span data-en="See my projects">Loyihalarni ko‘rish</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="https://t.me/sunnatjon_dev" target="_blank" rel="noopener">Telegram’da yozish</a>
+          <a class="btn btn--ghost" href="https://t.me/sunnatjon_dev" target="_blank" rel="noopener" data-en="Message on Telegram">Telegram’da yozish</a>
         </div>
-        <ul class="socials" aria-label="Ijtimoiy tarmoqlar">
+        <ul class="socials" aria-label="Ijtimoiy tarmoqlar" data-en-aria-label="Social links">
           <li><a href="https://github.com/sunnatjon-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="https://t.me/sunnatjon_dev" target="_blank" rel="noopener">Telegram ↗</a></li>
           <li><a href="mailto:gulbayevsunnatjon@gmail.com">Gmail ↗</a></li>
@@ -85,100 +133,130 @@
 
     <!-- 001 — Men haqimda -->
     <section class="panel c-5 w-r" id="haqimda" aria-labelledby="h-haqimda">
-      <header class="panel__head"><span class="idx">001</span><h2 id="h-haqimda">Men haqimda</h2><span class="code">Jizzax</span></header>
-      <p class="prose">Salom! Men Sunnatjon, 9-sinf o‘quvchisiman. Dasturlashni 2026-yil noyabrida boshladim va har kuni ozgina bo‘lsa ham o‘rganishga harakat qilaman.</p>
-      <p class="prose">Futbol, fizika, mashinalar va musiqani yaxshi ko‘raman — loyihalarimda ham shular aks etadi.</p>
+      <header class="panel__head"><span class="idx">001</span><h2 id="h-haqimda" data-en="About me">Men haqimda</h2><span class="code" data-en="Jizzakh">Jizzax</span></header>
+      <p class="prose" data-en="Hi! I’m Sunnatjon, a 9th-grade student. I started programming in November 2026 and try to learn a little every day.">Salom! Men Sunnatjon, 9-sinf o‘quvchisiman. Dasturlashni 2026-yil noyabrida boshladim va har kuni ozgina bo‘lsa ham o‘rganishga harakat qilaman.</p>
+      <p class="prose" data-en="I love football, physics, cars and music — you’ll see them in my projects too.">Futbol, fizika, mashinalar va musiqani yaxshi ko‘raman — loyihalarimda ham shular aks etadi.</p>
 
       <div class="facts gh" aria-live="polite">
-        <div><b class="display" id="gh-commits">—</b><small>Commit</small></div>
-        <div><b class="display" id="gh-repos">—</b><small>Repo</small></div>
-        <div><b class="display" id="gh-last">—</b><small>Oxirgi faollik</small></div>
+        <div><b class="display" id="gh-commits">—</b><small data-en="Commits">Commit</small></div>
+        <div><b class="display" id="gh-repos">—</b><small data-en="Repos">Repo</small></div>
+        <div><b class="display" id="gh-last">—</b><small data-en="Last active">Oxirgi faollik</small></div>
       </div>
-      <p class="small gh__note">Raqamlar <a href="https://github.com/sunnatjon-dev" target="_blank" rel="noopener">GitHub profilimdan</a> avtomatik olinadi.</p>
+      <p class="small gh__note" data-en='These numbers come from my <a href="https://github.com/sunnatjon-dev" target="_blank" rel="noopener">GitHub profile</a> automatically.'>Raqamlar <a href="https://github.com/sunnatjon-dev" target="_blank" rel="noopener">GitHub profilimdan</a> avtomatik olinadi.</p>
     </section>
 
     <!-- 002 — Loyihalar -->
     <section class="panel c-7" id="loyihalar" aria-labelledby="h-loyihalar">
-      <header class="panel__head"><span class="idx">002</span><h2 id="h-loyihalar">Loyihalar</h2><span class="code">2 ta</span></header>
+      <header class="panel__head"><span class="idx">002</span><h2 id="h-loyihalar" data-en="Projects">Loyihalar</h2><span class="code" data-en="2 total">2 ta</span></header>
 
       <ol class="projects">
         <li class="proj">
           <span class="proj__n mono">#002</span>
           <div class="proj__body">
-            <h3><a href="loyihalar/fizika-laboratoriyasi.html">Fizika laboratoriyasi</a></h3>
-            <p>Uchta interaktiv tajriba: to‘p otish, mayatnik va yorug‘lik sinishi. Har birida vazifa bor, hamma narsa haqiqiy fizika formulalari bilan hisoblanadi.</p>
-            <ul class="tags" aria-label="Texnologiyalar"><li>JavaScript</li><li>Canvas</li><li>Fizika</li></ul>
+            <h3><a href="loyihalar/fizika-laboratoriyasi.html" data-en="Physics lab">Fizika laboratoriyasi</a></h3>
+            <p data-en="Four interactive experiments: projectile, pendulum, refraction of light and a penalty kick. Each has a challenge, and everything is calculated with real physics formulas.">To‘rtta interaktiv tajriba: to‘p otish, mayatnik, yorug‘lik sinishi va penalti zarbasi. Har birida vazifa bor, hamma narsa haqiqiy fizika formulalari bilan hisoblanadi.</p>
+            <ul class="tags" aria-label="Texnologiyalar" data-en-aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li data-en="Physics">Fizika</li></ul>
           </div>
           <div class="proj__links">
-            <a href="#lab">Sinab ko‘rish</a>
-            <a href="loyihalar/fizika-laboratoriyasi.html">Batafsil →</a>
+            <a href="#lab" data-en="Try it">Sinab ko‘rish</a>
+            <a href="loyihalar/fizika-laboratoriyasi.html" data-en="Details →">Batafsil →</a>
           </div>
         </li>
         <li class="proj">
           <span class="proj__n mono">#001</span>
           <div class="proj__body">
-            <h3><a href="loyihalar/profil-sayti.html">Shaxsiy profil sayti</a></h3>
-            <p>Siz hozir ko‘rib turgan sayt. Uch xil uslubda qayta qurildi — qorong‘i paneldan texnik infografikagacha.</p>
-            <ul class="tags" aria-label="Texnologiyalar"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li></ul>
+            <h3><a href="loyihalar/profil-sayti.html" data-en="Personal website">Shaxsiy profil sayti</a></h3>
+            <p data-en="The site you’re looking at right now. Rebuilt in several styles — from dark panels to a technical infographic and a cosmic theme.">Siz hozir ko‘rib turgan sayt. Uch xil uslubda qayta qurildi — qorong‘i paneldan texnik infografikagacha.</p>
+            <ul class="tags" aria-label="Texnologiyalar" data-en-aria-label="Technologies"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li></ul>
           </div>
           <div class="proj__links">
-            <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Kod ↗</a>
-            <a href="loyihalar/profil-sayti.html">Batafsil →</a>
+            <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener" data-en="Code ↗">Kod ↗</a>
+            <a href="loyihalar/profil-sayti.html" data-en="Details →">Batafsil →</a>
           </div>
         </li>
       </ol>
-      <p class="small projects__next">Keyingi loyiha ustida ishlayapman — jarayonni <a href="#kundalik">Kundalikda</a> kuzatib boring.</p>
+      <p class="small projects__next" data-en='I’m working on the next project — follow along in the <a href="#kundalik">Diary</a>.'>Keyingi loyiha ustida ishlayapman — jarayonni <a href="#kundalik">Kundalikda</a> kuzatib boring.</p>
     </section>
 
-    <!-- 003 — Fizika laboratoriyasi (jonli demo): 3 ta tajriba, tablar bilan almashtiriladi -->
-    <section class="panel c-12" id="lab" aria-labelledby="h-lab">
-      <header class="panel__head"><span class="idx">003</span><h2 id="h-lab">Fizika laboratoriyasi</h2><span class="code">3 tajriba</span></header>
+    <!-- 003 — Hozir: hozir nima qilyapman.
+         HAR HAFTA YANGILAB TURING! Yangilaganda <time datetime="..."> sanasini ham bugungi kunga o'zgartiring —
+         sayt "N kun oldin yangilandi" deb o'zi hisoblaydi. -->
+    <section class="panel c-12" id="hozir" aria-labelledby="h-hozir">
+      <header class="panel__head"><span class="idx">003</span><h2 id="h-hozir" data-en="Now">Hozir</h2><span class="code"><time id="hozir-sana" datetime="2026-12-03">03.12.2026</time></span></header>
+      <ul class="now">
+        <li class="now__item">
+          <small data-en="Learning">O‘rganyapman</small>
+          <b>JavaScript</b>
+          <p data-en="Events, drawing on canvas and animation">Hodisalar, canvas’da chizish va animatsiya</p>
+        </li>
+        <li class="now__item now__item--live">
+          <small data-en="Building">Qurayapman</small>
+          <b data-en="Penalty game ⚽">Penalti o‘yini ⚽</b>
+          <p data-en='Experiment 04 in the lab — <a href="#lab" data-tab="tab-penalti">give it a try</a>'>Laboratoriyadagi 4-tajriba — <a href="#lab" data-tab="tab-penalti">o‘ynab ko‘ring</a></p>
+        </li>
+        <li class="now__item">
+          <small data-en="Next goal">Keyingi maqsad</small>
+          <b data-en="Working with APIs">API bilan ishlash</b>
+          <p data-en="Bringing live data into my projects">Loyihalarimga jonli ma’lumot olib kelish</p>
+        </li>
+        <li class="now__item">
+          <small data-en="Free time">Bo‘sh vaqtimda</small>
+          <b data-en="Football &amp; music">Futbol va musiqa</b>
+          <p data-en="And physics problems — just for fun">Yana fizika masalalari — qiziqish uchun</p>
+        </li>
+      </ul>
+    </section>
 
-      <div class="lab__tabs" role="tablist" aria-label="Tajribalar">
-        <button type="button" role="tab" id="tab-otish" aria-controls="exp-otish" aria-selected="true"><small>01</small>To‘p otish</button>
-        <button type="button" role="tab" id="tab-mayatnik" aria-controls="exp-mayatnik" aria-selected="false" tabindex="-1"><small>02</small>Mayatnik</button>
-        <button type="button" role="tab" id="tab-nur" aria-controls="exp-nur" aria-selected="false" tabindex="-1"><small>03</small>Yorug‘lik sinishi</button>
+    <!-- 004 — Fizika laboratoriyasi (jonli demo): 4 ta tajriba, tablar bilan almashtiriladi -->
+    <section class="panel c-12" id="lab" aria-labelledby="h-lab">
+      <header class="panel__head"><span class="idx">004</span><h2 id="h-lab" data-en="Physics lab">Fizika laboratoriyasi</h2><span class="code" data-en="4 experiments">4 tajriba</span></header>
+
+      <div class="lab__tabs" role="tablist" aria-label="Tajribalar" data-en-aria-label="Experiments">
+        <button type="button" role="tab" id="tab-otish" aria-controls="exp-otish" aria-selected="true"><small>01</small><span data-en="Projectile">To‘p otish</span></button>
+        <button type="button" role="tab" id="tab-mayatnik" aria-controls="exp-mayatnik" aria-selected="false" tabindex="-1"><small>02</small><span data-en="Pendulum">Mayatnik</span></button>
+        <button type="button" role="tab" id="tab-nur" aria-controls="exp-nur" aria-selected="false" tabindex="-1"><small>03</small><span data-en="Refraction">Yorug‘lik sinishi</span></button>
+        <button type="button" role="tab" id="tab-penalti" aria-controls="exp-penalti" aria-selected="false" tabindex="-1"><small>04</small><span data-en="Penalty ⚽">Penalti ⚽</span></button>
       </div>
 
       <!-- ===== 01. TO'P OTISH ===== -->
       <div class="lab" id="exp-otish" role="tabpanel" aria-labelledby="tab-otish">
         <div class="lab__stage">
-          <p class="label label--row"><span>Tajriba: to‘p otish</span><span>R = v² · sin 2θ / g</span></p>
+          <p class="label label--row"><span data-en="Experiment: projectile">Tajriba: to‘p otish</span><span>R = v² · sin 2θ / g</span></p>
           <div class="lab__canvas">
-            <canvas id="lab-canvas" role="img" aria-label="To‘pning uchish yo‘li (traektoriyasi) chizilgan grafik"></canvas>
+            <canvas id="lab-canvas" role="img" aria-label="To‘pning uchish yo‘li (traektoriyasi) chizilgan grafik" data-en-aria-label="A graph of the ball’s flight path (trajectory)"></canvas>
           </div>
-          <p class="small">Burchak va tezlikni tanlang, keyin <b>Otish</b>ni bosing. To‘pni binafsha nishonga tushiring. Oy yoki Marsda nima o‘zgarishini ham sinab ko‘ring! <a href="loyihalar/fizika-laboratoriyasi.html">Qanday ishlaydi →</a></p>
+          <p class="small" data-en='Pick an angle and a speed, then press <b>Launch</b>. Land the ball on the purple target. Try the Moon or Mars too! <a href="loyihalar/fizika-laboratoriyasi.html">How it works →</a>'>Burchak va tezlikni tanlang, keyin <b>Otish</b>ni bosing. To‘pni binafsha nishonga tushiring. Oy yoki Marsda nima o‘zgarishini ham sinab ko‘ring! <a href="loyihalar/fizika-laboratoriyasi.html">Qanday ishlaydi →</a></p>
         </div>
 
         <form class="lab__controls" id="lab-form">
           <div class="slider">
-            <span class="slider__top"><label for="lab-angle">Burchak, θ</label><output id="out-angle" for="lab-angle">45°</output></span>
+            <span class="slider__top"><label for="lab-angle" data-en="Angle, θ">Burchak, θ</label><output id="out-angle" for="lab-angle">45°</output></span>
             <input type="range" id="lab-angle" min="10" max="80" step="1" value="45" aria-valuetext="45 gradus">
           </div>
           <div class="slider">
-            <span class="slider__top"><label for="lab-speed">Tezlik, v</label><output id="out-speed" for="lab-speed">20 m/s</output></span>
+            <span class="slider__top"><label for="lab-speed" data-en="Speed, v">Tezlik, v</label><output id="out-speed" for="lab-speed">20 m/s</output></span>
             <input type="range" id="lab-speed" min="5" max="30" step="1" value="20" aria-valuetext="20 metr sekundiga">
           </div>
 
           <fieldset class="seg">
-            <legend>Qayerda otamiz?</legend>
-            <label><input type="radio" name="sayyora" value="yer" checked><span>Yer</span></label>
+            <legend data-en="Where do we launch?">Qayerda otamiz?</legend>
+            <label><input type="radio" name="sayyora" value="yer" checked><span data-en="Earth">Yer</span></label>
             <label><input type="radio" name="sayyora" value="mars"><span>Mars</span></label>
-            <label><input type="radio" name="sayyora" value="oy"><span>Oy</span></label>
+            <label><input type="radio" name="sayyora" value="oy"><span data-en="Moon">Oy</span></label>
           </fieldset>
 
           <div class="facts readout">
-            <div><b class="display" id="r-range">—</b><small>Masofa, m</small></div>
-            <div><b class="display" id="r-height">—</b><small>Balandlik, m</small></div>
-            <div><b class="display" id="r-time">—</b><small>Vaqt, s</small></div>
+            <div><b class="display" id="r-range">—</b><small data-en="Range, m">Masofa, m</small></div>
+            <div><b class="display" id="r-height">—</b><small data-en="Height, m">Balandlik, m</small></div>
+            <div><b class="display" id="r-time">—</b><small data-en="Time, s">Vaqt, s</small></div>
           </div>
 
           <p class="label lab__score" id="lab-hits">Nishon: 0</p>
           <div class="lab__actions">
-            <button class="btn" type="submit">Otish
+            <button class="btn" type="submit"><span data-en="Launch">Otish</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="btn btn--ghost" type="button" id="lab-clear">Tozalash</button>
+            <button class="btn btn--ghost" type="button" id="lab-clear" data-en="Clear">Tozalash</button>
           </div>
           <p class="lab__msg" id="lab-msg" role="status"></p>
         </form>
@@ -187,35 +265,35 @@
       <!-- ===== 02. MAYATNIK ===== -->
       <div class="lab" id="exp-mayatnik" role="tabpanel" aria-labelledby="tab-mayatnik" hidden>
         <div class="lab__stage">
-          <p class="label label--row"><span>Tajriba: mayatnik</span><span>T = 2π · √(L / g)</span></p>
+          <p class="label label--row"><span data-en="Experiment: pendulum">Tajriba: mayatnik</span><span>T = 2π · √(L / g)</span></p>
           <div class="lab__canvas">
-            <canvas id="m-canvas" role="img" aria-label="Tebranayotgan mayatnik"></canvas>
+            <canvas id="m-canvas" role="img" aria-label="Tebranayotgan mayatnik" data-en-aria-label="A swinging pendulum"></canvas>
           </div>
-          <p class="small" id="m-izoh">Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.</p>
+          <p class="small" id="m-izoh" data-en="Pick the string length and the starting angle, then press <b>Release</b>. The site measures the time of one full swing — the period — by itself.">Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.</p>
         </div>
 
         <form class="lab__controls" id="m-form">
-          <p class="lab__task"><span class="label">Vazifa</span><b id="m-vazifa">Davrni 2.0 s qiling</b></p>
+          <p class="lab__task"><span class="label" data-en="Task">Vazifa</span><b id="m-vazifa">Davrni 2.0 s qiling</b></p>
           <div class="slider">
-            <span class="slider__top"><label for="m-uzunlik">Ip uzunligi, L</label><output id="m-out-uzunlik" for="m-uzunlik">1.00 m</output></span>
+            <span class="slider__top"><label for="m-uzunlik" data-en="String length, L">Ip uzunligi, L</label><output id="m-out-uzunlik" for="m-uzunlik">1.00 m</output></span>
             <input type="range" id="m-uzunlik" min="0.25" max="2.5" step="0.05" value="1" aria-valuetext="1 metr">
           </div>
           <div class="slider">
-            <span class="slider__top"><label for="m-burchak">Og‘ish burchagi, θ₀</label><output id="m-out-burchak" for="m-burchak">20°</output></span>
+            <span class="slider__top"><label for="m-burchak" data-en="Start angle, θ₀">Og‘ish burchagi, θ₀</label><output id="m-out-burchak" for="m-burchak">20°</output></span>
             <input type="range" id="m-burchak" min="5" max="70" step="1" value="20" aria-valuetext="20 gradus">
           </div>
 
           <fieldset class="seg">
-            <legend>Qayerda tebranadi?</legend>
-            <label><input type="radio" name="m-sayyora" value="yer" checked><span>Yer</span></label>
+            <legend data-en="Where does it swing?">Qayerda tebranadi?</legend>
+            <label><input type="radio" name="m-sayyora" value="yer" checked><span data-en="Earth">Yer</span></label>
             <label><input type="radio" name="m-sayyora" value="mars"><span>Mars</span></label>
-            <label><input type="radio" name="m-sayyora" value="oy"><span>Oy</span></label>
+            <label><input type="radio" name="m-sayyora" value="oy"><span data-en="Moon">Oy</span></label>
           </fieldset>
 
           <div class="facts readout">
-            <div><b class="display" id="m-formula">—</b><small>Formula, s</small></div>
-            <div><b class="display" id="m-olchangan">—</b><small>O‘lchangan, s</small></div>
-            <div><b class="display" id="m-tezlik">—</b><small>Maks. tezlik, m/s</small></div>
+            <div><b class="display" id="m-formula">—</b><small data-en="Formula, s">Formula, s</small></div>
+            <div><b class="display" id="m-olchangan">—</b><small data-en="Measured, s">O‘lchangan, s</small></div>
+            <div><b class="display" id="m-tezlik">—</b><small data-en="Max speed, m/s">Maks. tezlik, m/s</small></div>
           </div>
 
           <p class="label lab__score" id="m-ball">Bajarildi: 0</p>
@@ -223,7 +301,7 @@
             <button class="btn" type="submit" id="m-start">Qo‘yib yuborish
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="btn btn--ghost" type="button" id="m-qayta">Qayta</button>
+            <button class="btn btn--ghost" type="button" id="m-qayta" data-en="Reset">Qayta</button>
           </div>
           <p class="lab__msg" id="m-msg" role="status"></p>
         </form>
@@ -232,79 +310,128 @@
       <!-- ===== 03. YORUG'LIK SINISHI ===== -->
       <div class="lab" id="exp-nur" role="tabpanel" aria-labelledby="tab-nur" hidden>
         <div class="lab__stage">
-          <p class="label label--row"><span>Tajriba: yorug‘lik sinishi</span><span>n₁ · sin θ₁ = n₂ · sin θ₂</span></p>
+          <p class="label label--row"><span data-en="Experiment: refraction of light">Tajriba: yorug‘lik sinishi</span><span>n₁ · sin θ₁ = n₂ · sin θ₂</span></p>
           <div class="lab__canvas lab__canvas--drag">
             <canvas id="n-canvas" role="img" aria-label="Ikki muhit chegarasida sinayotgan yorug‘lik nuri"></canvas>
           </div>
-          <p class="small">Nur manbaini <b>sichqoncha yoki barmoq bilan sudrang</b> yoki surgichdan foydalaning. Muhitlarni almashtirib, nur qanday sinishini kuzating.</p>
+          <p class="small" data-en="<b>Drag the light source with your mouse or finger</b>, or use the slider. Swap the materials and watch how the ray bends.">Nur manbaini <b>sichqoncha yoki barmoq bilan sudrang</b> yoki surgichdan foydalaning. Muhitlarni almashtirib, nur qanday sinishini kuzating.</p>
         </div>
 
         <div class="lab__controls" id="n-form">
-          <p class="lab__task"><span class="label">Vazifa</span><b id="n-vazifa">—</b></p>
+          <p class="lab__task"><span class="label" data-en="Task">Vazifa</span><b id="n-vazifa">—</b></p>
           <div class="slider">
-            <span class="slider__top"><label for="n-burchak">Tushish burchagi, θ₁</label><output id="n-out-burchak" for="n-burchak">40°</output></span>
+            <span class="slider__top"><label for="n-burchak" data-en="Angle of incidence, θ₁">Tushish burchagi, θ₁</label><output id="n-out-burchak" for="n-burchak">40°</output></span>
             <input type="range" id="n-burchak" min="0" max="90" step="1" value="40" aria-valuetext="40 gradus">
           </div>
 
           <fieldset class="seg seg--4">
-            <legend>Nur qayerdan keladi (yuqori muhit)</legend>
-            <label><input type="radio" name="n-muhit1" value="havo" checked><span>Havo</span></label>
-            <label><input type="radio" name="n-muhit1" value="suv"><span>Suv</span></label>
-            <label><input type="radio" name="n-muhit1" value="shisha"><span>Shisha</span></label>
-            <label><input type="radio" name="n-muhit1" value="olmos"><span>Olmos</span></label>
+            <legend data-en="Where the ray comes from (top material)">Nur qayerdan keladi (yuqori muhit)</legend>
+            <label><input type="radio" name="n-muhit1" value="havo" checked><span data-en="Air">Havo</span></label>
+            <label><input type="radio" name="n-muhit1" value="suv"><span data-en="Water">Suv</span></label>
+            <label><input type="radio" name="n-muhit1" value="shisha"><span data-en="Glass">Shisha</span></label>
+            <label><input type="radio" name="n-muhit1" value="olmos"><span data-en="Diamond">Olmos</span></label>
           </fieldset>
           <fieldset class="seg seg--4">
-            <legend>Nur qayerga o‘tadi (pastki muhit)</legend>
-            <label><input type="radio" name="n-muhit2" value="havo"><span>Havo</span></label>
-            <label><input type="radio" name="n-muhit2" value="suv" checked><span>Suv</span></label>
-            <label><input type="radio" name="n-muhit2" value="shisha"><span>Shisha</span></label>
-            <label><input type="radio" name="n-muhit2" value="olmos"><span>Olmos</span></label>
+            <legend data-en="Where the ray goes (bottom material)">Nur qayerga o‘tadi (pastki muhit)</legend>
+            <label><input type="radio" name="n-muhit2" value="havo"><span data-en="Air">Havo</span></label>
+            <label><input type="radio" name="n-muhit2" value="suv" checked><span data-en="Water">Suv</span></label>
+            <label><input type="radio" name="n-muhit2" value="shisha"><span data-en="Glass">Shisha</span></label>
+            <label><input type="radio" name="n-muhit2" value="olmos"><span data-en="Diamond">Olmos</span></label>
           </fieldset>
 
           <div class="facts readout">
-            <div><b class="display" id="n-sinish">—</b><small>Sinish, θ₂</small></div>
-            <div><b class="display" id="n-kritik">—</b><small>Kritik burchak</small></div>
-            <div><b class="display" id="n-nisbat">—</b><small>Sindirish nisbati</small></div>
+            <div><b class="display" id="n-sinish">—</b><small data-en="Refraction, θ₂">Sinish, θ₂</small></div>
+            <div><b class="display" id="n-kritik">—</b><small data-en="Critical angle">Kritik burchak</small></div>
+            <div><b class="display" id="n-nisbat">—</b><small data-en="Index ratio">Sindirish nisbati</small></div>
           </div>
 
           <p class="label lab__score" id="n-ball">Bajarildi: 0</p>
           <p class="lab__msg" id="n-msg" role="status"></p>
         </div>
       </div>
+
+      <!-- ===== 04. PENALTI (futbol + fizika) ===== -->
+      <div class="lab" id="exp-penalti" role="tabpanel" aria-labelledby="tab-penalti" hidden>
+        <div class="lab__stage">
+          <p class="label label--row"><span data-en="Experiment: penalty kick">Tajriba: penalti zarbasi</span><span>y = x · tg α − g · x² / (2v² · cos² α)</span></p>
+          <div class="lab__canvas lab__canvas--aim">
+            <canvas id="p-canvas" role="img" aria-label="Penalti: darvoza, darvozabon va to‘p — zarba beruvchi tomondan ko‘rinish" data-en-aria-label="Penalty: the goal, the keeper and the ball, seen from behind the kicker"></canvas>
+          </div>
+          <p class="small" data-en="<b>Tap anywhere on the goal</b> to aim there (or use the sliders). Then press <b>Shoot!</b> A harder kick beats the keeper sooner, but it is less accurate.">Darvozaning <b>istalgan joyiga bosing</b> — mo‘ljal o‘sha yerga o‘rnatiladi (yoki surgichlardan foydalaning). Keyin <b>Zarba!</b> Kuchli zarba darvozabondan tezroq yetib boradi, lekin aniqligi pasayadi.</p>
+        </div>
+
+        <form class="lab__controls" id="p-form">
+          <p class="lab__task"><span class="label" data-en="Shoot-out">Seriya</span><b id="p-seriya">5 ta zarbadan 3 ta gol uring</b></p>
+          <div class="slider">
+            <span class="slider__top"><label for="p-yon" data-en="Direction, φ">Yo‘nalish, φ</label><output id="p-out-yon" for="p-yon">8° o‘ngga</output></span>
+            <input type="range" id="p-yon" min="-20" max="20" step="0.5" value="8" aria-valuetext="8 gradus o‘ngga">
+          </div>
+          <div class="slider">
+            <span class="slider__top"><label for="p-burchak" data-en="Lift, α">Ko‘tarilish, α</label><output id="p-out-burchak" for="p-burchak">10°</output></span>
+            <input type="range" id="p-burchak" min="0" max="25" step="0.5" value="10" aria-valuetext="10 gradus">
+          </div>
+          <div class="slider">
+            <span class="slider__top"><label for="p-kuch" data-en="Kick speed, v">Zarba tezligi, v</label><output id="p-out-kuch" for="p-kuch">22 m/s</output></span>
+            <input type="range" id="p-kuch" min="12" max="32" step="1" value="22" aria-valuetext="22 metr sekundiga">
+          </div>
+
+          <fieldset class="seg">
+            <legend data-en="Where do we play?">Qayerda o‘ynaymiz?</legend>
+            <label><input type="radio" name="p-sayyora" value="yer" checked><span data-en="Earth">Yer</span></label>
+            <label><input type="radio" name="p-sayyora" value="mars"><span>Mars</span></label>
+            <label><input type="radio" name="p-sayyora" value="oy"><span data-en="Moon">Oy</span></label>
+          </fieldset>
+
+          <div class="facts readout">
+            <div><b class="display" id="p-vaqt">—</b><small data-en="Flight, s">Uchish, s</small></div>
+            <div><b class="display" id="p-balandlik">—</b><small data-en="Height, m">Balandlik, m</small></div>
+            <div><b class="display" id="p-kmh">—</b><small data-en="km/h">km/soat</small></div>
+          </div>
+
+          <p class="label lab__score" id="p-ball">Gol: 0 / 0</p>
+          <div class="lab__actions">
+            <button class="btn" type="submit" id="p-zarba"><span data-en="Shoot!">Zarba!</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="btn btn--ghost" type="button" id="p-qayta" data-en="Reset">Qayta</button>
+          </div>
+          <p class="lab__msg" id="p-msg" role="status"></p>
+        </form>
+      </div>
     </section>
 
-    <!-- 004 — Yo'l va ko'nikmalar (foizsiz: faqat halol darajalar) -->
+    <!-- 005 — Yo'l va ko'nikmalar (foizsiz: faqat halol darajalar) -->
     <section class="panel c-12" id="yol" aria-labelledby="h-yol">
-      <header class="panel__head"><span class="idx">004</span><h2 id="h-yol">Yo‘l va ko‘nikmalar</h2><span class="code">Bosqich 03 / 05</span></header>
+      <header class="panel__head"><span class="idx">005</span><h2 id="h-yol" data-en="Path &amp; skills">Yo‘l va ko‘nikmalar</h2><span class="code" data-en="Stage 03 / 05">Bosqich 03 / 05</span></header>
 
       <ol class="route">
-        <li class="done"><small>01</small><span class="node" aria-hidden="true"></span><b>HTML</b><em>Tuzilish</em></li>
-        <li class="done"><small>02</small><span class="node" aria-hidden="true"></span><b>CSS</b><em>Dizayn</em></li>
-        <li class="now" aria-current="step"><small>03</small><span class="node" aria-hidden="true"></span><b>JavaScript</b><em>Hozir</em></li>
-        <li><small>04</small><span class="node" aria-hidden="true"></span><b>Loyihalar</b><em>Keyingi</em></li>
-        <li><small>05</small><span class="node" aria-hidden="true"></span><b>Dasturchi</b><em>Maqsad</em></li>
+        <li class="done"><small>01</small><span class="node" aria-hidden="true"></span><b>HTML</b><em data-en="Structure">Tuzilish</em></li>
+        <li class="done"><small>02</small><span class="node" aria-hidden="true"></span><b>CSS</b><em data-en="Design">Dizayn</em></li>
+        <li class="now" aria-current="step"><small>03</small><span class="node" aria-hidden="true"></span><b>JavaScript</b><em data-en="Now">Hozir</em></li>
+        <li><small>04</small><span class="node" aria-hidden="true"></span><b data-en="Projects">Loyihalar</b><em data-en="Next">Keyingi</em></li>
+        <li><small>05</small><span class="node" aria-hidden="true"></span><b data-en="Developer">Dasturchi</b><em data-en="Goal">Maqsad</em></li>
       </ol>
 
       <div class="skills">
         <div class="skills__group">
-          <h3><i class="k" aria-hidden="true"></i>Tanishman</h3>
+          <h3><i class="k" aria-hidden="true"></i><span data-en="Familiar">Tanishman</span></h3>
           <ul>
-            <li><b>HTML</b> — sahifa tuzilishi, semantik teglar</li>
-            <li><b>CSS</b> — grid, o‘zgaruvchilar, moslashuvchan dizayn</li>
-            <li><b>Git</b> — commit va GitHub’ga yuklash</li>
+            <li data-en="<b>HTML</b> — page structure, semantic tags"><b>HTML</b> — sahifa tuzilishi, semantik teglar</li>
+            <li data-en="<b>CSS</b> — grid, variables, responsive design"><b>CSS</b> — grid, o‘zgaruvchilar, moslashuvchan dizayn</li>
+            <li data-en="<b>Git</b> — commits and pushing to GitHub"><b>Git</b> — commit va GitHub’ga yuklash</li>
           </ul>
         </div>
         <div class="skills__group">
-          <h3><i class="c" aria-hidden="true"></i>O‘rganyapman</h3>
+          <h3><i class="c" aria-hidden="true"></i><span data-en="Learning">O‘rganyapman</span></h3>
           <ul>
-            <li><b>JavaScript</b> — funksiyalar, hodisalar, DOM</li>
-            <li><b>Canvas</b> — fizika tajribasida chizish</li>
+            <li data-en="<b>JavaScript</b> — functions, events, the DOM"><b>JavaScript</b> — funksiyalar, hodisalar, DOM</li>
+            <li data-en="<b>Canvas</b> — drawing in the physics lab"><b>Canvas</b> — fizika tajribasida chizish</li>
           </ul>
         </div>
         <div class="skills__group">
-          <h3><i class="l" aria-hidden="true"></i>Rejada</h3>
+          <h3><i class="l" aria-hidden="true"></i><span data-en="Planned">Rejada</span></h3>
           <ul>
-            <li><b>API</b> bilan ishlash</li>
+            <li data-en="Working with <b>APIs</b>"><b>API</b> bilan ishlash</li>
             <li><b>Python</b></li>
           </ul>
         </div>
@@ -312,21 +439,21 @@
 
       <div class="yol__foot">
         <div class="progress">
-          <p class="label label--row"><span>Bosqichlar</span><span>2 / 5 tugallandi</span></p>
+          <p class="label label--row"><span data-en="Stages">Bosqichlar</span><span data-en="2 / 5 done">2 / 5 tugallandi</span></p>
           <div class="progress__bar" aria-hidden="true"><i></i><i></i></div>
         </div>
-        <p class="label">Vositalar: VS Code · Git · GitHub · Claude</p>
+        <p class="label" data-en="Tools: VS Code · Git · GitHub · Claude">Vositalar: VS Code · Git · GitHub · Claude</p>
       </div>
     </section>
 
-    <!-- 005 — O'rganish kundaligi -->
+    <!-- 006 — O'rganish kundaligi -->
     <section class="panel c-7 w-r" id="kundalik" aria-labelledby="h-log">
-      <header class="panel__head"><span class="idx">005</span><h2 id="h-log">O‘rganish kundaligi</h2><span class="code" id="log-count">Yozuvlar</span></header>
+      <header class="panel__head"><span class="idx">006</span><h2 id="h-log" data-en="Learning diary">O‘rganish kundaligi</h2><span class="code" id="log-count">Yozuvlar</span></header>
 
       <div class="diary__intro">
         <p class="figure display" id="log-total">04</p>
         <div>
-          <p class="small">Har safar yangi narsa o‘rganganimda shu yerga qisqacha yozib boraman — eng yangisi tepada.</p>
+          <p class="small" data-en="Every time I learn something new, I write a short note here — newest on top.">Har safar yangi narsa o‘rganganimda shu yerga qisqacha yozib boraman — eng yangisi tepada.</p>
           <p class="label legend diary__legend">
             <span><i class="t-html"></i>HTML</span>
             <span><i class="t-css"></i>CSS</span>
@@ -339,38 +466,38 @@
       <!--
         YANGI YOZUV QO'SHISH: pastdagi <li> ... </li> blokidan birini nusxalab,
         ro'yxatning ENG TEPASIGA qo'ying va sana, teg, sarlavha, matnni o'zgartiring.
-        Teglar: t-html, t-css, t-js, t-git
+        Teglar: t-html, t-css, t-js, t-git.  data-en — o'sha matnning inglizchasi (xohlasangiz).
       -->
       <ol class="log" id="log">
         <li class="log__item">
           <time class="mono" datetime="2026-11-16">16.11.2026</time>
           <span class="log__tag t-css">CSS</span>
-          <div><h3>Saytga yangi uslub</h3><p>Saytimni texnik “infografika” uslubiga o‘tkazdim. Sahifani 12 ta ustunli to‘r (grid) yordamida qurish mumkinligini bildim.</p></div>
+          <div><h3 data-en="A new style for my site">Saytga yangi uslub</h3><p data-en="I switched my site to a technical “infographic” style and learned that a page can be built on a 12-column grid.">Saytimni texnik “infografika” uslubiga o‘tkazdim. Sahifani 12 ta ustunli to‘r (grid) yordamida qurish mumkinligini bildim.</p></div>
         </li>
         <li class="log__item">
           <time class="mono" datetime="2026-11-15">15.11.2026</time>
           <span class="log__tag t-css">CSS</span>
-          <div><h3>Ranglar va o‘zgaruvchilar</h3><p>Sayt ranglarini o‘zgartirdim. CSS o‘zgaruvchisini bir joyda almashtirsam, butun sayt rangi o‘zgarishini ko‘rdim.</p></div>
+          <div><h3 data-en="Colours and variables">Ranglar va o‘zgaruvchilar</h3><p data-en="I changed my site’s colours and saw that changing one CSS variable recolours the whole site.">Sayt ranglarini o‘zgartirdim. CSS o‘zgaruvchisini bir joyda almashtirsam, butun sayt rangi o‘zgarishini ko‘rdim.</p></div>
         </li>
         <li class="log__item">
           <time class="mono" datetime="2026-11-13">13.11.2026</time>
           <span class="log__tag t-git">Git</span>
-          <div><h3>Birinchi commit</h3><p>Loyihamni GitHub’ga yukladim. Git kodning har bir versiyasini saqlab borishini bildim.</p></div>
+          <div><h3 data-en="My first commit">Birinchi commit</h3><p data-en="I uploaded my project to GitHub and learned that Git keeps every version of the code.">Loyihamni GitHub’ga yukladim. Git kodning har bir versiyasini saqlab borishini bildim.</p></div>
         </li>
         <li class="log__item">
           <time class="mono" datetime="2026-11-13">13.11.2026</time>
           <span class="log__tag t-html">HTML</span>
-          <div><h3>Birinchi saytim</h3><p>Hayotimdagi birinchi saytni yaratdim. HTML — sahifaning skeleti, CSS — kiyimi, JavaScript — miyasi ekan.</p></div>
+          <div><h3 data-en="My first website">Birinchi saytim</h3><p data-en="I built the first website of my life. HTML is the skeleton of a page, CSS its clothes and JavaScript its brain.">Hayotimdagi birinchi saytni yaratdim. HTML — sahifaning skeleti, CSS — kiyimi, JavaScript — miyasi ekan.</p></div>
         </li>
       </ol>
 
       <button class="more" id="log-more" type="button" hidden aria-expanded="false" aria-controls="log">Hammasini ko‘rsatish</button>
     </section>
 
-    <!-- 006 — Terminal -->
+    <!-- 007 — Terminal -->
     <section class="panel c-5" id="terminal" aria-labelledby="h-term">
-      <header class="panel__head"><span class="idx">006</span><h2 id="h-term">Terminal</h2><span class="code">Bash</span></header>
-      <p class="small">Dasturchilar kompyuter bilan shunday gaplashadi. Buyruq yozib, Enter bosing — masalan <code>yordam</code>.</p>
+      <header class="panel__head"><span class="idx">007</span><h2 id="h-term">Terminal</h2><span class="code">Bash</span></header>
+      <p class="small" data-en="This is how developers talk to computers. Type a command and press Enter — try <code>help</code>.">Dasturchilar kompyuter bilan shunday gaplashadi. Buyruq yozib, Enter bosing — masalan <code>yordam</code>.</p>
       <div class="terminal" id="term-body">
         <div id="term-output" aria-live="polite"></div>
         <form class="terminal__line" id="term-form">
@@ -378,32 +505,33 @@
           <input id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false">
         </form>
       </div>
-      <div class="chips" role="group" aria-label="Tezkor buyruqlar">
-        <button type="button" data-cmd="yordam">yordam</button>
-        <button type="button" data-cmd="haqimda">haqimda</button>
-        <button type="button" data-cmd="loyihalar">loyihalar</button>
-        <button type="button" data-cmd="kundalik">kundalik</button>
-        <button type="button" data-cmd="hazil">hazil</button>
-        <button type="button" data-cmd="tozalash">tozalash</button>
+      <!-- data-cmd — o'zbekcha buyruq, data-cmd-en — inglizcha (til almashganda tugmalar ham almashadi) -->
+      <div class="chips" role="group" aria-label="Tezkor buyruqlar" data-en-aria-label="Quick commands">
+        <button type="button" data-cmd="yordam" data-cmd-en="help" data-en="help">yordam</button>
+        <button type="button" data-cmd="haqimda" data-cmd-en="about" data-en="about">haqimda</button>
+        <button type="button" data-cmd="loyihalar" data-cmd-en="projects" data-en="projects">loyihalar</button>
+        <button type="button" data-cmd="kundalik" data-cmd-en="diary" data-en="diary">kundalik</button>
+        <button type="button" data-cmd="hazil" data-cmd-en="joke" data-en="joke">hazil</button>
+        <button type="button" data-cmd="tozalash" data-cmd-en="clear" data-en="clear">tozalash</button>
       </div>
     </section>
 
-    <!-- 007 — Aloqa -->
+    <!-- 008 — Aloqa -->
     <section class="panel c-12" id="aloqa" aria-labelledby="h-aloqa">
-      <header class="panel__head"><span class="idx">007</span><h2 id="h-aloqa">Aloqa</h2><span class="code">Telegram afzal</span></header>
+      <header class="panel__head"><span class="idx">008</span><h2 id="h-aloqa" data-en="Contact">Aloqa</h2><span class="code" data-en="Telegram preferred">Telegram afzal</span></header>
       <div class="aloqa">
         <ul class="contacts">
           <li>
             <small>Telegram</small>
             <a href="https://t.me/sunnatjon_dev" target="_blank" rel="noopener">@sunnatjon_dev</a>
-            <button class="copy" type="button" data-copy="@sunnatjon_dev" aria-label="Telegram manzilini nusxalash">
+            <button class="copy" type="button" data-copy="@sunnatjon_dev" aria-label="Telegram manzilini nusxalash" data-en-aria-label="Copy Telegram username">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V3h12"/></svg>
             </button>
           </li>
           <li>
             <small>Gmail</small>
             <a href="mailto:gulbayevsunnatjon@gmail.com">gulbayevsunnatjon@gmail.com</a>
-            <button class="copy" type="button" data-copy="gulbayevsunnatjon@gmail.com" aria-label="Emailni nusxalash">
+            <button class="copy" type="button" data-copy="gulbayevsunnatjon@gmail.com" aria-label="Emailni nusxalash" data-en-aria-label="Copy email address">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V3h12"/></svg>
             </button>
           </li>
@@ -414,20 +542,20 @@
         </ul>
 
         <form class="form" id="xabar-form">
-          <p class="label">Yoki shu yerdan yozing</p>
+          <p class="label" data-en="Or write to me here">Yoki shu yerdan yozing</p>
           <div class="form__row">
             <label class="field">
-              <span>Ismingiz</span>
-              <input name="ism" required maxlength="60" placeholder="Masalan: Ali" autocomplete="name">
+              <span data-en="Your name">Ismingiz</span>
+              <input name="ism" required maxlength="60" placeholder="Masalan: Ali" data-en-placeholder="e.g. Alex" autocomplete="name">
             </label>
             <label class="field">
-              <span>Xabaringiz</span>
-              <textarea name="xabar" required rows="3" maxlength="1000" placeholder="Salom, Sunnatjon! …"></textarea>
+              <span data-en="Your message">Xabaringiz</span>
+              <textarea name="xabar" required rows="3" maxlength="1000" placeholder="Salom, Sunnatjon! …" data-en-placeholder="Hi, Sunnatjon! …"></textarea>
             </label>
           </div>
           <div class="form__foot">
-            <p class="small">Telegram tayyor xabar bilan ochiladi — faqat «Yuborish»ni bosasiz.</p>
-            <button class="btn" type="submit">Telegram orqali yuborish
+            <p class="small" data-en="Telegram opens with your message ready — you just press “Send”.">Telegram tayyor xabar bilan ochiladi — faqat «Yuborish»ni bosasiz.</p>
+            <button class="btn" type="submit"><span data-en="Send via Telegram">Telegram orqali yuborish</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -439,25 +567,49 @@
 
   <!-- ===== 3. PASTKI QISM ===== -->
   <footer class="foot">
-    <p class="foot__big display">Kod bilan<br>yaratilgan</p>
+    <p class="foot__big display" data-en="Made<br>with code">Kod bilan<br>yaratilgan</p>
     <div class="foot__side">
       <svg class="barcode" data-barcode="EAT-SLEEP-CODE-REPEAT" aria-hidden="true"></svg>
       <!-- Halollik: saytni kim va qanday qurgani ochiq yozilgan -->
-      <p class="foot__credit">Sayt <b>Claude</b> (sun’iy intellekt) yordamida qurilgan. G‘oyalar, mazmun va dizayn tanlovlari — meniki; kodni o‘qib, o‘rganib boryapman. <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Manba kodi ↗</a></p>
+      <p class="foot__credit" data-en='Built with the help of <b>Claude</b> (an AI). The ideas, content and design choices are mine; I’m reading and learning the code as I go. <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Source code ↗</a>'>Sayt <b>Claude</b> (sun’iy intellekt) yordamida qurilgan. G‘oyalar, mazmun va dizayn tanlovlari — meniki; kodni o‘qib, o‘rganib boryapman. <a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Manba kodi ↗</a></p>
+      <p class="foot__hint mono" data-en="Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> — or look for the secret 🤫">Maslahat: <kbd>Ctrl</kbd> <kbd>K</kbd> ni bosing — yoki sirni qidiring 🤫</p>
       <p class="mono">© <span id="yil">2026</span> Sunnatjon Gulboyev</p>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- ===== Buyruqlar oynasi (Ctrl + K) — ichidagi ro'yxatni js/buyruqlar.js to'ldiradi ===== -->
+  <dialog class="kbar" id="kbar" aria-labelledby="kbar-sarlavha">
+    <h2 class="sr-only" id="kbar-sarlavha" data-en="Command menu">Buyruqlar oynasi</h2>
+    <div class="kbar__top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="kbar-input" type="text" placeholder="Qayerga boramiz? Yozing…" data-en-placeholder="Where to? Start typing…" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="kbar-list" aria-autocomplete="list" aria-label="Buyruq yoki bo‘lim nomi" data-en-aria-label="Command or section name">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="kbar__list" id="kbar-list" role="listbox" aria-label="Natijalar" data-en-aria-label="Results"></ul>
+    <p class="kbar__foot mono" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> <i data-en="select">tanlash</i></span>
+      <span><kbd>Enter</kbd> <i data-en="open">ochish</i></span>
+      <span><kbd>Esc</kbd> <i data-en="close">yopish</i></span>
+    </p>
+  </dialog>
+
   <!-- Skriptlar mavzular bo'yicha bo'lingan; "defer" — sahifa tayyor bo'lgach, shu tartibda ishga tushadi -->
-  <script src="js/asosiy.js?v=20261118b" defer></script>
-  <script src="js/github.js?v=20261118b" defer></script>
-  <script src="js/kundalik.js?v=20261118b" defer></script>
-  <script src="js/lab.js?v=20261118b" defer></script>
-  <script src="js/lab-mayatnik.js?v=20261118b" defer></script>
-  <script src="js/lab-nur.js?v=20261118b" defer></script>
-  <script src="js/lab-tablar.js?v=20261118b" defer></script>
-  <script src="js/terminal.js?v=20261118b" defer></script>
+  <script src="js/asosiy.js?v=20261203" defer></script>
+  <script src="js/til.js?v=20261203" defer></script>
+  <script src="js/effektlar.js?v=20261203" defer></script>
+  <script src="js/github.js?v=20261203" defer></script>
+  <script src="js/kundalik.js?v=20261203" defer></script>
+  <script src="js/lab.js?v=20261203" defer></script>
+  <script src="js/lab-mayatnik.js?v=20261203" defer></script>
+  <script src="js/lab-nur.js?v=20261203" defer></script>
+  <script src="js/lab-penalti.js?v=20261203" defer></script>
+  <script src="js/lab-tablar.js?v=20261203" defer></script>
+  <script src="js/terminal.js?v=20261203" defer></script>
+  <script src="js/kosmos.js?v=20261203" defer></script>
+  <script src="js/buyruqlar.js?v=20261203" defer></script>
+  <script src="js/pwa.js?v=20261203" defer></script>
 </body>
 </html>

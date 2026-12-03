@@ -6,6 +6,10 @@
 // Foydalanuvchi animatsiyalarni o'chirib qo'yganmi? (qulaylik uchun)
 const harakatKam = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Ikki tilli matn: T("o'zbekcha", "English") — sayt qaysi tilda bo'lsa, o'shani qaytaradi.
+// (Til almashtirish — js/til.js faylida)
+const T = (uz, en) => (document.documentElement.lang === "en" ? en : uz);
+
 
 // ----- 1. Shtrix-kod (bezak): matndagi har bir harfdan ingichka va qalin chiziqlar yasaymiz -----
 document.querySelectorAll("[data-barcode]").forEach((svg) => {
@@ -73,7 +77,7 @@ async function nusxala(matn) {
     document.execCommand("copy");
     t.remove();
   }
-  xabar("✅ Nusxalandi: " + matn);
+  xabar(T("✅ Nusxalandi: ", "✅ Copied: ") + matn);
 }
 
 document.querySelectorAll("[data-copy]").forEach((tugma) => {
@@ -92,11 +96,11 @@ document.getElementById("xabar-form").addEventListener("submit", (e) => {
   const forma = e.target;
   const ism = forma.ism.value.trim();
   const matn = forma.xabar.value.trim();
-  if (!ism || !matn) { xabar("✍️ Iltimos, ism va xabarni yozing"); return; }
+  if (!ism || !matn) { xabar(T("✍️ Iltimos, ism va xabarni yozing", "✍️ Please write your name and a message")); return; }
 
-  const tayyorXabar = `Salom! Men ${ism}. Saytingizdan yozyapman:\n\n${matn}`;
+  const tayyorXabar = T(`Salom! Men ${ism}. Saytingizdan yozyapman:\n\n${matn}`, `Hi! I'm ${ism}, writing from your website:\n\n${matn}`);
   window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(tayyorXabar)}`, "_blank", "noopener");
-  xabar("✈️ Telegram ochilmoqda…");
+  xabar(T("✈️ Telegram ochilmoqda…", "✈️ Opening Telegram…"));
   forma.reset();
 });
 
@@ -105,9 +109,86 @@ document.getElementById("xabar-form").addEventListener("submit", (e) => {
 document.getElementById("yil").textContent = new Date().getFullYear();
 
 
-// ----- 7. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
+
+// ----- 7. Yozuv effekti: "Hozir: ..." jumlalari o'zi yozilib, o'chib turadi -----
+// Jumlalar HTML'da: data-typer (o'zbekcha) va data-en-typer (inglizcha), "|" bilan ajratilgan.
+const yozgich = document.querySelector("[data-typer]");
+if (yozgich && !harakatKam) {
+  const jumlalarniOl = () =>
+    T(yozgich.dataset.typer, yozgich.dataset.enTyper || yozgich.dataset.typer)
+      .split("|").map((j) => j.trim()).filter(Boolean);
+  let jumlalar = jumlalarniOl();
+
+  // Ekran o'quvchi dasturlar har harfni o'qib charchatmasin: ular faqat birinchi jumlani eshitadi
+  const ekranOquvchi = document.createElement("span");
+  ekranOquvchi.className = "sr-only";
+  ekranOquvchi.textContent = jumlalar[0];
+  yozgich.after(ekranOquvchi);
+  yozgich.setAttribute("aria-hidden", "true");
+
+  let jumla = 0;                       // qaysi jumla
+  let harf = jumlalar[0].length;       // nechta harf yozilgan (birinchisi tayyor turibdi)
+  let ochiryapti = true;               // birinchi jumla o'qilgach — o'chirishdan boshlaymiz
+  let taymer;
+
+  function tik() {
+    const matn = jumlalar[jumla];
+    harf += ochiryapti ? -1 : 1;
+    yozgich.textContent = matn.slice(0, harf);
+
+    let kutish = ochiryapti ? 35 : 70;                    // o'chirish yozishdan tezroq
+    if (!ochiryapti && harf === matn.length) { ochiryapti = true; kutish = 2600; }   // to'liq jumla — biroz o'qisin
+    else if (ochiryapti && harf === 0) {
+      ochiryapti = false;
+      jumla = (jumla + 1) % jumlalar.length;
+      kutish = 400;
+    }
+    taymer = setTimeout(tik, kutish);
+  }
+  // Birinchi jumla tayyor turadi — mehmon uni o'qib ulgursin, keyin effekt boshlanadi
+  taymer = setTimeout(tik, 3000);
+
+  // Til almashsa — yangi tildagi jumlalar bilan boshidan boshlaymiz
+  document.addEventListener("til:almashdi", () => {
+    clearTimeout(taymer);
+    jumlalar = jumlalarniOl();
+    jumla = 0;
+    harf = jumlalar[0].length;
+    ochiryapti = true;
+    yozgich.textContent = ekranOquvchi.textContent = jumlalar[0];
+    taymer = setTimeout(tik, 3000);
+  });
+}
+
+
+// ----- 8. "Hozir" bo'limi: qachon yangilangani ("3 kun oldin") -----
+function hozirSanasi() {
+  const el = document.getElementById("hozir-sana");
+  if (!el) return;
+  const kun = Math.floor((Date.now() - new Date(el.dateTime + "T00:00:00")) / 864e5);
+  const qachon = kun <= 0 ? T("bugun", "today")
+    : kun === 1 ? T("kecha", "yesterday")
+    : T(`${kun} kun oldin`, `${kun} days ago`);
+  el.textContent = T("Yangilandi: ", "Updated ") + qachon;
+}
+hozirSanasi();
+document.addEventListener("til:almashdi", hozirSanasi);
+
+
+// ----- 9. data-tab="..." havolalari: bosilganda laboratoriyaning kerakli tajribasi ochiladi -----
+// (Masalan, "Hozir" bo'limidagi "o'ynab ko'ring" → Penalti)
+document.addEventListener("click", (e) => {
+  const havola = e.target.closest?.("[data-tab]");
+  if (havola) document.getElementById(havola.dataset.tab)?.click();
+});
+
+
+// ----- 10. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
 console.log(
-  "%cSalom, dasturchi! 👋\n%cKodimni ko‘ryapsizmi? Bu mening birinchi loyiham. Gmail: gulbayevsunnatjon@gmail.com",
+  "%c" + T("Salom, dasturchi! 👋", "Hi, developer! 👋") + "\n%c" +
+  T("Kodimni ko‘ryapsizmi? Bu mening birinchi loyiham. Yashirin sovg‘a ham bor — terminalga “sir” deb yozing 😉",
+    "Reading my code? This is my first project. There’s a secret too — type “secret” in the terminal 😉") +
+  "\nGmail: gulbayevsunnatjon@gmail.com",
   "font-size:18px;font-weight:bold;color:#a78bfa",
   "font-size:13px;color:#888"
 );

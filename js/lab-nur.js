@@ -8,10 +8,10 @@
 // to'liq orqaga qaytadi: TO'LIQ ICHKI QAYTISH. Optik tolalar (internet kabeli) shu hodisada ishlaydi.
 (() => {
   const muhitlar = {
-    havo:   { nom: "Havo",   n: 1.00 },
-    suv:    { nom: "Suv",    n: 1.33 },
-    shisha: { nom: "Shisha", n: 1.50 },
-    olmos:  { nom: "Olmos",  n: 2.42 },
+    havo:   { nom: "Havo",   en: "Air",     n: 1.00 },
+    suv:    { nom: "Suv",    en: "Water",   n: 1.33 },
+    shisha: { nom: "Shisha", en: "Glass",   n: 1.50 },
+    olmos:  { nom: "Olmos",  en: "Diamond", n: 2.42 },
   };
 
   const canvas = document.getElementById("n-canvas");
@@ -32,26 +32,37 @@
   const vazifalar = [
     {
       matn: "Nurni suvga 30° burchak ostida sindiring (θ₂ = 30°)",
+      matnEn: "Refract the ray into water at 30° (θ₂ = 30°)",
       tekshir: (h) => h.m2 === "suv" && !h.toliq && Math.abs(h.theta2 - 30) <= 1,
       fakt: "Suvda nur normalga yaqinlashadi — shuning uchun hovuz tubi aslidan sayozroq ko‘rinadi.",
+      faktEn: "In water the ray bends towards the normal — that’s why a pool looks shallower than it really is.",
     },
     {
       matn: "Havodan olmosga 60° burchak ostida nur yuboring",
+      matnEn: "Send a ray from air into diamond at 60°",
       tekshir: (h) => h.m1 === "havo" && h.m2 === "olmos" && h.theta1 === 60,
       fakt: "Olmos nurni juda kuchli sindiradi (n = 2.42) — u shuning uchun shunchalik yaltiraydi.",
+      faktEn: "Diamond bends light very strongly (n = 2.42) — that’s why it sparkles so much.",
     },
     {
       matn: "Shishadan havoga: nur chegara bo‘ylab sirpanib o‘tsin (θ₂ ≥ 75°)",
+      matnEn: "Glass to air: make the ray skim along the boundary (θ₂ ≥ 75°)",
       tekshir: (h) => h.m1 === "shisha" && h.m2 === "havo" && !h.toliq && h.theta2 >= 75,
       fakt: "Siz kritik burchakka juda yaqinsiz — yana 1° qo‘shsangiz, nur umuman chiqmay qoladi!",
+      faktEn: "You’re very close to the critical angle — add 1° more and the ray won’t get out at all!",
     },
     {
       matn: "To‘liq ichki qaytishni hosil qiling — nur pastga umuman o‘tmasin",
+      matnEn: "Create total internal reflection — no light should pass below",
       tekshir: (h) => h.toliq,
       fakt: "Optik tolada (internet kabelida) yorug‘lik aynan shunday ichida «qamalib», kilometrlab yuradi.",
+      faktEn: "In an optical fibre (an internet cable) light is “trapped” exactly like this and travels for kilometres.",
     },
   ];
   let vazifaRaqami = 0, ball = 0, bajarildi = false;
+  const vazifaYoz = () => (vazifaEl.textContent = T(vazifalar[vazifaRaqami].matn, vazifalar[vazifaRaqami].matnEn));
+  // Muhit nomi sayt tilida
+  const nomi = (kalit) => T(muhitlar[kalit].nom, muhitlar[kalit].en);
 
   const tanlangan = (nom) => document.querySelector(`input[name="${nom}"]:checked`).value;
 
@@ -121,9 +132,9 @@
 
     ctx.fillStyle = ranglar.muted;
     ctx.textAlign = "left"; ctx.textBaseline = "top";
-    ctx.fillText(`${muhitlar[hol.m1].nom.toUpperCase()} · n = ${hol.n1.toFixed(2)}`, 12, 12);
+    ctx.fillText(`${nomi(hol.m1).toUpperCase()} · n = ${hol.n1.toFixed(2)}`, 12, 12);
     ctx.textBaseline = "bottom";
-    ctx.fillText(`${muhitlar[hol.m2].nom.toUpperCase()} · n = ${hol.n2.toFixed(2)}`, 12, h - 10);
+    ctx.fillText(`${nomi(hol.m2).toUpperCase()} · n = ${hol.n2.toFixed(2)}`, 12, h - 10);
 
     // Normal — chegaraga tik chiziq
     nur(cx, cy - R - 6, cx, cy + R + 6, ranglar.rule, 1, true);
@@ -146,7 +157,7 @@
     } else {
       ctx.fillStyle = ranglar.ink;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("TO‘LIQ ICHKI QAYTISH — nur pastga o‘tmaydi", cx, cy + (h - cy) / 2);
+      ctx.fillText(T("TO‘LIQ ICHKI QAYTISH — nur pastga o‘tmaydi", "TOTAL INTERNAL REFLECTION — no light passes below"), cx, cy + (h - cy) / 2);
     }
     // θ₁ yozuvi tushayotgan nurdan biroz chaproqda (nur bilan ustma-ust tushmasin)
     const yozuvB = -Math.PI / 2 - Math.min(t1 + 0.35, 1.4);
@@ -166,21 +177,21 @@
   function yangila() {
     const hol = hisobla();
     document.getElementById("n-out-burchak").textContent = hol.theta1 + "°";
-    burchakInput.setAttribute("aria-valuetext", hol.theta1 + " gradus");
+    burchakInput.setAttribute("aria-valuetext", hol.theta1 + T(" gradus", " degrees"));
     natija.sinish.textContent = hol.toliq ? "—" : hol.theta2.toFixed(1) + "°";
-    natija.kritik.textContent = hol.kritik === null ? "yo‘q" : hol.kritik.toFixed(1) + "°";
+    natija.kritik.textContent = hol.kritik === null ? T("yo‘q", "none") : hol.kritik.toFixed(1) + "°";
     natija.nisbat.textContent = (hol.n2 / hol.n1).toFixed(2);
     canvas.setAttribute("aria-label", hol.toliq
-      ? `Nur ${hol.theta1} gradusda tushib, to‘liq orqaga qaytmoqda`
-      : `Nur ${hol.theta1} gradusda tushib, ${hol.theta2.toFixed(1)} gradusga sinmoqda`);
+      ? T(`Nur ${hol.theta1} gradusda tushib, to‘liq orqaga qaytmoqda`, `The ray hits at ${hol.theta1} degrees and is fully reflected back`)
+      : T(`Nur ${hol.theta1} gradusda tushib, ${hol.theta2.toFixed(1)} gradusga sinmoqda`, `The ray hits at ${hol.theta1} degrees and bends to ${hol.theta2.toFixed(1)} degrees`));
     chiz();
 
     const v = vazifalar[vazifaRaqami];
     if (!bajarildi && v.tekshir(hol)) {
       bajarildi = true;
       ball++;
-      ballEl.textContent = "Bajarildi: " + ball;
-      xabarEl.textContent = "🎯 Barakalla! " + v.fakt;
+      ballEl.textContent = T("Bajarildi: ", "Solved: ") + ball;
+      xabarEl.textContent = T("🎯 Barakalla! " + v.fakt, "🎯 Well done! " + v.faktEn);
       setTimeout(keyingiVazifa, 2600);
     }
   }
@@ -188,8 +199,8 @@
   function keyingiVazifa() {
     vazifaRaqami = (vazifaRaqami + 1) % vazifalar.length;
     bajarildi = false;
-    vazifaEl.textContent = vazifalar[vazifaRaqami].matn;
-    if (vazifaRaqami === 0) xabarEl.textContent = "🎉 Barcha vazifalar bajarildi! Yana bir aylanib chiqamiz.";
+    vazifaYoz();
+    if (vazifaRaqami === 0) xabarEl.textContent = T("🎉 Barcha vazifalar bajarildi! Yana bir aylanib chiqamiz.", "🎉 All tasks done! Let’s go round once more.");
   }
 
   // --- Boshqaruv: surgich, muhitlar va nur manbaini sudrash ---
@@ -220,6 +231,15 @@
     chiz();
   }).observe(canvas);
 
-  vazifaEl.textContent = vazifalar[0].matn;
+  vazifaYoz();
+  ballEl.textContent = T("Bajarildi: ", "Solved: ") + 0;
   yangila();
+
+  // Til almashganda — vazifa, ball va grafikdagi yozuvlar yangi tilda
+  document.addEventListener("til:almashdi", () => {
+    vazifaYoz();
+    ballEl.textContent = T("Bajarildi: ", "Solved: ") + ball;
+    xabarEl.textContent = "";
+    yangila();
+  });
 })();

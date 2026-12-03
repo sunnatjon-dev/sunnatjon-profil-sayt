@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fizika laboratoriyasi — Sunnatjon Gulboyev</title>
-  <meta name="description" content="Uchta interaktiv fizika tajribasi: to‘p otish, mayatnik va yorug‘lik sinishi. Haqiqiy formulalar, vazifalar va jonli grafiklar. JavaScript va Canvas.">
+  <meta name="description" content="To‘rtta interaktiv fizika tajribasi: to‘p otish, mayatnik, yorug‘lik sinishi va penalti zarbasi. Haqiqiy formulalar, vazifalar va jonli grafiklar. JavaScript va Canvas.">
   <meta name="theme-color" content="#0a0612">
   <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
   <meta name="color-scheme" content="dark">
@@ -24,11 +24,12 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20261118b">
+  <link rel="stylesheet" href="../style.css?v=20261203">
 </head>
 <body>
 
   <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 
   <header class="mast">
     <div class="mast__bar">
@@ -39,7 +40,7 @@
     <h1 class="mast__title case__title display">Fizika<br>laboratoriyasi</h1>
 
     <div class="hero">
-      <p class="hero__lead">Uchta interaktiv tajriba: <em>to‘p otish</em>, mayatnik va yorug‘lik sinishi.</p>
+      <p class="hero__lead">To‘rtta interaktiv tajriba: <em>to‘p otish</em>, mayatnik, yorug‘lik sinishi va penalti zarbasi.</p>
       <div class="hero__side">
         <dl class="case__meta">
           <div><dt>Yil</dt><dd>2026</dd></div>
@@ -79,7 +80,7 @@
     </aside>
 
     <section class="panel c-8" aria-labelledby="s-tajribalar">
-      <header class="panel__head"><span class="idx">02</span><h2 id="s-tajribalar">Uchta tajriba</h2></header>
+      <header class="panel__head"><span class="idx">02</span><h2 id="s-tajribalar">To‘rtta tajriba</h2></header>
       <h3>01 · To‘p otish</h3>
       <p class="prose">Burchak, tezlik va sayyorani (Yer, Mars, Oy) tanlab, to‘pni nishonga tushirasiz. Masofa, balandlik va uchish vaqti formulalar bilan hisoblanadi.</p>
       <h3>02 · Mayatnik</h3>
@@ -90,6 +91,10 @@ Aniq tenglama      θ'' = −(g / L) · sin θ   (RK4 usuli bilan yechiladi)</pr
       <p class="prose">Nurni havo, suv, shisha va olmos orasidan o‘tkazasiz. Nur manbaini sichqoncha yoki barmoq bilan sudrash mumkin. Zichroq muhitdan chiqishda burchak kritikdan oshsa — <b>to‘liq ichki qaytish</b> yuz beradi: optik tolalar shu hodisada ishlaydi.</p>
       <pre class="formula">Snellius qonuni    n₁ · sin θ₁ = n₂ · sin θ₂
 Kritik burchak     sin θₖ = n₂ / n₁          (faqat n₁ > n₂ bo‘lsa)</pre>
+      <h3>04 · Penalti zarbasi ⚽</h3>
+      <p class="prose">Futbol va fizika birga: to‘p 11 metrdan uch o‘lchamda uchadi. Yo‘nalish, ko‘tarilish burchagi va zarba tezligini tanlaysiz yoki darvozaning kerakli joyiga bosasiz — sayt kerakli burchakni kvadrat tenglama orqali o‘zi hisoblaydi. Darvozabon bir tomonni taxmin qilib sakraydi, shuning uchun <b>kuchli zarba</b> tezroq yetib boradi, lekin uning aniqligi pastroq. Vazifa: 5 ta zarbadan 3 ta gol.</p>
+      <pre class="formula">Balandlik          y = x · tg α − g · x² / (2v² · cos² α)
+Uchish vaqti       t = x / (v · cos α · cos φ)</pre>
     </section>
 
     <section class="panel c-8" aria-labelledby="s2">
@@ -149,5 +154,6 @@ Vaqt       T = 2 · v · sin θ / g</pre>
     </div>
   </footer>
 
+  <script src="../js/effektlar.js?v=20261203" defer></script>
 </body>
 </html>
