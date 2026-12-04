@@ -63,11 +63,13 @@ function kosmikRejim() {
 
 // Konami kodi: ↑ ↑ ↓ ↓ ← → ← → B A
 (() => {
-  const KOD = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-  let qadam = 0;
+  const KOD = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"].join(",");
+  // Oxirgi 10 ta bosilgan tugmani eslab turamiz va ular kod bilan mos kelishini tekshiramiz.
+  // (Shunda ↑ ni ortiqcha bossangiz ham kod ishlayveradi)
+  const oxirgilar = [];
   document.addEventListener("keydown", (e) => {
-    const tugma = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    qadam = tugma === KOD[qadam] ? qadam + 1 : tugma === KOD[0] ? 1 : 0;
-    if (qadam === KOD.length) { qadam = 0; kosmikRejim(); }
+    oxirgilar.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+    if (oxirgilar.length > 10) oxirgilar.shift();
+    if (oxirgilar.join(",") === KOD) { oxirgilar.length = 0; kosmikRejim(); }
   });
 })();

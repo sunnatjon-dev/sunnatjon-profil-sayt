@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fizika laboratoriyasi — Sunnatjon Gulboyev</title>
+  <title data-en="Physics lab — Sunnatjon Gulboyev">Fizika laboratoriyasi — Sunnatjon Gulboyev</title>
   <meta name="description" content="To‘rtta interaktiv fizika tajribasi: to‘p otish, mayatnik, yorug‘lik sinishi va penalti zarbasi. Haqiqiy formulalar, vazifalar va jonli grafiklar. JavaScript va Canvas.">
   <meta name="theme-color" content="#0a0612">
   <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
@@ -11,7 +11,7 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:title" content="Fizika laboratoriyasi — Sunnatjon Gulboyev">
-  <meta property="og:description" content="To‘p otish, mayatnik va yorug‘lik sinishi — JavaScript, Canvas va maktab fizikasi.">
+  <meta property="og:description" content="To‘p otish, mayatnik, yorug‘lik sinishi va penalti zarbasi — JavaScript, Canvas va maktab fizikasi.">
   <meta property="og:url" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/fizika-laboratoriyasi.html">
   <meta property="og:site_name" content="Sunnatjon Gulboyev">
   <meta property="og:image" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/images/og-1200x630.jpg">
@@ -22,37 +22,51 @@
   <link rel="canonical" href="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/fizika-laboratoriyasi.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <!-- Mehmon bosh sahifada inglizchani tanlagan bo'lsa — bu sahifa ham inglizcha ochiladi (js/til.js) -->
+  <script>
+    try {
+      if (localStorage.getItem("til") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("til-kutish");
+        setTimeout(function () { document.documentElement.classList.remove("til-kutish"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20261203c">
+  <link rel="stylesheet" href="../style.css?v=20261204">
 </head>
 <body>
 
-  <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+  <a class="skip" href="#asosiy" data-en="Skip to content">Asosiy qismga o‘tish</a>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 
   <header class="mast">
     <div class="mast__bar">
-      <a class="back mono" href="../index.html#loyihalar">← Barcha loyihalar</a>
-      <span class="mono">Loyiha #002</span>
+      <a class="back mono" href="../index.html#loyihalar" data-en="← All projects">← Barcha loyihalar</a>
+      <div class="mast__btns">
+        <span class="mono" data-en="Project #002">Loyiha #002</span>
+        <button class="tool tool--til" type="button" id="til-tugma" aria-label="Switch to English" data-en-aria-label="O‘zbek tiliga o‘tish"><span aria-hidden="true">EN</span></button>
+      </div>
     </div>
 
-    <h1 class="mast__title case__title display">Fizika<br>laboratoriyasi</h1>
+    <h1 class="mast__title case__title display" data-en="Physics<br>lab">Fizika<br>laboratoriyasi</h1>
 
     <div class="hero">
-      <p class="hero__lead">To‘rtta interaktiv tajriba: <em>to‘p otish</em>, mayatnik, yorug‘lik sinishi va penalti zarbasi.</p>
+      <p class="hero__lead" data-en="Four interactive experiments: <em>projectile</em>, pendulum, refraction of light and a penalty kick.">To‘rtta interaktiv tajriba: <em>to‘p otish</em>, mayatnik, yorug‘lik sinishi va penalti zarbasi.</p>
       <div class="hero__side">
         <dl class="case__meta">
-          <div><dt>Yil</dt><dd>2026</dd></div>
-          <div><dt>Turi</dt><dd>Simulyatsiya</dd></div>
-          <div><dt>Texnologiyalar</dt><dd>JavaScript, Canvas</dd></div>
-          <div><dt>Holat</dt><dd>Tayyor</dd></div>
+          <div><dt data-en="Year">Yil</dt><dd>2026</dd></div>
+          <div><dt data-en="Type">Turi</dt><dd data-en="Simulation">Simulyatsiya</dd></div>
+          <div><dt data-en="Tech">Texnologiyalar</dt><dd>JavaScript, Canvas</dd></div>
+          <div><dt data-en="Status">Holat</dt><dd data-en="Done">Tayyor</dd></div>
         </dl>
         <div class="hero__cta">
-          <a class="btn" href="../index.html#lab">Sinab ko‘rish
+          <a class="btn" href="../index.html#lab"><span data-en="Try it">Sinab ko‘rish</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/lab.js" target="_blank" rel="noopener">Kodni ko‘rish ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/lab.js" target="_blank" rel="noopener" data-en="View code ↗">Kodni ko‘rish ↗</a>
         </div>
       </div>
     </div>
@@ -61,99 +75,107 @@
   <main class="sheet case" id="asosiy">
 
     <figure class="panel c-12 case__shot">
-      <img src="../images/lab.jpg" alt="Fizika laboratoriyasi: grafikda to‘pning uchish yo‘li, o‘ng tomonda burchak, tezlik va sayyora tanlash tugmalari" width="1145" height="628">
-      <figcaption class="small">60° burchak va 22 m/s tezlikda otilgan to‘p: 42.7 m uchdi, eng baland nuqtasi 18.5 m.</figcaption>
+      <img src="../images/lab.jpg" alt="Fizika laboratoriyasi: grafikda to‘pning uchish yo‘li, o‘ng tomonda burchak, tezlik va sayyora tanlash tugmalari" data-en-alt="Physics lab: the ball’s flight path on a graph, with angle, speed and planet controls on the right" width="1144" height="750">
+      <figcaption class="small" data-en="A ball launched at 60° and 22 m/s: it flew 42.7 m, with a highest point of 18.5 m.">60° burchak va 22 m/s tezlikda otilgan to‘p: 42.7 m uchdi, eng baland nuqtasi 18.5 m.</figcaption>
     </figure>
 
     <section class="panel c-8" aria-labelledby="s1">
-      <header class="panel__head"><span class="idx">01</span><h2 id="s1">Maqsad</h2></header>
-      <p class="prose">Maktabda o‘tgan fizika formulalarini “jonli” ko‘rmoqchi edim: burchak yoki tezlikni o‘zgartirsangiz, to‘p qanday uchishi darhol ko‘rinsin. Bu loyihada ikkita qiziqishimni — fizika va dasturlashni — birlashtirdim.</p>
-      <p class="prose">Shunchaki chiroyli animatsiya emas: har bir raqam haqiqiy formula bilan hisoblanadi, shuning uchun natijani daftarda tekshirib ko‘rish mumkin.</p>
+      <header class="panel__head"><span class="idx">01</span><h2 id="s1" data-en="Goal">Maqsad</h2></header>
+      <p class="prose" data-en="I wanted to see the physics formulas from school “come alive”: change the angle or the speed and immediately see how the ball flies. This project combines two of my interests — physics and programming.">Maktabda o‘tgan fizika formulalarini “jonli” ko‘rmoqchi edim: burchak yoki tezlikni o‘zgartirsangiz, to‘p qanday uchishi darhol ko‘rinsin. Bu loyihada ikkita qiziqishimni — fizika va dasturlashni — birlashtirdim.</p>
+      <p class="prose" data-en="It isn’t just a pretty animation: every number is calculated with a real formula, so you can check the result in your notebook.">Shunchaki chiroyli animatsiya emas: har bir raqam haqiqiy formula bilan hisoblanadi, shuning uchun natijani daftarda tekshirib ko‘rish mumkin.</p>
     </section>
 
     <aside class="panel c-4" aria-labelledby="s-links">
-      <header class="panel__head"><span class="idx">→</span><h2 id="s-links">Havolalar</h2></header>
+      <header class="panel__head"><span class="idx">→</span><h2 id="s-links" data-en="Links">Havolalar</h2></header>
       <ul class="aside-list">
-        <li><a href="../index.html#lab">Sinab ko‘rish</a><small>Bosh sahifadagi jonli demo</small></li>
-        <li><a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/lab.js" target="_blank" rel="noopener">Manba kodi ↗</a><small><code>js/lab.js</code>, <code>lab-mayatnik.js</code>, <code>lab-nur.js</code></small></li>
+        <li><a href="../index.html#lab" data-en="Try it">Sinab ko‘rish</a><small data-en="Live demo on the home page">Bosh sahifadagi jonli demo</small></li>
+        <li><a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/lab.js" target="_blank" rel="noopener" data-en="Source code ↗">Manba kodi ↗</a><small><code>js/lab.js</code>, <code>lab-mayatnik.js</code>, <code>lab-nur.js</code>, <code>lab-penalti.js</code></small></li>
       </ul>
     </aside>
 
     <section class="panel c-8" aria-labelledby="s-tajribalar">
-      <header class="panel__head"><span class="idx">02</span><h2 id="s-tajribalar">To‘rtta tajriba</h2></header>
-      <h3>01 · To‘p otish</h3>
-      <p class="prose">Burchak, tezlik va sayyorani (Yer, Mars, Oy) tanlab, to‘pni nishonga tushirasiz. Masofa, balandlik va uchish vaqti formulalar bilan hisoblanadi.</p>
-      <h3>02 · Mayatnik</h3>
-      <p class="prose">Ip uzunligi, og‘ish burchagi va sayyorani tanlaysiz — sayt bir to‘liq tebranish vaqtini (davrni) o‘zi o‘lchaydi. Vazifa: davrni berilgan qiymatga keltirish. Eng qizig‘i: katta burchakda o‘lchangan davr maktab formulasidan uzun chiqadi, va sayt nega shundayligini tushuntiradi.</p>
-      <pre class="formula">Maktab formulasi   T = 2π · √(L / g)      (kichik burchaklar uchun)
+      <header class="panel__head"><span class="idx">02</span><h2 id="s-tajribalar" data-en="Four experiments">To‘rtta tajriba</h2></header>
+      <h3 data-en="01 · Projectile">01 · To‘p otish</h3>
+      <p class="prose" data-en="Pick an angle, a speed and a planet (Earth, Mars, Moon) and land the ball on the target. Range, height and flight time are calculated with formulas.">Burchak, tezlik va sayyorani (Yer, Mars, Oy) tanlab, to‘pni nishonga tushirasiz. Masofa, balandlik va uchish vaqti formulalar bilan hisoblanadi.</p>
+      <h3 data-en="02 · Pendulum">02 · Mayatnik</h3>
+      <p class="prose" data-en="Choose the string length, the starting angle and a planet — the site measures the time of one full swing (the period) by itself. The task: hit a given period. The best part: at large angles the measured period is longer than the school formula says, and the site explains why.">Ip uzunligi, og‘ish burchagi va sayyorani tanlaysiz — sayt bir to‘liq tebranish vaqtini (davrni) o‘zi o‘lchaydi. Vazifa: davrni berilgan qiymatga keltirish. Eng qizig‘i: katta burchakda o‘lchangan davr maktab formulasidan uzun chiqadi, va sayt nega shundayligini tushuntiradi.</p>
+      <pre class="formula" data-en="School formula     T = 2π · √(L / g)      (for small angles)
+Exact equation     θ'' = −(g / L) · sin θ   (solved with RK4)">Maktab formulasi   T = 2π · √(L / g)      (kichik burchaklar uchun)
 Aniq tenglama      θ'' = −(g / L) · sin θ   (RK4 usuli bilan yechiladi)</pre>
-      <h3>03 · Yorug‘lik sinishi</h3>
-      <p class="prose">Nurni havo, suv, shisha va olmos orasidan o‘tkazasiz. Nur manbaini sichqoncha yoki barmoq bilan sudrash mumkin. Zichroq muhitdan chiqishda burchak kritikdan oshsa — <b>to‘liq ichki qaytish</b> yuz beradi: optik tolalar shu hodisada ishlaydi.</p>
-      <pre class="formula">Snellius qonuni    n₁ · sin θ₁ = n₂ · sin θ₂
+      <h3 data-en="03 · Refraction of light">03 · Yorug‘lik sinishi</h3>
+      <p class="prose" data-en="Send light through air, water, glass and diamond. You can drag the light source with a mouse or a finger. Going out of a denser material, past the critical angle you get <b>total internal reflection</b> — the effect optical fibres rely on.">Nurni havo, suv, shisha va olmos orasidan o‘tkazasiz. Nur manbaini sichqoncha yoki barmoq bilan sudrash mumkin. Zichroq muhitdan chiqishda burchak kritikdan oshsa — <b>to‘liq ichki qaytish</b> yuz beradi: optik tolalar shu hodisada ishlaydi.</p>
+      <pre class="formula" data-en="Snell’s law        n₁ · sin θ₁ = n₂ · sin θ₂
+Critical angle     sin θc = n₂ / n₁          (only when n₁ > n₂)">Snellius qonuni    n₁ · sin θ₁ = n₂ · sin θ₂
 Kritik burchak     sin θₖ = n₂ / n₁          (faqat n₁ > n₂ bo‘lsa)</pre>
-      <h3>04 · Penalti zarbasi ⚽</h3>
-      <p class="prose">Futbol va fizika birga: to‘p 11 metrdan uch o‘lchamda uchadi. Yo‘nalish, ko‘tarilish burchagi va zarba tezligini tanlaysiz yoki darvozaning kerakli joyiga bosasiz — sayt kerakli burchakni kvadrat tenglama orqali o‘zi hisoblaydi. Darvozabon bir tomonni taxmin qilib sakraydi, shuning uchun <b>kuchli zarba</b> tezroq yetib boradi, lekin uning aniqligi pastroq. Vazifa: 5 ta zarbadan 3 ta gol.</p>
-      <pre class="formula">Balandlik          y = x · tg α − g · x² / (2v² · cos² α)
+      <h3 data-en="04 · Penalty kick ⚽">04 · Penalti zarbasi ⚽</h3>
+      <p class="prose" data-en="Football meets physics: the ball flies from 11 metres in three dimensions. You pick the direction, the lift angle and the kick speed — or just tap the spot on the goal and the site works out the angle with a quadratic equation. The keeper guesses a side and dives, so a <b>harder kick</b> arrives sooner, but it is less accurate. The task: 3 goals from 5 kicks.">Futbol va fizika birga: to‘p 11 metrdan uch o‘lchamda uchadi. Yo‘nalish, ko‘tarilish burchagi va zarba tezligini tanlaysiz yoki darvozaning kerakli joyiga bosasiz — sayt kerakli burchakni kvadrat tenglama orqali o‘zi hisoblaydi. Darvozabon bir tomonni taxmin qilib sakraydi, shuning uchun <b>kuchli zarba</b> tezroq yetib boradi, lekin uning aniqligi pastroq. Vazifa: 5 ta zarbadan 3 ta gol.</p>
+      <pre class="formula" data-en="Height             y = x · tan α − g · x² / (2v² · cos² α)
+Flight time        t = x / (v · cos α · cos φ)">Balandlik          y = x · tg α − g · x² / (2v² · cos² α)
 Uchish vaqti       t = x / (v · cos α · cos φ)</pre>
     </section>
 
     <section class="panel c-8" aria-labelledby="s2">
-      <header class="panel__head"><span class="idx">03</span><h2 id="s2">To‘p otish qanday ishlaydi</h2></header>
-      <p class="prose">Havo qarshiligini hisobga olmaymiz. Unda to‘pning harakati uchta formula bilan to‘liq tavsiflanadi:</p>
-      <pre class="formula">Masofa     R = v² · sin 2θ / g
+      <header class="panel__head"><span class="idx">03</span><h2 id="s2" data-en="How the projectile works">To‘p otish qanday ishlaydi</h2></header>
+      <p class="prose" data-en="We ignore air resistance. Then the ball’s motion is fully described by three formulas:">Havo qarshiligini hisobga olmaymiz. Unda to‘pning harakati uchta formula bilan to‘liq tavsiflanadi:</p>
+      <pre class="formula" data-en="Range      R = v² · sin 2θ / g
+Height     H = (v · sin θ)² / 2g
+Time       T = 2 · v · sin θ / g">Masofa     R = v² · sin 2θ / g
 Balandlik  H = (v · sin θ)² / 2g
 Vaqt       T = 2 · v · sin θ / g</pre>
       <ol class="steps">
-        <li><b>Hisoblash.</b> Surgichlardan burchak (θ) va tezlik (v) olinadi, sayyoradan esa g. Funksiya R, H va T ni qaytaradi.</li>
-        <li><b>Har bir kadr.</b> Animatsiya davomida to‘pning o‘rni x(t) = v·cosθ·t va y(t) = v·sinθ·t − g·t²/2 bo‘yicha topiladi.</li>
-        <li><b>Metrdan pikselga.</b> Ikkala o‘qda bir xil masshtab ishlatiladi, shuning uchun traektoriya shakli buzilmaydi.</li>
-        <li><b>Chizish.</b> Canvas’da to‘r, yer sathi, nishon, oldingi otishlar izi va to‘pning o‘zi chiziladi.</li>
+        <li data-en="<b>Calculate.</b> The angle (θ) and speed (v) come from the sliders, g from the planet. A function returns R, H and T."><b>Hisoblash.</b> Surgichlardan burchak (θ) va tezlik (v) olinadi, sayyoradan esa g. Funksiya R, H va T ni qaytaradi.</li>
+        <li data-en="<b>Every frame.</b> During the animation the ball’s position is found from x(t) = v·cosθ·t and y(t) = v·sinθ·t − g·t²/2."><b>Har bir kadr.</b> Animatsiya davomida to‘pning o‘rni x(t) = v·cosθ·t va y(t) = v·sinθ·t − g·t²/2 bo‘yicha topiladi.</li>
+        <li data-en="<b>Metres to pixels.</b> Both axes use the same scale, so the shape of the trajectory isn’t distorted."><b>Metrdan pikselga.</b> Ikkala o‘qda bir xil masshtab ishlatiladi, shuning uchun traektoriya shakli buzilmaydi.</li>
+        <li data-en="<b>Draw.</b> The canvas shows the grid, the ground, the target, traces of earlier throws and the ball itself."><b>Chizish.</b> Canvas’da to‘r, yer sathi, nishon, oldingi otishlar izi va to‘pning o‘zi chiziladi.</li>
       </ol>
     </section>
 
     <section class="panel c-8" aria-labelledby="s3">
-      <header class="panel__head"><span class="idx">04</span><h2 id="s3">Qiyinchiliklar va yechimlar</h2></header>
-      <h3>Mayatnik formulasi “yolg‘on gapiradi”</h3>
-      <p class="prose">T = 2π√(L/g) faqat kichik burchaklarda aniq. Shuning uchun mayatnik formuladan emas, haqiqiy harakat tenglamasidan har 1/600 soniyada RK4 usuli bilan hisoblanadi. Natija tekshirildi: 60° da o‘lchangan davr 2.15 s, aniq nazariy qiymat 2.153 s.</p>
-      <h3>Nurni barmoq bilan sudrash</h3>
-      <p class="prose">Sichqoncha ham, sensorli ekran ham bitta kod bilan ishlashi uchun <code>pointer</code> hodisalari ishlatildi. Barmoqning joyidan burchak <code>atan2</code> bilan topiladi, sudrash paytida sahifa aylanib ketmasligi uchun esa <code>touch-action: none</code> qo‘yildi.</p>
-      <h3>Oyda to‘p 37 soniya uchadi</h3>
-      <p class="prose">Oyda tortishish Yerdagidan 6 marta kuchsiz, shuning uchun haqiqiy vaqtda kutish zerikarli bo‘lardi. Har bir sayyora uchun animatsiya tezlashtiriladi: istalgan otish 2–3 soniyada ko‘rinadi, lekin otishlar orasidagi nisbat to‘g‘riligicha qoladi.</p>
-      <h3>Grafik har xil sayyoraga sig‘ishi kerak</h3>
-      <p class="prose">Maydon kengligi eng uzoq otishdan (v²/g) hisoblanadi, to‘r qadami esa 1–2–5–10 kabi “chiroyli” sonlardan tanlanadi. Shuning uchun Yerda 100 m, Oyda 600 m maydon ko‘rinadi.</p>
-      <h3>Telefonda xira chiziqlar</h3>
-      <p class="prose">Zamonaviy ekranlarda bitta CSS pikselda bir nechta haqiqiy piksel bor. Canvas o‘lchami ekran zichligiga (<code>devicePixelRatio</code>) ko‘paytiriladi, shunda chiziqlar tiniq chiqadi.</p>
-      <h3>Hamma uchun qulay</h3>
-      <p class="prose">Boshqaruv brauzerning o‘z elementlaridan (surgich, radio tugmalar) yasalgan, shuning uchun klaviatura bilan ham ishlaydi. Natija ekran o‘quvchi dasturlarga ovoz bilan aytiladi. Animatsiyani o‘chirib qo‘ygan foydalanuvchilar esa natijani darhol ko‘radi.</p>
+      <header class="panel__head"><span class="idx">04</span><h2 id="s3" data-en="Challenges and solutions">Qiyinchiliklar va yechimlar</h2></header>
+      <h3 data-en="The pendulum formula “lies”">Mayatnik formulasi “yolg‘on gapiradi”</h3>
+      <p class="prose" data-en="T = 2π√(L/g) is only exact for small angles. So the pendulum isn’t driven by the formula but by the real equation of motion, solved every 1/600 of a second with the RK4 method. Checked: at 60° the measured period is 2.15 s, the exact theoretical value is 2.153 s.">T = 2π√(L/g) faqat kichik burchaklarda aniq. Shuning uchun mayatnik formuladan emas, haqiqiy harakat tenglamasidan har 1/600 soniyada RK4 usuli bilan hisoblanadi. Natija tekshirildi: 60° da o‘lchangan davr 2.15 s, aniq nazariy qiymat 2.153 s.</p>
+      <h3 data-en="Dragging the ray with a finger">Nurni barmoq bilan sudrash</h3>
+      <p class="prose" data-en="To make mouse and touch screens work with the same code, I used <code>pointer</code> events. The angle is found from the finger’s position with <code>atan2</code>, and <code>touch-action: none</code> stops the page from scrolling while you drag.">Sichqoncha ham, sensorli ekran ham bitta kod bilan ishlashi uchun <code>pointer</code> hodisalari ishlatildi. Barmoqning joyidan burchak <code>atan2</code> bilan topiladi, sudrash paytida sahifa aylanib ketmasligi uchun esa <code>touch-action: none</code> qo‘yildi.</p>
+      <h3 data-en="On the Moon a ball flies for 37 seconds">Oyda to‘p 37 soniya uchadi</h3>
+      <p class="prose" data-en="Gravity on the Moon is 6 times weaker than on Earth, so waiting in real time would be boring. The animation is sped up for each planet: any throw takes 2–3 seconds to watch, but the ratios between throws stay correct.">Oyda tortishish Yerdagidan 6 marta kuchsiz, shuning uchun haqiqiy vaqtda kutish zerikarli bo‘lardi. Har bir sayyora uchun animatsiya tezlashtiriladi: istalgan otish 2–3 soniyada ko‘rinadi, lekin otishlar orasidagi nisbat to‘g‘riligicha qoladi.</p>
+      <h3 data-en="A 3D penalty on a flat screen">Tekis ekranda 3D penalti</h3>
+      <p class="prose" data-en="The penalty is shown from behind the kicker, as if through a camera. Every point in 3D space is turned into a screen point with a simple <b>perspective projection</b>: the farther something is, the smaller it looks. Tapping the goal does the reverse — the screen point is turned back into metres on the goal line.">Penalti zarba beruvchining orqasidan, xuddi kamera orqali ko‘rsatiladi. Fazodagi har bir nuqta oddiy <b>perspektiv proyeksiya</b> bilan ekrandagi nuqtaga aylantiriladi: narsa qanchalik uzoqda bo‘lsa, shunchalik kichik ko‘rinadi. Darvozaga bosganda esa teskarisi bajariladi — ekrandagi nuqta darvoza chizig‘idagi metrlarga qaytariladi.</p>
+      <h3 data-en="The graph has to fit any planet">Grafik har xil sayyoraga sig‘ishi kerak</h3>
+      <p class="prose" data-en="The field width is calculated from the longest possible throw (v²/g), and the grid step is chosen from “nice” numbers like 1–2–5–10. That’s why you see a 100 m field on Earth and 600 m on the Moon.">Maydon kengligi eng uzoq otishdan (v²/g) hisoblanadi, to‘r qadami esa 1–2–5–10 kabi “chiroyli” sonlardan tanlanadi. Shuning uchun Yerda 100 m, Oyda 600 m maydon ko‘rinadi.</p>
+      <h3 data-en="Blurry lines on phones">Telefonda xira chiziqlar</h3>
+      <p class="prose" data-en="Modern screens pack several real pixels into one CSS pixel. The canvas size is multiplied by the screen density (<code>devicePixelRatio</code>), so the lines come out sharp.">Zamonaviy ekranlarda bitta CSS pikselda bir nechta haqiqiy piksel bor. Canvas o‘lchami ekran zichligiga (<code>devicePixelRatio</code>) ko‘paytiriladi, shunda chiziqlar tiniq chiqadi.</p>
+      <h3 data-en="Usable by everyone">Hamma uchun qulay</h3>
+      <p class="prose" data-en="The controls are built from the browser’s own elements (sliders, radio buttons), so they also work with a keyboard. Results are announced to screen readers. People who turned off animations see the result straight away.">Boshqaruv brauzerning o‘z elementlaridan (surgich, radio tugmalar) yasalgan, shuning uchun klaviatura bilan ham ishlaydi. Natija ekran o‘quvchi dasturlarga ovoz bilan aytiladi. Animatsiyani o‘chirib qo‘ygan foydalanuvchilar esa natijani darhol ko‘radi.</p>
     </section>
 
     <section class="panel c-8" aria-labelledby="s4">
-      <header class="panel__head"><span class="idx">05</span><h2 id="s4">Nimani o‘rgandim</h2></header>
+      <header class="panel__head"><span class="idx">05</span><h2 id="s4" data-en="What I learned">Nimani o‘rgandim</h2></header>
       <!-- Bu bo'limni o'z so'zlaringiz bilan qayta yozing — bu sizning tajribangiz! -->
       <ul class="steps">
-        <li>JavaScript’da <code>Math.sin</code> gradus emas, <b>radian</b> bilan ishlaydi — avval gradusni radianga o‘tkazish kerak.</li>
-        <li>Fizika formulasi kodda bitta qator bo‘lishi mumkin — matematika va dasturlash juda yaqin ekan.</li>
-        <li><code>requestAnimationFrame</code> yordamida silliq animatsiya qilinadi.</li>
+        <li data-en="In JavaScript <code>Math.sin</code> works with <b>radians</b>, not degrees — you have to convert degrees to radians first.">JavaScript’da <code>Math.sin</code> gradus emas, <b>radian</b> bilan ishlaydi — avval gradusni radianga o‘tkazish kerak.</li>
+        <li data-en="A physics formula can be a single line of code — maths and programming are really close.">Fizika formulasi kodda bitta qator bo‘lishi mumkin — matematika va dasturlash juda yaqin ekan.</li>
+        <li data-en="<code>requestAnimationFrame</code> is how you make smooth animation."><code>requestAnimationFrame</code> yordamida silliq animatsiya qilinadi.</li>
       </ul>
     </section>
 
     <aside class="panel c-4" aria-labelledby="s-author">
-      <header class="panel__head"><span class="idx">i</span><h2 id="s-author">Mualliflik</h2></header>
-      <p class="small">G‘oya va tanlovlar — meniki. Kodni <b>Claude</b> (sun’iy intellekt) bilan birga yozdim va uni bo‘lim-bo‘lim o‘qib, o‘rganyapman.</p>
+      <header class="panel__head"><span class="idx">i</span><h2 id="s-author" data-en="Credits">Mualliflik</h2></header>
+      <p class="small" data-en="The idea and the choices are mine. I wrote the code together with <b>Claude</b> (an AI) and I’m reading and learning it section by section.">G‘oya va tanlovlar — meniki. Kodni <b>Claude</b> (sun’iy intellekt) bilan birga yozdim va uni bo‘lim-bo‘lim o‘qib, o‘rganyapman.</p>
     </aside>
 
   </main>
 
   <footer class="foot">
     <a class="next" href="profil-sayti.html">
-      <span class="mono small">Keyingi loyiha</span>
-      <b class="display">Shaxsiy profil sayti →</b>
+      <span class="mono small" data-en="Next project">Keyingi loyiha</span>
+      <b class="display" data-en="Personal website →">Shaxsiy profil sayti →</b>
     </a>
     <div class="foot__side">
       <p class="mono">© 2026 Sunnatjon Gulboyev</p>
     </div>
   </footer>
 
-  <script src="../js/effektlar.js?v=20261203c" defer></script>
+  <script src="../js/til.js?v=20261204" defer></script>
+  <script src="../js/effektlar.js?v=20261204" defer></script>
 </body>
 </html>

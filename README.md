@@ -1,6 +1,6 @@
 # Sunnatjon Gulboyev — shaxsiy profil sayti
 
-9-sinf o‘quvchisi va bo‘lajak dasturchining portfoliosi: texnik “infografika” uslubidagi shaxsiy sayt.
+9-sinf o‘quvchisi va bo‘lajak dasturchining portfoliosi: to‘q binafsha “kosmik” uslubdagi, ikki tilli (o‘zbekcha / inglizcha) shaxsiy sayt.
 
 **🌐 Jonli sayt: [sunnatjon-dev.github.io/sunnatjon-profil-sayt](https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/)**
 

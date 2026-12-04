@@ -8,7 +8,7 @@
 //   • Til almashganda "til:almashdi" hodisasi yuboriladi — boshqa fayllar o'z yozuvlarini yangilaydi.
 // Tanlangan til brauzer xotirasida (localStorage) saqlanadi — keyingi safar ham o'sha tilda ochiladi.
 
-const ATRIBUTLAR = ["placeholder", "aria-label"];
+const ATRIBUTLAR = ["placeholder", "aria-label", "alt"];
 
 function tilniQoy(til) {
   const html = document.documentElement;
@@ -42,7 +42,8 @@ function tilniAlmashtir() {
   const yangi = document.documentElement.lang === "en" ? "uz" : "en";
   tilniQoy(yangi);
   document.dispatchEvent(new CustomEvent("til:almashdi", { detail: yangi }));
-  xabar(yangi === "en" ? "🌐 English" : "🌐 O‘zbekcha");
+  // Xabar oynachasi faqat bosh sahifada bor (loyiha sahifalarida — yo'q)
+  if (typeof xabar === "function") xabar(yangi === "en" ? "🌐 English" : "🌐 O‘zbekcha");
 }
 
 // Sahifa ochilganda: <head>'dagi kichik skript tilni allaqachon qo'ygan bo'lishi mumkin

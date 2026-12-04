@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shaxsiy profil sayti — Sunnatjon Gulboyev</title>
+  <title data-en="Personal website — Sunnatjon Gulboyev">Shaxsiy profil sayti — Sunnatjon Gulboyev</title>
   <meta name="description" content="Birinchi loyiham: framework’siz HTML, CSS va JavaScript’da qurilgan shaxsiy sayt. Bir necha marta qayta dizayn qilindi — jarayon, qarorlar va o‘rganganlarim.">
   <meta name="theme-color" content="#0a0612">
   <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
@@ -22,37 +22,51 @@
   <link rel="canonical" href="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/profil-sayti.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <!-- Mehmon bosh sahifada inglizchani tanlagan bo'lsa — bu sahifa ham inglizcha ochiladi (js/til.js) -->
+  <script>
+    try {
+      if (localStorage.getItem("til") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("til-kutish");
+        setTimeout(function () { document.documentElement.classList.remove("til-kutish"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20261203c">
+  <link rel="stylesheet" href="../style.css?v=20261204">
 </head>
 <body>
 
-  <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+  <a class="skip" href="#asosiy" data-en="Skip to content">Asosiy qismga o‘tish</a>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 
   <header class="mast">
     <div class="mast__bar">
-      <a class="back mono" href="../index.html#loyihalar">← Barcha loyihalar</a>
-      <span class="mono">Loyiha #001</span>
+      <a class="back mono" href="../index.html#loyihalar" data-en="← All projects">← Barcha loyihalar</a>
+      <div class="mast__btns">
+        <span class="mono" data-en="Project #001">Loyiha #001</span>
+        <button class="tool tool--til" type="button" id="til-tugma" aria-label="Switch to English" data-en-aria-label="O‘zbek tiliga o‘tish"><span aria-hidden="true">EN</span></button>
+      </div>
     </div>
 
-    <h1 class="mast__title case__title display">Profil<br>sayti</h1>
+    <h1 class="mast__title case__title display" data-en="Personal<br>website">Profil<br>sayti</h1>
 
     <div class="hero">
-      <p class="hero__lead">Dasturlashdagi <em>birinchi qadamim</em>: o‘zim haqimda, framework’siz qurilgan sayt.</p>
+      <p class="hero__lead" data-en="My <em>first step</em> in programming: a website about me, built without any framework.">Dasturlashdagi <em>birinchi qadamim</em>: o‘zim haqimda, framework’siz qurilgan sayt.</p>
       <div class="hero__side">
         <dl class="case__meta">
-          <div><dt>Yil</dt><dd>2026</dd></div>
-          <div><dt>Turi</dt><dd>Shaxsiy sayt</dd></div>
-          <div><dt>Texnologiyalar</dt><dd>HTML, CSS, JS</dd></div>
-          <div><dt>Holat</dt><dd>Rivojlanmoqda</dd></div>
+          <div><dt data-en="Year">Yil</dt><dd>2026</dd></div>
+          <div><dt data-en="Type">Turi</dt><dd data-en="Personal website">Shaxsiy sayt</dd></div>
+          <div><dt data-en="Tech">Texnologiyalar</dt><dd>HTML, CSS, JS, PWA</dd></div>
+          <div><dt data-en="Status">Holat</dt><dd data-en="Growing">Rivojlanmoqda</dd></div>
         </dl>
         <div class="hero__cta">
-          <a class="btn" href="../index.html">Saytni ochish
+          <a class="btn" href="../index.html"><span data-en="Open the site">Saytni ochish</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Kodni ko‘rish ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener" data-en="View code ↗">Kodni ko‘rish ↗</a>
         </div>
       </div>
     </div>
@@ -61,73 +75,78 @@
   <main class="sheet case" id="asosiy">
 
     <figure class="panel c-12 case__shot">
-      <img src="../images/sayt.jpg" alt="Profil saytining bosh qismi: katta SUNNATJON yozuvi, qisqa tanishuv va loyihalar paneli" width="1440" height="1000">
-      <figcaption class="small">Hozirgi versiya: och kulrang “qog‘oz” fon, ingichka ramkali panellar va 12 ustunli to‘r.</figcaption>
+      <img src="../images/sayt.jpg" alt="Profil saytining bosh qismi: katta SUNNATJON yozuvi, qisqa tanishuv va loyihalar paneli" data-en-alt="The top of the website: a big SUNNATJON title, a short intro and the projects panel" width="1440" height="1000">
+      <figcaption class="small" data-en="Current version: a dark purple “cosmic” background with stars, numbered panels on a 12-column grid, and buttons for search (Ctrl + K) and language.">Hozirgi versiya: yulduzli to‘q binafsha “kosmik” fon, 12 ustunli to‘rdagi raqamlangan panellar, qidiruv (Ctrl + K) va til tugmalari.</figcaption>
     </figure>
 
     <section class="panel c-8" aria-labelledby="s1">
-      <header class="panel__head"><span class="idx">01</span><h2 id="s1">Maqsad</h2></header>
-      <p class="prose">Dasturchi bo‘lish yo‘lidagi birinchi amaliy ishim. Do‘stlarimga o‘zim haqimda, qiziqishlarim va o‘rganayotganlarim haqida aytib beradigan joy kerak edi — va uni o‘zim qurib, jarayonda o‘rganmoqchi edim.</p>
+      <header class="panel__head"><span class="idx">01</span><h2 id="s1" data-en="Goal">Maqsad</h2></header>
+      <p class="prose" data-en="My first hands-on work on the way to becoming a developer. I needed a place to tell my friends about myself, my interests and what I’m learning — and I wanted to build it myself and learn along the way.">Dasturchi bo‘lish yo‘lidagi birinchi amaliy ishim. Do‘stlarimga o‘zim haqimda, qiziqishlarim va o‘rganayotganlarim haqida aytib beradigan joy kerak edi — va uni o‘zim qurib, jarayonda o‘rganmoqchi edim.</p>
     </section>
 
     <aside class="panel c-4" aria-labelledby="s-links">
-      <header class="panel__head"><span class="idx">→</span><h2 id="s-links">Havolalar</h2></header>
+      <header class="panel__head"><span class="idx">→</span><h2 id="s-links" data-en="Links">Havolalar</h2></header>
       <ul class="aside-list">
-        <li><a href="../index.html">Saytni ochish</a><small>Siz hozir uning ichidasiz</small></li>
-        <li><a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener">Manba kodi ↗</a><small>GitHub, commitlar tarixi bilan</small></li>
+        <li><a href="../index.html" data-en="Open the site">Saytni ochish</a><small data-en="You’re inside it right now">Siz hozir uning ichidasiz</small></li>
+        <li><a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt" target="_blank" rel="noopener" data-en="Source code ↗">Manba kodi ↗</a><small data-en="On GitHub, with the full commit history">GitHub, commitlar tarixi bilan</small></li>
       </ul>
     </aside>
 
     <section class="panel c-8" aria-labelledby="s2">
-      <header class="panel__head"><span class="idx">02</span><h2 id="s2">Jarayon: bir necha marta qayta</h2></header>
+      <header class="panel__head"><span class="idx">02</span><h2 id="s2" data-en="Process: rebuilt several times">Jarayon: bir necha marta qayta</h2></header>
       <ol class="steps">
-        <li><b>13.11 — birinchi versiya.</b> To‘q bordo rangli “poster” uslubi. Sayt ishladi, lekin o‘zimga 6/10 ga yoqdi.</li>
-        <li><b>15.11 — ko‘k dizayn.</b> Ranglarni CSS o‘zgaruvchilari orqali bir joyda almashtirdim.</li>
-        <li><b>16.11 — qorong‘i panel.</b> Nuqtali shriftli “dashboard” sinab ko‘rildi va rad etildi — menga yoqmadi.</li>
-        <li><b>16.11 — texnik infografika.</b> Och fon, ingichka chiziqlar, 12 ustunli to‘r. Shu uslubda qoldim.</li>
-        <li><b>Professional bosqich.</b> Bezak raqamlar olib tashlandi, loyihalar oldinga chiqdi, shu sahifa paydo bo‘ldi.</li>
+        <li data-en="<b>13 Nov — first version.</b> A dark maroon “poster” style. The site worked, but I only liked it 6/10."><b>13.11 — birinchi versiya.</b> To‘q bordo rangli “poster” uslubi. Sayt ishladi, lekin o‘zimga 6/10 ga yoqdi.</li>
+        <li data-en="<b>15 Nov — blue design.</b> I changed the colours in one place using CSS variables."><b>15.11 — ko‘k dizayn.</b> Ranglarni CSS o‘zgaruvchilari orqali bir joyda almashtirdim.</li>
+        <li data-en="<b>16 Nov — dark dashboard.</b> I tried a “dashboard” with a dot-matrix font and rejected it — I didn’t like it."><b>16.11 — qorong‘i panel.</b> Nuqtali shriftli “dashboard” sinab ko‘rildi va rad etildi — menga yoqmadi.</li>
+        <li data-en="<b>16 Nov — technical infographic.</b> A light background, thin lines and a 12-column grid. Decorative numbers were removed, projects moved to the front and the project pages appeared."><b>16.11 — texnik infografika.</b> Och fon, ingichka chiziqlar, 12 ustunli to‘r. Bezak raqamlar olib tashlandi, loyihalar oldinga chiqdi, loyiha sahifalari paydo bo‘ldi.</li>
+        <li data-en="<b>18 Nov — searching for colours.</b> An electric-blue accent, then a lavender background picked from three rendered options."><b>18.11 — rang izlash.</b> Elektr-ko‘k urg‘u rangi, keyin uchta tayyor variant ichidan tanlangan lavanda fon.</li>
+        <li data-en="<b>18 Nov — cosmic design.</b> A dark purple background with stars and a soft glow. I stayed with this style."><b>18.11 — kosmik dizayn.</b> Yulduzli to‘q binafsha fon va yumshoq porlash. Shu uslubda qoldim.</li>
+        <li data-en="<b>3 Dec — modern features.</b> A penalty game, a Ctrl + K menu, an English version, installing as an app (PWA) and a light that follows the mouse."><b>03.12 — zamonaviy yangiliklar.</b> Penalti o‘yini, Ctrl + K oynasi, inglizcha versiya, ilova qilib o‘rnatish (PWA) va sichqoncha ortidan ergashuvchi nur.</li>
       </ol>
     </section>
 
     <section class="panel c-8" aria-labelledby="s3">
-      <header class="panel__head"><span class="idx">03</span><h2 id="s3">Muhim qarorlar</h2></header>
-      <h3>Maxfiylik birinchi o‘rinda</h3>
-      <p class="prose">Sayt ochiq, uni istalgan odam ko‘rishi mumkin. Shuning uchun suratim olib tashlandi, telefon raqami o‘rniga Telegram qo‘yildi, manzil esa faqat “Jizzax, O‘zbekiston” deb ko‘rsatiladi.</p>
-      <h3>Faqat haqiqiy ma’lumot</h3>
-      <p class="prose">Avval saytda “Dasturlash 99%” kabi foizlar va o‘ylab topilgan grafiklar bor edi. Ko‘nikmani foiz bilan o‘lchab bo‘lmaydi, shuning uchun ular halol darajalarga (tanishman / o‘rganyapman / rejada) almashtirildi. Commitlar soni esa GitHub’dan avtomatik olinadi.</p>
-      <h3>Framework’siz</h3>
-      <p class="prose">Hech qanday kutubxona yoki o‘rnatish yo‘q — oddiy HTML, CSS va JavaScript. Shunda har bir qator nima qilishini tushunish osonroq.</p>
-      <h3>Hamma uchun qulay</h3>
-      <p class="prose">Yozuvlar fonga nisbatan yetarlicha kontrastli, sayt klaviatura bilan boshqariladi, animatsiyani yoqtirmaydiganlar uchun harakatsiz rejim bor, telefonda esa hammasi bitta ustunga tushadi.</p>
+      <header class="panel__head"><span class="idx">03</span><h2 id="s3" data-en="Key decisions">Muhim qarorlar</h2></header>
+      <h3 data-en="Privacy first">Maxfiylik birinchi o‘rinda</h3>
+      <p class="prose" data-en="The site is public, anyone can see it. That’s why my photo was removed, Telegram replaced the phone number, and the location only says “Jizzakh, Uzbekistan”.">Sayt ochiq, uni istalgan odam ko‘rishi mumkin. Shuning uchun suratim olib tashlandi, telefon raqami o‘rniga Telegram qo‘yildi, manzil esa faqat “Jizzax, O‘zbekiston” deb ko‘rsatiladi.</p>
+      <h3 data-en="Only real information">Faqat haqiqiy ma’lumot</h3>
+      <p class="prose" data-en="The site used to have percentages like “Programming 99%” and made-up charts. You can’t measure a skill in percent, so they were replaced with honest levels (familiar / learning / planned). The commit count comes from GitHub automatically.">Avval saytda “Dasturlash 99%” kabi foizlar va o‘ylab topilgan grafiklar bor edi. Ko‘nikmani foiz bilan o‘lchab bo‘lmaydi, shuning uchun ular halol darajalarga (tanishman / o‘rganyapman / rejada) almashtirildi. Commitlar soni esa GitHub’dan avtomatik olinadi.</p>
+      <h3 data-en="No framework">Framework’siz</h3>
+      <p class="prose" data-en="No libraries and nothing to install — just HTML, CSS and JavaScript. That makes it easier to understand what every line does.">Hech qanday kutubxona yoki o‘rnatish yo‘q — oddiy HTML, CSS va JavaScript. Shunda har bir qator nima qilishini tushunish osonroq.</p>
+      <h3 data-en="Two languages">Ikki til</h3>
+      <p class="prose" data-en="Every text has its English version right next to it in the HTML (a <code>data-en</code> attribute), so both languages live in one place and are easy to edit.">Har bir matnning inglizchasi HTML’da uning yonida (<code>data-en</code> atributida) turadi — ikkala til bir joyda, tahrirlash oson.</p>
+      <h3 data-en="Usable by everyone">Hamma uchun qulay</h3>
+      <p class="prose" data-en="Text has enough contrast against the background, the site works with a keyboard, there’s a no-motion mode for people who don’t like animation, and on phones everything falls into one column.">Yozuvlar fonga nisbatan yetarlicha kontrastli, sayt klaviatura bilan boshqariladi, animatsiyani yoqtirmaydiganlar uchun harakatsiz rejim bor, telefonda esa hammasi bitta ustunga tushadi.</p>
     </section>
 
     <section class="panel c-8" aria-labelledby="s4">
-      <header class="panel__head"><span class="idx">04</span><h2 id="s4">Nimani o‘rgandim</h2></header>
+      <header class="panel__head"><span class="idx">04</span><h2 id="s4" data-en="What I learned">Nimani o‘rgandim</h2></header>
       <!-- Bu bo'limni o'z so'zlaringiz bilan qayta yozing — bu sizning tajribangiz! -->
       <ul class="steps">
-        <li>HTML — sahifaning skeleti, CSS — kiyimi, JavaScript — miyasi.</li>
-        <li>Dizayn bir urinishda chiqmaydi: <b>referens</b> yig‘ish va bir necha marta qayta qilish — normal jarayon.</li>
-        <li>Git kodning har bir versiyasini saqlaydi, shuning uchun xato qilishdan qo‘rqmasa bo‘ladi.</li>
+        <li data-en="HTML is the skeleton of a page, CSS its clothes, JavaScript its brain.">HTML — sahifaning skeleti, CSS — kiyimi, JavaScript — miyasi.</li>
+        <li data-en="Design doesn’t come out right on the first try: collecting <b>references</b> and redoing things several times is a normal process.">Dizayn bir urinishda chiqmaydi: <b>referens</b> yig‘ish va bir necha marta qayta qilish — normal jarayon.</li>
+        <li data-en="Git saves every version of the code, so you don’t have to be afraid of making mistakes.">Git kodning har bir versiyasini saqlaydi, shuning uchun xato qilishdan qo‘rqmasa bo‘ladi.</li>
       </ul>
     </section>
 
     <aside class="panel c-4" aria-labelledby="s-author">
-      <header class="panel__head"><span class="idx">i</span><h2 id="s-author">Mualliflik</h2></header>
-      <p class="small">G‘oyalar, mazmun va dizayn tanlovlari — meniki. Kodni <b>Claude</b> (sun’iy intellekt) bilan birga yozdim va uni o‘qib, o‘rganib boryapman.</p>
+      <header class="panel__head"><span class="idx">i</span><h2 id="s-author" data-en="Credits">Mualliflik</h2></header>
+      <p class="small" data-en="The ideas, content and design choices are mine. I wrote the code together with <b>Claude</b> (an AI) and I’m reading and learning it as I go.">G‘oyalar, mazmun va dizayn tanlovlari — meniki. Kodni <b>Claude</b> (sun’iy intellekt) bilan birga yozdim va uni o‘qib, o‘rganib boryapman.</p>
     </aside>
 
   </main>
 
   <footer class="foot">
     <a class="next" href="fizika-laboratoriyasi.html">
-      <span class="mono small">Keyingi loyiha</span>
-      <b class="display">Fizika laboratoriyasi →</b>
+      <span class="mono small" data-en="Next project">Keyingi loyiha</span>
+      <b class="display" data-en="Physics lab →">Fizika laboratoriyasi →</b>
     </a>
     <div class="foot__side">
       <p class="mono">© 2026 Sunnatjon Gulboyev</p>
     </div>
   </footer>
 
-  <script src="../js/effektlar.js?v=20261203c" defer></script>
+  <script src="../js/til.js?v=20261204" defer></script>
+  <script src="../js/effektlar.js?v=20261204" defer></script>
 </body>
 </html>

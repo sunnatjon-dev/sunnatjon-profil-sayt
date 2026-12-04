@@ -1563,3 +1563,32 @@ kbd {
 .pstat__aniqlik .label--row span:last-child { color: var(--ink); }
 .pstat__bar { height: 6px; background: var(--track); }
 .pstat__bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--btn-from), #c084fc); transition: width .6s var(--ease); }
+
+
+/* =========================================================
+   15. PASTKI QISM: TAXALLUS VA SHIOR; TOR TELEFONLAR
+   ========================================================= */
+.foot__nom { display: grid; gap: 14px; min-width: 0; }
+.foot__nom .foot__big {
+  font-size: clamp(26px, 8.2vw, 64px);   /* SUNNATJON_77 — har doim bitta qatorda, tor telefonda ham sig'adi */
+  white-space: nowrap;
+}
+@media (min-width: 1081px) {
+  .foot__nom .foot__big { font-size: min(4.8vw, 64px); }   /* yonida matn bor — biroz kichikroq */
+}
+@media (max-width: 1080px) {
+  .foot { flex-direction: column; align-items: flex-start; }
+  .foot__side { justify-items: start; text-align: left; }
+}
+.foot__shior {
+  color: var(--text);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Loyiha sahifalari pastidagi "Keyingi loyiha →" — tor ekranda sig'masa, ustma-ust */
+.next b { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .next { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
