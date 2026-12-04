@@ -27,7 +27,7 @@
     { guruh: T("Bo‘limlar", "Sections"), belgi: "001", nom: T("Men haqimda", "About me"), soz: "about haqimda men kim", qil: () => bor("#haqimda") },
     { guruh: T("Bo‘limlar", "Sections"), belgi: "002", nom: T("Loyihalar", "Projects"), soz: "projects loyiha ish", qil: () => bor("#loyihalar") },
     { guruh: T("Bo‘limlar", "Sections"), belgi: "003", nom: T("Hozir nima qilyapman", "What I’m doing now"), soz: "now hozir", qil: () => bor("#hozir") },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "004", nom: T("Fizika laboratoriyasi", "Physics lab"), soz: "lab physics fizika tajriba mayatnik nur", qil: () => { ochTab("tab-otish"); bor("#lab"); } },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "004", nom: T("Fizika laboratoriyasi", "Physics lab"), soz: "lab physics fizika tajriba mayatnik", qil: () => { ochTab("tab-otish"); bor("#lab"); } },
     { guruh: T("Bo‘limlar", "Sections"), belgi: "⚽", nom: T("Penalti o‘yini", "Penalty game"), soz: "futbol football soccer penalti penalty gol goal o'yin game", qil: () => { ochTab("tab-penalti"); bor("#lab"); } },
     { guruh: T("Bo‘limlar", "Sections"), belgi: "005", nom: T("Yo‘l va ko‘nikmalar", "Path & skills"), soz: "skills yol ko'nikma roadmap", qil: () => bor("#yol") },
     { guruh: T("Bo‘limlar", "Sections"), belgi: "006", nom: T("O‘rganish kundaligi", "Learning diary"), soz: "diary log kundalik", qil: () => bor("#kundalik") },

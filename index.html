@@ -52,7 +52,7 @@
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- "?v=..." — versiya raqami: brauzer eski faylni xotirasidan olmasligi uchun.
        style.css yoki js/ fayllarini o'zgartirsangiz, bu raqamni yangilang (masalan, bugungi sana). -->
-  <link rel="stylesheet" href="style.css?v=20261204">
+  <link rel="stylesheet" href="style.css?v=20261204b">
 </head>
 <body>
 
@@ -182,7 +182,7 @@
           <span class="proj__n mono">#002</span>
           <div class="proj__body">
             <h3><a href="loyihalar/fizika-laboratoriyasi.html" data-en="Physics lab">Fizika laboratoriyasi</a></h3>
-            <p data-en="Four interactive experiments: projectile, pendulum, refraction of light and a penalty kick. Each has a challenge, and everything is calculated with real physics formulas.">To‘rtta interaktiv tajriba: to‘p otish, mayatnik, yorug‘lik sinishi va penalti zarbasi. Har birida vazifa bor, hamma narsa haqiqiy fizika formulalari bilan hisoblanadi.</p>
+            <p data-en="Three interactive experiments: projectile, pendulum and a penalty kick. Each has a challenge, and everything is calculated with real physics formulas.">Uchta interaktiv tajriba: to‘p otish, mayatnik va penalti zarbasi. Har birida vazifa bor, hamma narsa haqiqiy fizika formulalari bilan hisoblanadi.</p>
             <ul class="tags" aria-label="Texnologiyalar" data-en-aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li data-en="Physics">Fizika</li></ul>
           </div>
           <div class="proj__links">
@@ -235,15 +235,14 @@
       </ul>
     </section>
 
-    <!-- 004 — Fizika laboratoriyasi (jonli demo): 4 ta tajriba, tablar bilan almashtiriladi -->
+    <!-- 004 — Fizika laboratoriyasi (jonli demo): 3 ta tajriba, tablar bilan almashtiriladi -->
     <section class="panel c-12" id="lab" aria-labelledby="h-lab">
-      <header class="panel__head"><span class="idx">004</span><h2 id="h-lab" data-en="Physics lab">Fizika laboratoriyasi</h2><span class="code" data-en="4 experiments">4 tajriba</span></header>
+      <header class="panel__head"><span class="idx">004</span><h2 id="h-lab" data-en="Physics lab">Fizika laboratoriyasi</h2><span class="code" data-en="3 experiments">3 tajriba</span></header>
 
       <div class="lab__tabs" role="tablist" aria-label="Tajribalar" data-en-aria-label="Experiments">
         <button type="button" role="tab" id="tab-otish" aria-controls="exp-otish" aria-selected="true"><small>01</small><span data-en="Projectile">To‘p otish</span></button>
         <button type="button" role="tab" id="tab-mayatnik" aria-controls="exp-mayatnik" aria-selected="false" tabindex="-1"><small>02</small><span data-en="Pendulum">Mayatnik</span></button>
-        <button type="button" role="tab" id="tab-nur" aria-controls="exp-nur" aria-selected="false" tabindex="-1"><small>03</small><span data-en="Refraction">Yorug‘lik sinishi</span></button>
-        <button type="button" role="tab" id="tab-penalti" aria-controls="exp-penalti" aria-selected="false" tabindex="-1"><small>04</small><span data-en="Penalty ⚽">Penalti ⚽</span></button>
+        <button type="button" role="tab" id="tab-penalti" aria-controls="exp-penalti" aria-selected="false" tabindex="-1"><small>03</small><span data-en="Penalty ⚽">Penalti ⚽</span></button>
       </div>
 
       <!-- ===== 01. TO'P OTISH ===== -->
@@ -337,51 +336,7 @@
         </form>
       </div>
 
-      <!-- ===== 03. YORUG'LIK SINISHI ===== -->
-      <div class="lab" id="exp-nur" role="tabpanel" aria-labelledby="tab-nur" hidden>
-        <div class="lab__stage">
-          <p class="label label--row"><span data-en="Experiment: refraction of light">Tajriba: yorug‘lik sinishi</span><span>n₁ · sin θ₁ = n₂ · sin θ₂</span></p>
-          <div class="lab__canvas lab__canvas--drag">
-            <canvas id="n-canvas" role="img" aria-label="Ikki muhit chegarasida sinayotgan yorug‘lik nuri"></canvas>
-          </div>
-          <p class="small" data-en="<b>Drag the light source with your mouse or finger</b>, or use the slider. Swap the materials and watch how the ray bends.">Nur manbaini <b>sichqoncha yoki barmoq bilan sudrang</b> yoki surgichdan foydalaning. Muhitlarni almashtirib, nur qanday sinishini kuzating.</p>
-          <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="In a vacuum light travels about <b>300,000 km per second</b>. In diamond it is 2.42 times slower — about <b>124,000 km/s</b>. That number, 2.42, is exactly diamond’s refractive index <b>n</b>.">Yorug‘lik vakuumda sekundiga <b>taxminan 300 000 km</b> yuradi. Olmosda esa 2.42 marta sekinroq — <b>taxminan 124 000 km/s</b>. Mana shu 2.42 soni olmosning sindirish ko‘rsatkichi <b>n</b> ning o‘zi.</p></div>
-        </div>
-
-        <div class="lab__controls" id="n-form">
-          <p class="lab__task"><span class="label" data-en="Task">Vazifa</span><b id="n-vazifa">—</b></p>
-          <div class="slider">
-            <span class="slider__top"><label for="n-burchak" data-en="Angle of incidence, θ₁">Tushish burchagi, θ₁</label><output id="n-out-burchak" for="n-burchak">40°</output></span>
-            <input type="range" id="n-burchak" min="0" max="90" step="1" value="40" aria-valuetext="40 gradus">
-          </div>
-
-          <fieldset class="seg seg--4">
-            <legend data-en="Where the ray comes from (top material)">Nur qayerdan keladi (yuqori muhit)</legend>
-            <label><input type="radio" name="n-muhit1" value="havo" checked><span data-en="Air">Havo</span></label>
-            <label><input type="radio" name="n-muhit1" value="suv"><span data-en="Water">Suv</span></label>
-            <label><input type="radio" name="n-muhit1" value="shisha"><span data-en="Glass">Shisha</span></label>
-            <label><input type="radio" name="n-muhit1" value="olmos"><span data-en="Diamond">Olmos</span></label>
-          </fieldset>
-          <fieldset class="seg seg--4">
-            <legend data-en="Where the ray goes (bottom material)">Nur qayerga o‘tadi (pastki muhit)</legend>
-            <label><input type="radio" name="n-muhit2" value="havo"><span data-en="Air">Havo</span></label>
-            <label><input type="radio" name="n-muhit2" value="suv" checked><span data-en="Water">Suv</span></label>
-            <label><input type="radio" name="n-muhit2" value="shisha"><span data-en="Glass">Shisha</span></label>
-            <label><input type="radio" name="n-muhit2" value="olmos"><span data-en="Diamond">Olmos</span></label>
-          </fieldset>
-
-          <div class="facts readout">
-            <div><b class="display" id="n-sinish">—</b><small data-en="Refraction, θ₂">Sinish, θ₂</small></div>
-            <div><b class="display" id="n-kritik">—</b><small data-en="Critical angle">Kritik burchak</small></div>
-            <div><b class="display" id="n-nisbat">—</b><small data-en="Index ratio">Sindirish nisbati</small></div>
-          </div>
-
-          <p class="label lab__score" id="n-ball">Bajarildi: 0</p>
-          <p class="lab__msg" id="n-msg" role="status"></p>
-        </div>
-      </div>
-
-      <!-- ===== 04. PENALTI (futbol + fizika) ===== -->
+      <!-- ===== 03. PENALTI (futbol + fizika) ===== -->
       <div class="lab" id="exp-penalti" role="tabpanel" aria-labelledby="tab-penalti" hidden>
         <div class="lab__stage">
           <p class="label label--row"><span data-en="Experiment: penalty kick">Tajriba: penalti zarbasi</span><span>y = x · tg α − g · x² / (2v² · cos² α)</span></p>
@@ -654,19 +609,18 @@
   </dialog>
 
   <!-- Skriptlar mavzular bo'yicha bo'lingan; "defer" — sahifa tayyor bo'lgach, shu tartibda ishga tushadi -->
-  <script src="js/asosiy.js?v=20261204" defer></script>
-  <script src="js/til.js?v=20261204" defer></script>
-  <script src="js/effektlar.js?v=20261204" defer></script>
-  <script src="js/github.js?v=20261204" defer></script>
-  <script src="js/kundalik.js?v=20261204" defer></script>
-  <script src="js/lab.js?v=20261204" defer></script>
-  <script src="js/lab-mayatnik.js?v=20261204" defer></script>
-  <script src="js/lab-nur.js?v=20261204" defer></script>
-  <script src="js/lab-penalti.js?v=20261204" defer></script>
-  <script src="js/lab-tablar.js?v=20261204" defer></script>
-  <script src="js/terminal.js?v=20261204" defer></script>
-  <script src="js/kosmos.js?v=20261204" defer></script>
-  <script src="js/buyruqlar.js?v=20261204" defer></script>
-  <script src="js/pwa.js?v=20261204" defer></script>
+  <script src="js/asosiy.js?v=20261204b" defer></script>
+  <script src="js/til.js?v=20261204b" defer></script>
+  <script src="js/effektlar.js?v=20261204b" defer></script>
+  <script src="js/github.js?v=20261204b" defer></script>
+  <script src="js/kundalik.js?v=20261204b" defer></script>
+  <script src="js/lab.js?v=20261204b" defer></script>
+  <script src="js/lab-mayatnik.js?v=20261204b" defer></script>
+  <script src="js/lab-penalti.js?v=20261204b" defer></script>
+  <script src="js/lab-tablar.js?v=20261204b" defer></script>
+  <script src="js/terminal.js?v=20261204b" defer></script>
+  <script src="js/kosmos.js?v=20261204b" defer></script>
+  <script src="js/buyruqlar.js?v=20261204b" defer></script>
+  <script src="js/pwa.js?v=20261204b" defer></script>
 </body>
 </html>

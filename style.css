@@ -1183,16 +1183,9 @@ code {
 .lab__score { margin-bottom: -8px; color: var(--ink); }
 #m-izoh b, .lab__stage .small b { color: var(--ink); font-weight: 600; }
 
-.seg--4 { grid-template-columns: repeat(4, 1fr); }
-.seg--4 span { font-size: var(--fs-sm); }
-
-/* Nur manbaini sudrash uchun */
-.lab__canvas--drag canvas { touch-action: none; cursor: grab; }
-.lab__canvas--drag canvas:active { cursor: grabbing; }
-
 @media (max-width: 680px) {
-  /* Telefonda: tablar to'rtta teng ustun, uzun nom ikki qatorga tushadi */
-  .lab__tabs { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  /* Telefonda: tablar uchta teng ustun, uzun nom ikki qatorga tushadi */
+  .lab__tabs { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
   .lab__tabs button,
   .lab__tabs button:first-child { justify-content: center; padding: 6px 4px; white-space: normal; text-align: center; line-height: 1.3; }
   .lab__tabs button small { display: none; }

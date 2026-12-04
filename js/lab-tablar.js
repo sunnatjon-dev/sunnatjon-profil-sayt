@@ -1,5 +1,5 @@
 // =========================================================
-// lab-tablar.js — laboratoriyadagi 4 ta tajribani almashtiruvchi tablar
+// lab-tablar.js — laboratoriyadagi 3 ta tajribani almashtiruvchi tablar
 // =========================================================
 // Qulaylik (WAI-ARIA "Tabs" namunasi): sichqoncha bilan bosish, klaviaturada ← → Home End.
 (() => {

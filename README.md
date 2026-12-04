@@ -12,7 +12,7 @@
 - **Men haqimda** — qisqa tanishuv, shior, qiziqishlar, “dasturlashdagi N-kunim” hisoblagichi (o‘zi yangilanadi) va GitHub’dan **avtomatik** olinadigan haqiqiy raqamlar
 - **Loyihalar** — har biri uchun alohida sahifa: maqsad, qanday ishlaydi, qiyinchiliklar, nimani o‘rgandim
 - **Hozir** — hozir nimani o‘rganyapman va nima qurayapman (har hafta yangilanadi)
-- **Fizika laboratoriyasi** — to‘rtta interaktiv tajriba: to‘p otish (Yer, Mars, Oy), mayatnik (davrni o‘lchash, RK4), yorug‘lik sinishi (Snellius qonuni, to‘liq ichki qaytish) va **⚽ penalti o‘yini** (3D uchish, darvozabon, kuch va aniqlik); har birida vazifalar bor, “💡 Bilasizmi?” faktlari, penaltida rekordlar va zarbalar xaritasi (brauzerda saqlanadi)
+- **Fizika laboratoriyasi** — uchta interaktiv tajriba: to‘p otish (Yer, Mars, Oy), mayatnik (davrni o‘lchash, RK4) va **⚽ penalti o‘yini** (3D uchish, darvozabon, kuch va aniqlik); har birida vazifalar bor, “💡 Bilasizmi?” faktlari, penaltida rekordlar va zarbalar xaritasi (brauzerda saqlanadi)
 - **Dasturchi yo‘li** va **Ko‘nikmalar** — foizsiz, halol darajalar: tanishman / o‘rganyapman / rejada
 - **O‘rganish kundaligi** — nimani qachon o‘rganganim
 - **Interaktiv terminal** — `yordam`, `loyihalar`, `kundalik`, `penalti`, `hazil` kabi buyruqlar (inglizcha ham: `help`, `joke`…)
@@ -37,7 +37,7 @@
 | `js/buyruqlar.js` · `js/kosmos.js` | Ctrl + K oynasi va yashirin “kosmik rejim” |
 | `js/pwa.js` · `sw.js` · `manifest.webmanifest` | Ilova sifatida o‘rnatish va internetsiz ishlash |
 | `js/github.js` | GitHub’dan haqiqiy raqamlar |
-| `js/lab*.js` | Fizika laboratoriyasi: to‘p otish, mayatnik, yorug‘lik sinishi, penalti, tablar |
+| `js/lab*.js` | Fizika laboratoriyasi: to‘p otish, mayatnik, penalti, tablar |
 | `js/kundalik.js` · `js/terminal.js` | Kundalik va interaktiv terminal |
 
 ## Mualliflik
