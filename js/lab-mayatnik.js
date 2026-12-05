@@ -38,6 +38,7 @@
     yuryapti: false,
     oxirgiChekka: 0,                // mayatnik oxirgi marta chekkaga qachon yetdi
     olchanganT: null,
+    izohFarq: null,                 // oxirgi o'lchovda formuladan farq (%) — izoh uchun; null — hali o'lchanmagan
     maqsadT: 2, ball: 0,
   };
 
@@ -83,18 +84,14 @@
     natija.olchangan.textContent = davr.toFixed(2);
 
     // Katta burchakda formula bilan farqni tushuntiramiz
-    const farq = ((davr / formulaT() - 1) * 100);
-    izohEl.innerHTML = farq >= 1
-      ? T(`O‘lchangan davr formuladan <b>${farq.toFixed(1)}% uzun</b>. Maktab formulasi faqat kichik burchaklar (≈15° gacha) uchun aniq — katta burchakda mayatnik sekinroq tebranadi.`,
-          `The measured period is <b>${farq.toFixed(1)}% longer</b> than the formula. The school formula is only exact for small angles (up to ≈15°) — at large angles a pendulum swings more slowly.`)
-      : T(`O‘lchangan davr formulaga juda yaqin (farq ${Math.abs(farq).toFixed(1)}%) — kichik burchakda formula aniq ishlaydi.`,
-          `The measured period is very close to the formula (${Math.abs(farq).toFixed(1)}% off) — at small angles the formula works well.`);
+    m.izohFarq = (davr / formulaT() - 1) * 100;
+    izohYoz();
 
     if (Math.abs(davr - m.maqsadT) <= ANIQLIK) {
       m.ball++;
       ballEl.textContent = T("Bajarildi: ", "Solved: ") + m.ball;
       xabarEl.textContent = T(`🎯 Topdingiz! Davr ${davr.toFixed(2)} s. Keyingi vazifa tayyor.`, `🎯 Got it! Period ${davr.toFixed(2)} s. Next task is ready.`);
-      setTimeout(yangiVazifa, 1600);
+      yangiVazifa();   // darhol — aks holda shu vazifa uchun ikkinchi marta ball olish mumkin edi
     } else {
       const uzun = davr > m.maqsadT;
       xabarEl.textContent = T(
@@ -102,6 +99,20 @@
         `Period ${davr.toFixed(2)} s — too ${uzun ? "long" : "short"}. ${uzun ? "Shorten the string" : "Lengthen the string"}.`
       );
     }
+  }
+
+  // Grafik ostidagi izoh: o'lchovdan oldin — ko'rsatma, keyin — formula bilan farq tushuntirishi.
+  // (Bu yerda yoziladi, HTML'dagi data-en orqali emas — aks holda til almashganda natija o'chib ketardi.)
+  function izohYoz() {
+    const farq = m.izohFarq;
+    izohEl.innerHTML = farq === null
+      ? T("Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.",
+          "Pick the string length and the starting angle, then press <b>Release</b>. The site measures the time of one full swing — the period — by itself.")
+      : farq >= 1
+      ? T(`O‘lchangan davr formuladan <b>${farq.toFixed(1)}% uzun</b>. Maktab formulasi faqat kichik burchaklar (≈15° gacha) uchun aniq — katta burchakda mayatnik sekinroq tebranadi.`,
+          `The measured period is <b>${farq.toFixed(1)}% longer</b> than the formula. The school formula is only exact for small angles (up to ≈15°) — at large angles a pendulum swings more slowly.`)
+      : T(`O‘lchangan davr formulaga juda yaqin (farq ${Math.abs(farq).toFixed(1)}%) — kichik burchakda formula aniq ishlaydi.`,
+          `The measured period is very close to the formula (${Math.abs(farq).toFixed(1)}% off) — at small angles the formula works well.`);
   }
 
   // Vazifa: shu sayyorada erishsa bo'ladigan davrni tanlaymiz
@@ -121,7 +132,9 @@
   function chiz() {
     if (!olcham.w) return;
     const { w, h } = olcham;
-    const k = (h - 52) / (MAKS_L + 0.12);                  // 1 metr necha piksel
+    // 1 metr necha piksel: eng uzun ip balandlikka sig'sin VA eng katta burchakda shar yon tomondan chiqib ketmasin (tor telefon ekrani)
+    const maksBurchak = Math.min(Math.PI / 2, radian(Number(burchakInput.max) || 90));
+    const k = Math.min((h - 52) / (MAKS_L + 0.12), (w / 2 - 16) / (MAKS_L * Math.sin(maksBurchak)));
     const ox = w / 2, oy = 22;                             // osilish nuqtasi
     const r = m.L * k;
     ctx.clearRect(0, 0, w, h);
@@ -170,13 +183,16 @@
 
   // --- Animatsiya ---
   let oldingiVaqt = 0;
+  let qoldiq = 0;                   // qadamga yetmagan vaqt — keyingi kadrga o'tadi (144 Hz ekranda ham soat aniq yursin)
+  let kadrId = 0;
   function kadr(hozir) {
     if (!m.yuryapti) return;
-    const otdi = Math.min((hozir - oldingiVaqt) / 1000, 0.05);   // tab yashirilsa — sakrab ketmasin
+    const otdi = Math.max(0, Math.min((hozir - oldingiVaqt) / 1000, 0.05));   // tab yashirilsa — sakrab ketmasin
     oldingiVaqt = hozir;
-    for (let i = 0; i < Math.round(otdi / DT); i++) qadam();
+    qoldiq += otdi;
+    while (qoldiq >= DT) { qadam(); qoldiq -= DT; }
     chiz();
-    requestAnimationFrame(kadr);
+    kadrId = requestAnimationFrame(kadr);
   }
 
   function boshlash() {
@@ -187,7 +203,8 @@
     }
     m.yuryapti = !m.yuryapti;
     tugmaYoz();
-    if (m.yuryapti) { oldingiVaqt = performance.now(); requestAnimationFrame(kadr); }
+    cancelAnimationFrame(kadrId);   // tez-tez bosilsa ham bitta animatsiya ishlasin
+    if (m.yuryapti) { oldingiVaqt = performance.now(); qoldiq = 0; kadrId = requestAnimationFrame(kadr); }
   }
 
   // Asosiy tugma yozuvi: boshlanmagan → "Qo'yib yuborish", yuryapti → "To'xtatish", to'xtagan → "Davom ettirish"
@@ -240,6 +257,7 @@
     ballEl.textContent = T("Bajarildi: ", "Solved: ") + m.ball;
     uzunlikInput.setAttribute("aria-valuetext", m.L.toFixed(2) + T(" metr", " metres"));
     burchakInput.setAttribute("aria-valuetext", burchakInput.value + T(" gradus", " degrees"));
+    izohYoz();
     xabarEl.textContent = "";
   });
 
@@ -261,5 +279,6 @@
 
   sozlamalar();
   yangiVazifa();
+  izohYoz();
   ballEl.textContent = T("Bajarildi: ", "Solved: ") + 0;
 })();

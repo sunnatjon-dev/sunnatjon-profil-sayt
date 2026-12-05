@@ -68,6 +68,7 @@ function kosmikRejim() {
   // (Shunda ↑ ni ortiqcha bossangiz ham kod ishlayveradi)
   const oxirgilar = [];
   document.addEventListener("keydown", (e) => {
+    if (typeof e.key !== "string") return;   // brauzer formani avtomatik to'ldirganda "key"siz hodisa keladi
     oxirgilar.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
     if (oxirgilar.length > 10) oxirgilar.shift();
     if (oxirgilar.join(",") === KOD) { oxirgilar.length = 0; kosmikRejim(); }

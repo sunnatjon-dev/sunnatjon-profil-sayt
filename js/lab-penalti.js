@@ -1,5 +1,5 @@
 // =========================================================
-// lab-penalti.js — 04-tajriba: penalti zarbasi (futbol + fizika)
+// lab-penalti.js — 03-tajriba: penalti zarbasi (futbol + fizika)
 // =========================================================
 //
 // To'p 11 metrdan tepiladi. Havo qarshiligini hisobga olmaymiz, lekin harakat UCH o'lchamda:
@@ -274,7 +274,7 @@
 
   // t vaqtda to'p qayerda (uchish yo'lidan olamiz)
   function topJoyi(zarba, t) {
-    const i = Math.min(zarba.yol.length - 1, Math.floor(t / DT));
+    const i = Math.max(0, Math.min(zarba.yol.length - 1, Math.floor(t / DT)));
     return zarba.yol[i];
   }
 
@@ -336,6 +336,12 @@
   // --- 4. Zarba va animatsiya ---
   let kadrId = 0;
 
+  // Xabarni funksiya sifatida eslab qolamiz — til almashganda o'sha xabarni yangi tilda qayta yozish uchun
+  function xabarYoz(matnFn) {
+    p.xabarFn = matnFn;
+    xabarEl.textContent = matnFn ? matnFn() : "";
+  }
+
   function zarba() {
     if (p.yuryapti) return;
     if (p.seriya.length >= SERIYA) { p.seriya = []; seriyaniYoz(); }   // yangi seriya
@@ -346,11 +352,12 @@
     const fi = radian(Number(yonInput.value) + tasodif() * xato);
     p.zarba = uchir(v, alfa, fi);
     p.zarba.natija = null;
+    p.zarba.moljal = moljal().chiziqda;   // og'ishni zarba paytidagi mo'ljaldan hisoblaymiz (uchayotganda surgich qimirlasa ham)
 
     // Darvozabon tomonni taxmin qiladi: 40% chap, 40% o'ng, 20% joyida qoladi
     const r = Math.random();
     p.darvozabon.yon = r < 0.4 ? -1 : r < 0.8 ? 1 : 0;
-    xabarEl.textContent = "";
+    xabarYoz(null);
 
     // Animatsiya qayerda to'xtaydi: gol — to'rda, ushladi/ustun — chiziqda, aks holda uchib ketadi
     const natijaTuri = hakam(p.zarba.chiziqda);
@@ -369,7 +376,8 @@
     cancelAnimationFrame(kadrId);
     const kadr = (hozir) => {
       if (!p.yuryapti) return;
-      p.t += Math.min(0.05, (hozir - oldingi) / 1000) / SEKIN;
+      // Birinchi kadr vaqti "oldingi"dan sal oldin bo'lishi mumkin — manfiy qadam bo'lmasligi uchun 0 dan kichik qilmaymiz
+      p.t += Math.max(0, Math.min(0.05, (hozir - oldingi) / 1000)) / SEKIN;
       oldingi = hozir;
       if (p.t >= oxiri) { p.t = oxiri; p.yuryapti = false; tugadi(natijaTuri); return; }
       chiz();
@@ -388,19 +396,21 @@
     ballEl.textContent = T(`Gol: ${p.gollar} / ${p.zarbalar}`, `Goals: ${p.gollar} / ${p.zarbalar}`);
 
     const n = p.zarba.chiziqda;
-    const m = moljal().chiziqda;
+    const m = p.zarba.moljal;
     const farq = n && m ? Math.hypot(n.x - m.x, n.y - m.y) : 0;
     const vaqt = n ? n.t.toFixed(2) : "—";
-    const matnlar = {
-      gol: T(`⚽ GOL! To‘p ${vaqt} s da yetib bordi — darvozabon ulgurmadi.`, `⚽ GOAL! The ball arrived in ${vaqt} s — the keeper was too slow.`),
-      ushladi: T("🧤 Darvozabon ushladi. Kuchliroq yoki burchakka yaqinroq tepib ko‘ring.", "🧤 Saved. Try a harder shot or aim closer to the corner."),
-      ustun: T("🔔 Ustunga tegdi! Sal ichkariroqqa mo‘ljal oling.", "🔔 Hit the woodwork! Aim a little further inside."),
-      tepa: T(`↑ Tepadan o‘tib ketdi${n ? ` (${n.y.toFixed(1)} m)` : ""}. Ko‘tarilish burchagini kamaytiring.`, `↑ Over the bar${n ? ` (${n.y.toFixed(1)} m)` : ""}. Lower the angle.`),
-      yon: T("↔ Darvozadan yonga chiqdi. Yo‘nalishni o‘zgartiring.", "↔ Wide of the goal. Change the direction."),
-    };
-    let matn = matnlar[turi];
-    if (farq > 0.2) matn += T(` (Kuchli zarba: to‘p mo‘ljaldan ${farq.toFixed(1)} m og‘di.)`, ` (Power shot: the ball drifted ${farq.toFixed(1)} m off target.)`);
-    xabarEl.textContent = matn;
+    xabarYoz(() => {
+      const matnlar = {
+        gol: T(`⚽ GOL! To‘p ${vaqt} s da yetib bordi — darvozabon ulgurmadi.`, `⚽ GOAL! The ball arrived in ${vaqt} s — the keeper was too slow.`),
+        ushladi: T("🧤 Darvozabon ushladi. Kuchliroq yoki burchakka yaqinroq tepib ko‘ring.", "🧤 Saved. Try a harder shot or aim closer to the corner."),
+        ustun: T("🔔 Ustunga tegdi! Sal ichkariroqqa mo‘ljal oling.", "🔔 Hit the woodwork! Aim a little further inside."),
+        tepa: T(`↑ Tepadan o‘tib ketdi${n ? ` (${n.y.toFixed(1)} m)` : ""}. Ko‘tarilish burchagini kamaytiring.`, `↑ Over the bar${n ? ` (${n.y.toFixed(1)} m)` : ""}. Lower the angle.`),
+        yon: T("↔ Darvozadan yonga chiqdi. Yo‘nalishni o‘zgartiring.", "↔ Wide of the goal. Change the direction."),
+      };
+      let matn = matnlar[turi];
+      if (farq > 0.2) matn += T(` (Kuchli zarba: to‘p mo‘ljaldan ${farq.toFixed(1)} m og‘di.)`, ` (Power shot: the ball drifted ${farq.toFixed(1)} m off target.)`);
+      return matn;
+    });
 
     // Rekordlar va xarita uchun: to'p darvoza chizig'ini qayerda kesib o'tdi
     rekord.gollar += gol ? 1 : 0;
@@ -413,22 +423,28 @@
     if (p.seriya.length === SERIYA) {
       const soni = p.seriya.filter(Boolean).length;
       rekord.eng = Math.max(rekord.eng ?? 0, soni);
-      if (soni >= KERAK) rekord.yutuq++;
       if (soni >= KERAK) {
+        rekord.yutuq++;
         p.yutuqlar++;
-        seriyaEl.textContent = T(`🏆 Seriya yutildi: ${soni} / ${SERIYA}! Yana bittasi?`, `🏆 Shoot-out won: ${soni} / ${SERIYA}! One more?`);
         if (typeof xabar === "function") xabar(T("🏆 Penalti seriyasi yutildi!", "🏆 Penalty shoot-out won!"));
-      } else {
-        seriyaEl.textContent = T(`Seriya: ${soni} / ${SERIYA}. Yana urinib ko‘ring — kamida ${KERAK} ta kerak.`, `Shoot-out: ${soni} / ${SERIYA}. Try again — you need at least ${KERAK}.`);
       }
     }
+    seriyaniYoz();
     saqla();
     rekordlarniYoz();
     chiz();
   }
 
+  // Seriya yozuvi holatdan yasaladi — shuning uchun til almashganda ham to'g'ri qoladi
   function seriyaniYoz() {
-    seriyaEl.textContent = T(`${SERIYA} ta zarbadan ${KERAK} ta gol uring`, `Score ${KERAK} goals from ${SERIYA} kicks`);
+    const soni = p.seriya.filter(Boolean).length;
+    if (p.seriya.length < SERIYA) {
+      seriyaEl.textContent = T(`${SERIYA} ta zarbadan ${KERAK} ta gol uring`, `Score ${KERAK} goals from ${SERIYA} kicks`);
+    } else if (soni >= KERAK) {
+      seriyaEl.textContent = T(`🏆 Seriya yutildi: ${soni} / ${SERIYA}! Yana bittasi?`, `🏆 Shoot-out won: ${soni} / ${SERIYA}! One more?`);
+    } else {
+      seriyaEl.textContent = T(`Seriya: ${soni} / ${SERIYA}. Yana urinib ko‘ring — kamida ${KERAK} ta kerak.`, `Shoot-out: ${soni} / ${SERIYA}. Try again — you need at least ${KERAK}.`);
+    }
   }
 
 
@@ -439,6 +455,7 @@
   const bosh = () => ({ eng: null, gollar: 0, jami: 0, yutuq: 0, zarbalar: [] });
   let rekord = bosh();
   try { rekord = { ...bosh(), ...JSON.parse(localStorage.getItem(REKORD_KALIT) || "{}") }; } catch (e) {}
+  if (!Array.isArray(rekord.zarbalar)) rekord.zarbalar = [];   // xotira buzilgan bo'lsa ham sayt ishlayversin
   const saqla = () => { try { localStorage.setItem(REKORD_KALIT, JSON.stringify(rekord)); } catch (e) {} };
 
   function rekordlarniYoz() {
@@ -488,7 +505,8 @@
 
 
   // --- 6. Boshqaruv ---
-  function surgichlar() {
+  // Surgichlar yonidagi yozuvlar va hisob (zarbaga tegmaydi — til almashganda ham shu chaqiriladi)
+  function surgichYozuvlari() {
     const yon = Number(yonInput.value);
     const tomon = yon === 0 ? T("to‘g‘riga", "straight") : `${Math.abs(yon)}° ${yon < 0 ? T("chapga", "left") : T("o‘ngga", "right")}`;
     document.getElementById("p-out-yon").textContent = tomon;
@@ -503,7 +521,11 @@
     natija.vaqt.textContent = m ? m.t.toFixed(2) : "—";
     natija.balandlik.textContent = m ? m.y.toFixed(2) : "—";
     natija.kmh.textContent = Math.round(Number(kuchInput.value) * 3.6);
+  }
 
+  // Surgich qimirlatildi: yozuvlarni yangilab, oxirgi zarbani maydondan olib tashlaymiz (yangi mo'ljal ko'rinsin)
+  function surgichlar() {
+    surgichYozuvlari();
     if (!p.yuryapti) { if (p.zarba) p.zarba.natija = null; p.zarba = null; chiz(); }
   }
   [yonInput, burchakInput, kuchInput].forEach((el) => el.addEventListener("input", surgichlar));
@@ -512,7 +534,7 @@
     tanlov.addEventListener("change", () => {
       p.g = sayyoralar[tanlov.value];
       surgichlar();
-      xabarEl.textContent = T(`g = ${p.g} m/s² — to‘p endi boshqacha uchadi!`, `g = ${p.g} m/s² — the ball flies differently now!`);
+      xabarYoz(() => T(`g = ${p.g} m/s² — to‘p endi boshqacha uchadi!`, `g = ${p.g} m/s² — the ball flies differently now!`));
     })
   );
 
@@ -524,7 +546,7 @@
     p.gollar = p.zarbalar = 0;
     ballEl.textContent = T("Gol: 0 / 0", "Goals: 0 / 0");
     seriyaniYoz();
-    xabarEl.textContent = "";
+    xabarYoz(null);
     chiz();
   });
 
@@ -545,18 +567,31 @@
     let alfa;
     if (balandlik === 0) alfa = 0;                          // yerdan yumalatib tepish
     else if (diskriminant < 0) {
-      xabarEl.textContent = T("Bu tezlikda u yergacha yetmaydi — zarba tezligini oshiring.", "Too slow to reach that spot — increase the kick speed.");
+      xabarYoz(() => T("Bu tezlikda u yergacha yetmaydi — zarba tezligini oshiring.", "Too slow to reach that spot — increase the kick speed."));
       return;
     } else alfa = Math.atan((D - Math.sqrt(diskriminant)) / (2 * k));
 
     const yaxlit = (son, min, max) => Math.min(max, Math.max(min, Math.round(son * 2) / 2));
     yonInput.value = yaxlit((fi * 180) / Math.PI, -20, 20);
     burchakInput.value = yaxlit((alfa * 180) / Math.PI, 0, 25);
-    xabarEl.textContent = "";
+    xabarYoz(null);
     surgichlar();
   }
-  canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture?.(e.pointerId); moljalOl(e); });
-  canvas.addEventListener("pointermove", (e) => { if (e.buttons) moljalOl(e); });
+  // Sichqoncha: bosib turib sudrasa ham mo'ljal ergashadi.
+  // Telefon (barmoq): faqat "tegib qo'yish"da mo'ljal olinadi — barmoq surilsa, bu sahifani aylantirish, mo'ljal emas.
+  let tegish = null;
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") { canvas.setPointerCapture?.(e.pointerId); moljalOl(e); }
+    else tegish = { x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.buttons) moljalOl(e); });
+  canvas.addEventListener("pointerup", (e) => {
+    if (!tegish) return;
+    const joyida = Math.hypot(e.clientX - tegish.x, e.clientY - tegish.y) < 10;
+    tegish = null;
+    if (joyida) moljalOl(e);
+  });
+  canvas.addEventListener("pointercancel", () => { tegish = null; });
 
   // Boshqa tajribaga o'tilsa — animatsiyani to'xtatamiz
   document.addEventListener("lab:tab", (e) => {
@@ -566,10 +601,11 @@
   // Til almashganda yozuvlarni yangilaymiz
   document.addEventListener("til:almashdi", () => {
     rekordlarniYoz();
-    surgichlar();
+    surgichYozuvlari();
     seriyaniYoz();
     ballEl.textContent = T(`Gol: ${p.gollar} / ${p.zarbalar}`, `Goals: ${p.gollar} / ${p.zarbalar}`);
-    xabarEl.textContent = "";
+    xabarEl.textContent = p.xabarFn ? p.xabarFn() : "";   // oxirgi xabar yangi tilda
+    chiz();                                                 // "GOL!" yozuvi ham yangi tilda
   });
 
   // Canvas o'lchami (yashirin tabda 0 bo'ladi — ko'ringanda qayta o'lchanadi)

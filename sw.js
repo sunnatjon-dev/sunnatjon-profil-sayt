@@ -7,7 +7,7 @@
 //     CSS va JS manzillarida "?v=..." versiya bor — versiya o'zgarsa, bu boshqa fayl hisoblanadi.
 // Muhim o'zgarish qilsangiz, pastdagi KESH nomidagi sanani yangilang — eski xotira tozalanadi.
 
-const KESH = "sunnatjon-20261204b";
+const KESH = "sunnatjon-20261205b";
 const ASOSIY = ["./", "index.html", "loyihalar/fizika-laboratoriyasi.html", "loyihalar/profil-sayti.html", "favicon.svg", "manifest.webmanifest"];
 
 // 1) O'rnatilganda — asosiy sahifalarni oldindan saqlab qo'yamiz
@@ -44,8 +44,11 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       fetch(sorov)
         .then((javob) => {
-          const nusxa = javob.clone();
-          caches.open(KESH).then((kesh) => kesh.put(sorov, nusxa));
+          // Faqat muvaffaqiyatli sahifani saqlaymiz — 404 yoki server xatosi yaxshi nusxaning o'rniga yozilib qolmasin
+          if (javob.ok) {
+            const nusxa = javob.clone();
+            e.waitUntil(caches.open(KESH).then((kesh) => kesh.put(sorov, nusxa)));
+          }
           return javob;
         })
         .catch(() => caches.match(sorov, { ignoreSearch: true }).then((bor) => bor || caches.match("index.html")))

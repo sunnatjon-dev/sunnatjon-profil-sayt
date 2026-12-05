@@ -52,7 +52,7 @@
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- "?v=..." — versiya raqami: brauzer eski faylni xotirasidan olmasligi uchun.
        style.css yoki js/ fayllarini o'zgartirsangiz, bu raqamni yangilang (masalan, bugungi sana). -->
-  <link rel="stylesheet" href="style.css?v=20261204b">
+  <link rel="stylesheet" href="style.css?v=20261205b">
 </head>
 <body>
 
@@ -84,7 +84,7 @@
             <span aria-hidden="true">EN</span>
           </button>
           <!-- Ilova qilib o'rnatish (faqat brauzer ruxsat bersa ko'rinadi — js/pwa.js) -->
-          <button class="tool" type="button" id="ornat-tugma" hidden>
+          <button class="tool" type="button" id="ornat-tugma" aria-label="Ilovani o‘rnatish" data-en-aria-label="Install the app" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
             <span class="tool__txt" data-en="Install">O‘rnatish</span>
           </button>
@@ -100,6 +100,11 @@
     </div>
 
     <h1 class="mast__title display">Sunnatjon<span class="mast__dot" aria-hidden="true">.</span><span class="sr-only"> Gulboyev</span></h1>
+
+    <!-- Bosh rasm: trading grafigi (images/trading.svg — vektor, har qanday ekranda tiniq) -->
+    <figure class="hero__rasm">
+      <img src="images/trading.svg" width="560" height="480" alt="Trading grafigi: o‘sayotgan BTC/USDT shamchalari, +12.8% foyda kartasi va savdo tugmalari" data-en-alt="Trading chart: rising BTC/USDT candles, a +12.8% profit card and buy/sell buttons">
+    </figure>
 
     <div class="hero">
       <!-- Bu jumla — saytning eng muhim gapi. O'z so'zlaringiz bilan yozing! -->
@@ -218,9 +223,9 @@
           <p data-en="Events, drawing on canvas and animation">Hodisalar, canvas’da chizish va animatsiya</p>
         </li>
         <li class="now__item now__item--live">
-          <small data-en="Building">Qurayapman</small>
+          <small data-en="Building">Quryapman</small>
           <b data-en="Penalty game ⚽">Penalti o‘yini ⚽</b>
-          <p data-en='Experiment 04 in the lab — <a href="#lab" data-tab="tab-penalti">give it a try</a>'>Laboratoriyadagi 4-tajriba — <a href="#lab" data-tab="tab-penalti">o‘ynab ko‘ring</a></p>
+          <p data-en='Experiment 03 in the lab — <a href="#lab" data-tab="tab-penalti">give it a try</a>'>Laboratoriyadagi 3-tajriba — <a href="#lab" data-tab="tab-penalti">o‘ynab ko‘ring</a></p>
         </li>
         <li class="now__item">
           <small data-en="Next goal">Keyingi maqsad</small>
@@ -297,7 +302,7 @@
           <div class="lab__canvas">
             <canvas id="m-canvas" role="img" aria-label="Tebranayotgan mayatnik" data-en-aria-label="A swinging pendulum"></canvas>
           </div>
-          <p class="small" id="m-izoh" data-en="Pick the string length and the starting angle, then press <b>Release</b>. The site measures the time of one full swing — the period — by itself.">Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.</p>
+          <p class="small" id="m-izoh"><!-- matnini js/lab-mayatnik.js yozadi (ikki tilda) -->Ip uzunligi va og‘ish burchagini tanlab, <b>Qo‘yib yuborish</b>ni bosing. Sayt bir to‘liq tebranish vaqtini — davrni — o‘zi o‘lchaydi.</p>
           <div class="fakt"><span class="label" data-en="💡 Did you know?">💡 Bilasizmi?</span><p data-en="As a student in Pisa (in the 1580s), <b>Galileo</b> timed a swinging cathedral chandelier with his own pulse and noticed that its period hardly depends on how wide it swings. Based on this idea, <b>Huygens</b> built the first pendulum clock in 1656.">Yosh <b>Galiley</b> 1580-yillarda Piza soborida tebranayotgan qandilni o‘z yurak urishi bilan o‘lchab, uning davri tebranish kengligiga deyarli bog‘liq emasligini sezgan. Shu g‘oya asosida <b>Gyuygens</b> 1656-yilda birinchi mayatnikli soatni yasagan.</p></div>
         </div>
 
@@ -609,18 +614,18 @@
   </dialog>
 
   <!-- Skriptlar mavzular bo'yicha bo'lingan; "defer" — sahifa tayyor bo'lgach, shu tartibda ishga tushadi -->
-  <script src="js/asosiy.js?v=20261204b" defer></script>
-  <script src="js/til.js?v=20261204b" defer></script>
-  <script src="js/effektlar.js?v=20261204b" defer></script>
-  <script src="js/github.js?v=20261204b" defer></script>
-  <script src="js/kundalik.js?v=20261204b" defer></script>
-  <script src="js/lab.js?v=20261204b" defer></script>
-  <script src="js/lab-mayatnik.js?v=20261204b" defer></script>
-  <script src="js/lab-penalti.js?v=20261204b" defer></script>
-  <script src="js/lab-tablar.js?v=20261204b" defer></script>
-  <script src="js/terminal.js?v=20261204b" defer></script>
-  <script src="js/kosmos.js?v=20261204b" defer></script>
-  <script src="js/buyruqlar.js?v=20261204b" defer></script>
-  <script src="js/pwa.js?v=20261204b" defer></script>
+  <script src="js/asosiy.js?v=20261205b" defer></script>
+  <script src="js/til.js?v=20261205b" defer></script>
+  <script src="js/effektlar.js?v=20261205b" defer></script>
+  <script src="js/github.js?v=20261205b" defer></script>
+  <script src="js/kundalik.js?v=20261205b" defer></script>
+  <script src="js/lab.js?v=20261205b" defer></script>
+  <script src="js/lab-mayatnik.js?v=20261205b" defer></script>
+  <script src="js/lab-penalti.js?v=20261205b" defer></script>
+  <script src="js/lab-tablar.js?v=20261205b" defer></script>
+  <script src="js/terminal.js?v=20261205b" defer></script>
+  <script src="js/kosmos.js?v=20261205b" defer></script>
+  <script src="js/buyruqlar.js?v=20261205b" defer></script>
+  <script src="js/pwa.js?v=20261205b" defer></script>
 </body>
 </html>

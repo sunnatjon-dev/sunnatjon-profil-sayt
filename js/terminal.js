@@ -152,7 +152,9 @@ function bajar(kirish) {
     tarixJoy = tarix.length;
 
     // "sudo rm ..." kabi buyruqlarda birinchi so'z bo'yicha ham qidiramiz
-    const funksiya = buyruqlar[buyruq] || buyruqlar[buyruq.split(/\s+/)[0]];
+    // Faqat o'zimiz yozgan buyruqlarni qidiramiz ("constructor", "__proto__" kabi JavaScript'ning ichki nomlarini emas)
+    const topish = (nom) => (Object.prototype.hasOwnProperty.call(buyruqlar, nom) ? buyruqlar[nom] : null);
+    const funksiya = topish(buyruq) || topish(buyruq.split(/\s+/)[0]);
     if (funksiya) {
       funksiya().forEach(([klass, matn, h]) => chiqar(klass, matn, h));
     } else {

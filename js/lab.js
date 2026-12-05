@@ -165,7 +165,8 @@ function chiz() {
   ctx.strokeStyle = ranglar.grey;
   ctx.lineWidth = 1.2;
   ctx.setLineDash([4, 4]);
-  lab.otishlar.slice(0, -1).forEach((o) => traektoriya(o, o.T, m));
+  // (to'p havoda bo'lsa, eng oxirgi tugagan otish ham kulrang bo'lib ko'rinib tursin)
+  (lab.uchayotgan ? lab.otishlar : lab.otishlar.slice(0, -1)).forEach((o) => traektoriya(o, o.T, m));
   ctx.setLineDash([]);
 
   // 5) Oxirgi otish — qora chiziq, eng baland nuqta va tushgan joy
@@ -233,6 +234,8 @@ function belgi(px, py, matn, joy) {
 
 
 // --- Otish ---
+let otishKadri = 0;                                   // animatsiya raqami — sayyora almashsa to'xtatish uchun
+
 function ot() {
   if (lab.uchayotgan) return;                         // to'p hali havoda
   const otish = hisobla(Number(tezlikInput.value), Number(burchakInput.value), lab.g);
@@ -242,21 +245,24 @@ function ot() {
 
   // Uzoq uchishlarni (masalan, Oyda) tezlashtiramiz, aks holda 30 soniya kutish kerak bo'lardi
   const tezlashtirish = Math.max(1, (2 * MAKS_TEZLIK) / lab.g / 2.4);
-  lab.uchayotgan = { ...otish, t: 0 };
+  const joriy = { ...otish, t: 0 };
+  lab.uchayotgan = joriy;
   let oldingi = performance.now();
 
   function kadr(hozir) {
-    lab.uchayotgan.t += ((hozir - oldingi) / 1000) * tezlashtirish;
+    if (lab.uchayotgan !== joriy) return;             // bu otish bekor qilingan (masalan, sayyora almashdi)
+    joriy.t += Math.max(0, (hozir - oldingi) / 1000) * tezlashtirish;
     oldingi = hozir;
-    if (lab.uchayotgan.t >= otish.T) {
+    if (joriy.t >= otish.T) {
       lab.uchayotgan = null;
       qondi(otish);
       return;
     }
     chiz();
-    requestAnimationFrame(kadr);
+    otishKadri = requestAnimationFrame(kadr);
   }
-  requestAnimationFrame(kadr);
+  cancelAnimationFrame(otishKadri);
+  otishKadri = requestAnimationFrame(kadr);
 }
 
 // To'p yerga qo'ndi — natijani ko'rsatamiz
@@ -303,7 +309,8 @@ tezlikInput.addEventListener("input", surgichlar);
 
 document.querySelectorAll('input[name="sayyora"]').forEach((tanlov) => {
   tanlov.addEventListener("change", () => {
-    if (lab.uchayotgan) lab.uchayotgan = null;
+    cancelAnimationFrame(otishKadri);               // havodagi to'pni to'xtatamiz
+    lab.uchayotgan = null;
     lab.g = sayyoralar[tanlov.value];
     lab.otishlar = [];
     yangiNishon();

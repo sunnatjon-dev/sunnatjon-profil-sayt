@@ -13,7 +13,12 @@
     Shuning uchun barcha havolalar "/sunnatjon-profil-sayt/..." ko'rinishida — to'liq yo'l bilan.
   -->
   <link rel="icon" href="/sunnatjon-profil-sayt/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sunnatjon-profil-sayt/style.css?v=20261204b">
+  <link rel="stylesheet" href="/sunnatjon-profil-sayt/style.css?v=20261205b">
+  <!-- Ilgari inglizcha tanlangan bo'lsa — bu sahifa ham inglizcha ochilsin (js/til.js) -->
+  <script>
+    try { if (localStorage.getItem("til") === "en") document.documentElement.lang = "en"; } catch (e) {}
+  </script>
+  <script src="/sunnatjon-profil-sayt/js/til.js?v=20261205b" defer></script>
   <style>
     .nf { max-width: 1240px; margin: 0 auto; padding: 20px var(--gutter, 24px) 64px; }
     .nf__code { margin: clamp(32px, 6vw, 64px) 0 24px; font-size: min(30vw, 260px); }
@@ -35,23 +40,23 @@
 <body>
   <main class="nf">
     <div class="mast__bar">
-      <a class="back mono" href="/sunnatjon-profil-sayt/">← Bosh sahifa</a>
-      <span class="mono">Xato 404</span>
+      <a class="back mono" href="/sunnatjon-profil-sayt/" data-en="← Home">← Bosh sahifa</a>
+      <span class="mono" data-en="Error 404">Xato 404</span>
     </div>
 
     <h1 class="display nf__code">404</h1>
-    <p class="hero__lead">Bu sahifa topilmadi. Havola eskirgan yoki manzilda xato bor.</p>
+    <p class="hero__lead" data-en="This page was not found. The link is out of date or the address has a typo.">Bu sahifa topilmadi. Havola eskirgan yoki manzilda xato bor.</p>
 
     <pre class="nf__term" aria-hidden="true"><b>sunnatjon@profil:~$</b> cd shu-sahifa
-<i>bash: cd: shu-sahifa: Bunday sahifa yo‘q</i>
+<i>bash: cd: shu-sahifa: <span data-en="No such page">Bunday sahifa yo‘q</span></i>
 <b>sunnatjon@profil:~$</b> <span>_</span></pre>
 
-    <nav class="nf__links" aria-label="Qayerga borish mumkin">
-      <a class="btn" href="/sunnatjon-profil-sayt/">Bosh sahifa
+    <nav class="nf__links" aria-label="Qayerga borish mumkin" data-en-aria-label="Where you can go">
+      <a class="btn" href="/sunnatjon-profil-sayt/"><span data-en="Home page">Bosh sahifa</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn--ghost" href="/sunnatjon-profil-sayt/#loyihalar">Loyihalar</a>
-      <a class="btn btn--ghost" href="/sunnatjon-profil-sayt/#lab">Fizika laboratoriyasi</a>
+      <a class="btn btn--ghost" href="/sunnatjon-profil-sayt/#loyihalar" data-en="Projects">Loyihalar</a>
+      <a class="btn btn--ghost" href="/sunnatjon-profil-sayt/#lab" data-en="Physics lab">Fizika laboratoriyasi</a>
     </nav>
   </main>
 </body>

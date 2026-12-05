@@ -224,6 +224,10 @@ svg { display: block; }
   white-space: nowrap;
 }
 
+/* Bosh rasm — sarlavha tagida, o'rtada */
+.hero__rasm { max-width: 560px; margin: 0 auto clamp(16px, 3vw, 28px); }
+.hero__rasm img { display: block; width: 100%; height: auto; }
+
 /* Bosh qism: asosiy jumla + harakatga chaqiruv */
 .hero {
   display: grid;
@@ -1200,7 +1204,7 @@ code {
    ========================================================= */
 
 /* --- Sichqoncha nuri (spotlight): panel foni + ramkasi sichqoncha ortidan yorishadi.
-   --mx / --my — sichqonchaning panel ichidagi joyi (js/asosiy.js yozib turadi).
+   --mx / --my — sichqonchaning panel ichidagi joyi (js/effektlar.js yozib turadi).
    --nur — nur kuchi: 0 (o'chiq) → 1 (yoniq). @property tufayli u silliq o'zgaradi. --- */
 @property --nur {
   syntax: "<number>";
@@ -1267,7 +1271,7 @@ code {
   .typer::after { display: none; }   /* yozuv effekti o'chiq — kursor ham kerak emas */
 }
 
-/* --- 04. Penalti: darvozaga bosib mo'ljal olinadi --- */
+/* --- 03. Penalti: darvozaga bosib mo'ljal olinadi --- */
 .lab__canvas--aim canvas { cursor: crosshair; touch-action: manipulation; }
 
 
@@ -1422,7 +1426,7 @@ kbd {
 .now__item b { color: var(--ink); font-size: var(--fs-lg); font-weight: 700; font-stretch: 112%; line-height: 1.3; }
 .now__item p { color: var(--text); font-size: var(--fs-sm); line-height: 1.55; text-wrap: pretty; }
 .now__item p a { color: var(--accent-text); text-underline-offset: 3px; }
-/* "Qurayapman" — jonli jarayon: miltillovchi nuqta */
+/* "Quryapman" — jonli jarayon: miltillovchi nuqta */
 .now__item--live small::before {
   content: "";
   width: 8px;
