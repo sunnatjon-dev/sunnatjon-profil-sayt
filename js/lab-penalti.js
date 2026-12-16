@@ -1,5 +1,5 @@
 // =========================================================
-// lab-penalti.js — 03-tajriba: penalti zarbasi (futbol + fizika)
+// lab-penalti.js — Penalti o'yini (futbol + fizika)
 // =========================================================
 //
 // To'p 11 metrdan tepiladi. Havo qarshiligini hisobga olmaymiz, lekin harakat UCH o'lchamda:
@@ -18,6 +18,14 @@
   const canvas = document.getElementById("p-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+
+  const sayyoralar = { yer: 9.81, mars: 3.71, oy: 1.62 };   // erkin tushish tezlanishi (g), m/s²
+
+  // CSS'dagi ranglarni olamiz — shunda rang faqat bitta joyda (style.css) turadi
+  const css = (nom) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+  const ranglar = {};
+  ["ink", "muted", "rule", "accent", "field"].forEach((nom) => (ranglar[nom] = css("--" + nom)));
+
   const yonInput = document.getElementById("p-yon");
   const burchakInput = document.getElementById("p-burchak");
   const kuchInput = document.getElementById("p-kuch");
@@ -44,7 +52,7 @@
   const radian = (g) => (g * Math.PI) / 180;
 
   const p = {
-    g: sayyoralar.yer,        // sayyoralar — lab.js faylidan (Yer, Mars, Oy)
+    g: sayyoralar.yer,        // boshida — Yer
     zarba: null,              // oxirgi zarba (uchish yo'li, natija)
     darvozabon: { yon: 0 },   // -1 chapga, 0 joyida, 1 o'ngga
     t: 0,                     // animatsiya vaqti
@@ -593,11 +601,6 @@
   });
   canvas.addEventListener("pointercancel", () => { tegish = null; });
 
-  // Boshqa tajribaga o'tilsa — animatsiyani to'xtatamiz
-  document.addEventListener("lab:tab", (e) => {
-    if (e.detail !== "exp-penalti" && p.yuryapti) { p.yuryapti = false; tugadi(p.zarba.natija || hakam(p.zarba.chiziqda)); }
-  });
-
   // Til almashganda yozuvlarni yangilaymiz
   document.addEventListener("til:almashdi", () => {
     rekordlarniYoz();
@@ -608,7 +611,7 @@
     chiz();                                                 // "GOL!" yozuvi ham yangi tilda
   });
 
-  // Canvas o'lchami (yashirin tabda 0 bo'ladi — ko'ringanda qayta o'lchanadi)
+  // Canvas o'lchami — ekran zichligini hisobga olamiz (aks holda chiziqlar xira chiqadi)
   new ResizeObserver(() => {
     const dpr = window.devicePixelRatio || 1;
     const quti = canvas.getBoundingClientRect();
@@ -623,4 +626,5 @@
   seriyaniYoz();
   ballEl.textContent = T("Gol: 0 / 0", "Goals: 0 / 0");
   rekordlarniYoz();
+  document.fonts?.ready.then(chiz);                         // shrift yuklangach yozuvlarni qayta chizamiz
 })();

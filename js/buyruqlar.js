@@ -18,21 +18,19 @@
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
     el.focus({ preventScroll: true });
   }
-  const ochTab = (id) => document.getElementById(id)?.click();
 
   // ----- Barcha buyruqlar ro'yxati -----
   // nom — ko'rinadigan matn, soz — qidirish uchun qo'shimcha so'zlar, qil — bajariladigan ish.
   // Har bir matn T("o'zbekcha", "English") — sayt tiliga qarab chiqadi.
   const buyruqlar = () => [
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "001", nom: T("Men haqimda", "About me"), soz: "about haqimda men kim", qil: () => bor("#haqimda") },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "002", nom: T("Loyihalar", "Projects"), soz: "projects loyiha ish", qil: () => bor("#loyihalar") },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "003", nom: T("Hozir nima qilyapman", "What I’m doing now"), soz: "now hozir", qil: () => bor("#hozir") },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "004", nom: T("Fizika laboratoriyasi", "Physics lab"), soz: "lab physics fizika tajriba mayatnik", qil: () => { ochTab("tab-otish"); bor("#lab"); } },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "⚽", nom: T("Penalti o‘yini", "Penalty game"), soz: "futbol football soccer penalti penalty gol goal o'yin game", qil: () => { ochTab("tab-penalti"); bor("#lab"); } },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "005", nom: T("Yo‘l va ko‘nikmalar", "Path & skills"), soz: "skills yol ko'nikma roadmap", qil: () => bor("#yol") },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "006", nom: T("O‘rganish kundaligi", "Learning diary"), soz: "diary log kundalik", qil: () => bor("#kundalik") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "001", nom: T("Loyihalar", "Projects"), soz: "projects loyiha ish", qil: () => bor("#loyihalar") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "002", nom: T("Men haqimda", "About me"), soz: "about haqimda men kim", qil: () => bor("#haqimda") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "002", nom: T("Hozir nima qilyapman", "What I’m doing now"), soz: "now hozir", qil: () => bor("#hozir") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "003", nom: T("Penalti o‘yini ⚽", "Penalty game ⚽"), soz: "lab physics fizika futbol football soccer penalti penalty gol goal o'yin game", qil: () => bor("#penalti") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "004", nom: T("Yo‘l va ko‘nikmalar", "Path & skills"), soz: "skills yol ko'nikma roadmap", qil: () => bor("#yol") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "005", nom: T("O‘rganish kundaligi", "Learning diary"), soz: "diary log kundalik", qil: () => bor("#kundalik") },
     { guruh: T("Bo‘limlar", "Sections"), belgi: ">_", nom: T("Terminal", "Terminal"), soz: "terminal bash buyruq command", qil: () => { bor("#terminal"); document.getElementById("term-input")?.focus({ preventScroll: true }); } },
-    { guruh: T("Bo‘limlar", "Sections"), belgi: "008", nom: T("Aloqa", "Contact"), soz: "contact aloqa xabar message", qil: () => bor("#aloqa") },
+    { guruh: T("Bo‘limlar", "Sections"), belgi: "007", nom: T("Aloqa", "Contact"), soz: "contact aloqa xabar message", qil: () => bor("#aloqa") },
 
     { guruh: T("Amallar", "Actions"), belgi: "✈", nom: T("Telegram’da yozish", "Message me on Telegram"), soz: "telegram xabar message chat", qil: () => window.open("https://t.me/sunnatjon_dev", "_blank", "noopener") },
     { guruh: T("Amallar", "Actions"), belgi: "@", nom: T("Emailni nusxalash", "Copy email address"), soz: "email gmail pochta copy nusxa", qil: () => nusxala("gulbayevsunnatjon@gmail.com") },
@@ -42,7 +40,8 @@
     { guruh: T("Amallar", "Actions"), belgi: "⤓", nom: T("Saytni ilova qilib o‘rnatish", "Install as an app"), soz: "install o'rnatish ilova app pwa", korinsin: () => typeof ornatishMumkin === "function" && ornatishMumkin(), qil: () => ilovaniOrnat() },
     { guruh: T("Amallar", "Actions"), belgi: "😄", nom: T("Dasturchilar hazili", "A programmer joke"), soz: "hazil joke kulgi", qil: () => { bor("#terminal"); bajar(T("hazil", "joke")); } },
 
-    { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#002", nom: T("Fizika laboratoriyasi — batafsil", "Physics lab — case study"), soz: "fizika lab batafsil case", qil: () => (location.href = "loyihalar/fizika-laboratoriyasi.html") },
+    { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#003", nom: T("Jonli futbol — natijalar va jadval", "Live football — results and table"), soz: "futbol football soccer natija scores jadval table bundesliga liga league champions premier api", qil: () => (location.href = "loyihalar/jonli-futbol.html") },
+    { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#002", nom: T("Penalti o‘yini — batafsil", "Penalty game — case study"), soz: "penalti penalty futbol fizika lab batafsil case", qil: () => (location.href = "loyihalar/fizika-laboratoriyasi.html") },
     { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#001", nom: T("Profil sayti — batafsil", "This website — case study"), soz: "sayt profil batafsil case", qil: () => (location.href = "loyihalar/profil-sayti.html") },
 
     // Yashirin buyruq — faqat aniq so'z yozilsa chiqadi 🤫

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Live football — Sunnatjon Gulboyev">Jonli futbol — Sunnatjon Gulboyev</title>
+  <meta name="description" content="Jonli futbol natijalari: Bundesliga, Chempionlar ligasi va Premyer-liga. O‘yinlar, gollar va turnir jadvali — JavaScript va ochiq API.">
+  <meta name="theme-color" content="#0a0612">
+  <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="Jonli futbol — Sunnatjon Gulboyev">
+  <meta property="og:description" content="Bundesliga, Chempionlar ligasi va Premyer-liga: o‘yinlar, gollar va jadval bir sahifada.">
+  <meta property="og:url" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/jonli-futbol.html">
+  <meta property="og:site_name" content="Sunnatjon Gulboyev">
+  <meta property="og:image" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/images/og-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/jonli-futbol.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <!-- Mehmon bosh sahifada inglizchani tanlagan bo'lsa — bu sahifa ham inglizcha ochiladi (js/til.js) -->
+  <script>
+    try {
+      if (localStorage.getItem("til") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("til-kutish");
+        setTimeout(function () { document.documentElement.classList.remove("til-kutish"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=20261216">
+</head>
+<body>
+
+  <a class="skip" href="#asosiy" data-en="Skip to content">Asosiy qismga o‘tish</a>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+
+  <header class="mast">
+    <div class="mast__bar">
+      <a class="back mono" href="../index.html#loyihalar" data-en="← All projects">← Barcha loyihalar</a>
+      <div class="mast__btns">
+        <span class="mono" data-en="Project #003">Loyiha #003</span>
+        <button class="tool tool--til" type="button" id="til-tugma" aria-label="Switch to English" data-en-aria-label="O‘zbek tiliga o‘tish"><span aria-hidden="true">EN</span></button>
+      </div>
+    </div>
+
+    <h1 class="mast__title case__title display" data-en="Live football">Jonli futbol</h1>
+  </header>
+
+  <main class="sheet case sheet--ilova" id="asosiy">
+
+    <!-- ===== Ilovaning o'zi: ichini js/futbol.js to'ldiradi ===== -->
+    <section class="panel c-12 futbol" id="futbol" aria-labelledby="h-futbol">
+      <header class="panel__head"><span class="idx">01</span><h2 id="h-futbol" data-en="Results and table">Natijalar va jadval</h2><span class="code" id="f-vaqt"></span></header>
+
+      <div class="f-tepa">
+        <div class="chips f-ligalar" role="group" aria-label="Liga" data-en-aria-label="League">
+          <button type="button" data-liga="bl1" aria-pressed="true">Bundesliga</button>
+          <button type="button" data-liga="ucl" aria-pressed="false" data-en="Champions League">Chempionlar ligasi</button>
+          <button type="button" data-liga="pl" aria-pressed="false" data-en="Premier League">Premyer-liga</button>
+        </div>
+        <p class="f-keyingi" id="f-keyingi" hidden>
+          <span class="label" data-en="Next match">Keyingi o‘yin</span>
+          <b id="f-keyingi-nom"></b>
+          <span class="mono" id="f-keyingi-vaqt"></span>
+          <span class="f-qoldi mono" id="f-keyingi-qoldi"></span>
+        </p>
+      </div>
+      <p class="small f-kechikish" id="f-kechikish" hidden data-en="Premier League results often reach the source late — sometimes a few days after the match.">Premyer-liga natijalari manbaga ko‘pincha kechikib kiritiladi — ba’zan o‘yindan bir necha kun keyin.</p>
+      <p class="f-elon" id="f-elon" role="status"></p>
+
+      <div class="f-ikki">
+        <div>
+          <div class="f-turlar">
+            <button class="f-ok" type="button" id="f-oldingi" aria-label="Oldingi tur" data-en-aria-label="Previous round" disabled>←</button>
+            <b id="f-tur" aria-live="polite">Yuklanmoqda…</b>
+            <button class="f-ok" type="button" id="f-keyingi-tur" aria-label="Keyingi tur" data-en-aria-label="Next round" disabled>→</button>
+            <button class="f-joriy mono" type="button" id="f-joriy" hidden data-en="Current round">Joriy tur</button>
+          </div>
+          <div id="f-oyinlar" aria-busy="true"></div>
+        </div>
+        <div>
+          <p class="label f-jadval__nom" data-en="League table">Turnir jadvali</p>
+          <div id="f-jadval"></div>
+          <button class="more" type="button" id="f-hammasi" aria-controls="f-jadval" aria-expanded="false" hidden>Hammasi</button>
+        </div>
+      </div>
+
+      <noscript><p class="small">Natijalarni ko‘rish uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+      <p class="small f-manba" data-en='Data from <a href="https://www.openligadb.de" target="_blank" rel="noopener">OpenLigaDB</a> (www.openligadb.de), licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Results are entered by volunteers, so delays and mistakes are possible. Match times are in your time zone.'>Ma’lumot manbasi: <a href="https://www.openligadb.de" target="_blank" rel="noopener">OpenLigaDB</a> (www.openligadb.de), litsenziyasi <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Natijalarni ko‘ngillilar kiritadi, shuning uchun kechikish yoki xato bo‘lishi mumkin. O‘yin vaqtlari sizning soat mintaqangizda.</p>
+    </section>
+
+    <section class="panel c-8" aria-labelledby="s1">
+      <header class="panel__head"><span class="idx">02</span><h2 id="s1" data-en="How it works">Qanday ishlaydi</h2></header>
+      <p class="prose" data-en="The heart of this project is an <b>API</b>. An API is like a waiter: the site places an order, and another computer brings back the answer.">Bu loyihaning yuragi — <b>API</b>. API ofitsiantga o‘xshaydi: sayt buyurtma beradi, boshqa kompyuter esa javobni olib keladi.</p>
+      <ol class="steps">
+        <li data-en="<b>Ask.</b> The site requests the matches, the rounds and the table from OpenLigaDB at the same time (<code>fetch</code>)."><b>So‘rash.</b> Sayt OpenLigaDB’dan o‘yinlar, turlar va jadvalni bir vaqtda so‘raydi (<code>fetch</code>).</li>
+        <li data-en="<b>Pick.</b> The answer is long, so only the useful parts are used: teams, score, goals and time."><b>Saralash.</b> Javob juda uzun, shuning uchun faqat keraklisi olinadi: jamoalar, hisob, gollar va vaqt.</li>
+        <li data-en="<b>Show.</b> Matches are grouped by day. Click a match with goals to see who scored and when."><b>Ko‘rsatish.</b> O‘yinlar kunlarga bo‘linadi. Gol bo‘lgan o‘yinga bossangiz, kim va qachon urgani ochiladi.</li>
+        <li data-en="<b>Refresh.</b> During a match the site checks again every minute, otherwise every 10 minutes. A new goal is highlighted."><b>Yangilash.</b> O‘yin ketayotganda sayt har daqiqada, boshqa paytda har 10 daqiqada qayta so‘raydi. Yangi gol ajratib ko‘rsatiladi.</li>
+      </ol>
+    </section>
+
+    <aside class="panel c-4" aria-labelledby="s-links">
+      <header class="panel__head"><span class="idx">→</span><h2 id="s-links" data-en="Links">Havolalar</h2></header>
+      <ul class="aside-list">
+        <li><a href="https://github.com/sunnatjon-dev/sunnatjon-profil-sayt/blob/main/js/futbol.js" target="_blank" rel="noopener" data-en="Source code ↗">Manba kodi ↗</a><small><code>js/futbol.js</code></small></li>
+        <li><a href="https://www.openligadb.de" target="_blank" rel="noopener">OpenLigaDB ↗</a><small data-en="An open sports database">Ochiq sport ma’lumotlari bazasi</small></li>
+      </ul>
+    </aside>
+
+    <section class="panel c-8" aria-labelledby="s2">
+      <header class="panel__head"><span class="idx">03</span><h2 id="s2" data-en="Challenges and solutions">Qiyinchiliklar va yechimlar</h2></header>
+      <h3 data-en="No secrets in the code">Kodda sir saqlab bo‘lmaydi</h3>
+      <p class="prose" data-en="Many football APIs need a secret key. But anyone can read this site’s code, so the key could be stolen. That’s why the project uses an open source that needs no key.">Ko‘p futbol API’lari maxfiy kalit so‘raydi. Lekin bu sayt kodini istalgan odam o‘qiy oladi, ya’ni kalitni o‘g‘irlash mumkin bo‘lardi. Shuning uchun kalit talab qilmaydigan ochiq manba tanlandi.</p>
+      <h3 data-en="Don’t invent a score">Hisobni o‘ylab topmaslik</h3>
+      <p class="prose" data-en="If a match has started but the source hasn’t been updated yet, the site shows “– : –” instead of 0 : 0. It’s more honest to say “we don’t know yet”.">O‘yin boshlangan, lekin manba hali yangilanmagan bo‘lsa, sayt 0 : 0 emas, “– : –” deb ko‘rsatadi. “Hali bilmaymiz” deyish halolroq.</p>
+      <h3 data-en="When there is no internet">Internet bo‘lmasa</h3>
+      <p class="prose" data-en="The latest results are saved in the browser. If the connection fails, that copy is shown together with the time it was saved.">Oxirgi natijalar brauzerda saqlanadi. Aloqa uzilsa, o‘sha nusxa qachon saqlangani bilan birga ko‘rsatiladi.</p>
+      <h3 data-en="Text from strangers">Begona matnga ehtiyot bo‘lish</h3>
+      <p class="prose" data-en="Many people can type into an open database. So the site shows its text only as text (<code>textContent</code>) and never runs it as code.">Ochiq bazaga ko‘p odam yozadi. Shuning uchun u yerdagi matn faqat matn sifatida ko‘rsatiladi (<code>textContent</code>), hech qachon kod bo‘lib ishlamaydi.</p>
+    </section>
+
+    <aside class="panel c-4" aria-labelledby="s-author">
+      <header class="panel__head"><span class="idx">i</span><h2 id="s-author" data-en="Credits">Mualliflik</h2></header>
+      <p class="small" data-en="The idea and the choices are mine. The code was written with <b>Claude</b> (an AI) and I’m reading and learning it section by section.">G‘oya va tanlovlar — meniki. Kod <b>Claude</b> (sun’iy intellekt) bilan yozilgan, uni bo‘lim-bo‘lim o‘qib, o‘rganyapman.</p>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <a class="next" href="profil-sayti.html">
+      <span class="mono small" data-en="Next project">Keyingi loyiha</span>
+      <b class="display" data-en="Personal website →">Shaxsiy profil sayti →</b>
+    </a>
+    <div class="foot__side">
+      <p class="mono">© 2026 Sunnatjon Gulboyev</p>
+    </div>
+  </footer>
+
+  <script src="../js/til.js?v=20261216" defer></script>
+  <script src="../js/effektlar.js?v=20261216" defer></script>
+  <script src="../js/futbol.js?v=20261216" defer></script>
+</body>
+</html>

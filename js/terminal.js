@@ -45,6 +45,7 @@ const buyruqlar = {
     ["t-out", T("  aloqa        — men bilan bog‘lanish", "  contact      — how to reach me")],
     ["t-out", T("  sayt         — bu sayt nimadan yasalgan", "  site         — what this site is made of")],
     ["t-out", T("  penalti      — futbol o‘yini ⚽", "  penalty      — football game ⚽")],
+    ["t-out", T("  futbol       — jonli futbol natijalari", "  scores       — live football results")],
     ["t-out", T("  hazil        — dasturchilar hazili", "  joke         — a programmer joke")],
     ["t-out", T("  sana         — bugungi sana va vaqt", "  date         — today’s date and time")],
     ["t-out", T("  salom        — salomlashish", "  hello        — say hi")],
@@ -103,8 +104,11 @@ const buyruqlar = {
   salom: () => [["t-ok", salomlashish() + T(" Saytimga xush kelibsiz!", " Welcome to my site!")]],
   tozalash: () => { termOutput.innerHTML = ""; return []; },
   til: () => { tilniAlmashtir(); return []; },
+  futbol: () => {
+    setTimeout(() => (location.href = "loyihalar/jonli-futbol.html"), 700);
+    return [["t-ok", T("⚽ Jonli futbol ochilyapti…", "⚽ Opening live football…")]];
+  },
   penalti: () => {
-    document.getElementById("tab-penalti")?.click();
     document.getElementById("lab")?.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth" });
     return [["t-ok", T("⚽ Penalti o‘yini ochildi — 5 ta zarbadan 3 ta gol uring!", "⚽ Penalty game opened — score 3 goals from 5 kicks!")]];
   },
@@ -127,7 +131,7 @@ Object.assign(buyruqlar, {
   diary: buyruqlar.kundalik, contact: buyruqlar.aloqa, site: buyruqlar.sayt, joke: buyruqlar.hazil,
   date: buyruqlar.sana, hello: buyruqlar.salom, hi: buyruqlar.salom, clear: buyruqlar.tozalash, cls: buyruqlar.tozalash,
   lang: buyruqlar.til, language: buyruqlar.til, penalty: buyruqlar.penalti, football: buyruqlar.penalti,
-  secret: buyruqlar.sir, space: buyruqlar.kosmos,
+  scores: buyruqlar.futbol, natijalar: buyruqlar.futbol, secret: buyruqlar.sir, space: buyruqlar.kosmos,
 });
 
 // Terminalga bitta qator chiqarish

@@ -9,10 +9,10 @@
 ## Saytda nimalar bor
 
 - **Bosh qism** — kimligim bir jumlada, “Hozir: …” yozuv effekti, loyihalarga va Telegram’ga tugmalar, GitHub havolasi
-- **Men haqimda** — qisqa tanishuv, shior, qiziqishlar, “dasturlashdagi N-kunim” hisoblagichi (o‘zi yangilanadi) va GitHub’dan **avtomatik** olinadigan haqiqiy raqamlar
-- **Loyihalar** — har biri uchun alohida sahifa: maqsad, qanday ishlaydi, qiyinchiliklar, nimani o‘rgandim
-- **Hozir** — hozir nimani o‘rganyapman va nima qurayapman (har hafta yangilanadi)
-- **Fizika laboratoriyasi** — uchta interaktiv tajriba: to‘p otish (Yer, Mars, Oy), mayatnik (davrni o‘lchash, RK4) va **⚽ penalti o‘yini** (3D uchish, darvozabon, kuch va aniqlik); har birida vazifalar bor, “💡 Bilasizmi?” faktlari, penaltida rekordlar va zarbalar xaritasi (brauzerda saqlanadi)
+- **Men haqimda** — qisqa tanishuv, hozir nima qilayotganim, shior, qiziqishlar, “dasturlashdagi N-kunim” hisoblagichi (o‘zi yangilanadi) va GitHub’dan **avtomatik** olinadigan haqiqiy raqamlar
+- **Loyihalar** — rasmli kartalar va har biri uchun alohida sahifa: maqsad, qanday ishlaydi, qiyinchiliklar, nimani o‘rgandim
+- **📡 Jonli futbol** — Bundesliga, Chempionlar ligasi va Premyer-liga: natijalar, gollar, jadval; ma’lumot [OpenLigaDB](https://www.openligadb.de) dan (ODbL 1.0)
+- **⚽ Penalti o‘yini** — futbol va fizika: 3D uchish, darvozabon, kuch va aniqlik, Yer / Mars / Oy tortishishi, “💡 Bilasizmi?” fakti, rekordlar va zarbalar xaritasi (brauzerda saqlanadi)
 - **Dasturchi yo‘li** va **Ko‘nikmalar** — foizsiz, halol darajalar: tanishman / o‘rganyapman / rejada
 - **O‘rganish kundaligi** — nimani qachon o‘rganganim
 - **Interaktiv terminal** — `yordam`, `loyihalar`, `kundalik`, `penalti`, `hazil` kabi buyruqlar (inglizcha ham: `help`, `joke`…)
@@ -33,11 +33,13 @@
 | `style.css` | Dizayn, ranglar, animatsiyalar |
 | `js/asosiy.js` | Umumiy qismlar: paydo bo‘lish, nusxalash, xabar shakli, yozuv effekti |
 | `js/til.js` | Ikki til (o‘zbekcha ↔ inglizcha); tarjimalar HTML’dagi `data-en` atributlarida |
+| `js/bosh-top.js` | Bosh qismdagi uchayotgan to‘p (sichqonchaga qarab mo‘ljal oladi) |
 | `js/effektlar.js` | Sichqoncha nuri va scroll progress chizig‘i |
 | `js/buyruqlar.js` · `js/kosmos.js` | Ctrl + K oynasi va yashirin “kosmik rejim” |
 | `js/pwa.js` · `sw.js` · `manifest.webmanifest` | Ilova sifatida o‘rnatish va internetsiz ishlash |
 | `js/github.js` | GitHub’dan haqiqiy raqamlar |
-| `js/lab*.js` | Fizika laboratoriyasi: to‘p otish, mayatnik, penalti, tablar |
+| `js/futbol.js` | Jonli futbol: API’dan ma’lumot olish va ko‘rsatish |
+| `js/lab-penalti.js` | Penalti o‘yini |
 | `js/kundalik.js` · `js/terminal.js` | Kundalik va interaktiv terminal |
 
 ## Mualliflik

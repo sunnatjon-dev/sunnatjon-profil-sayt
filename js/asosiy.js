@@ -175,15 +175,7 @@ hozirSanasi();
 document.addEventListener("til:almashdi", hozirSanasi);
 
 
-// ----- 9. data-tab="..." havolalari: bosilganda laboratoriyaning kerakli tajribasi ochiladi -----
-// (Masalan, "Hozir" bo'limidagi "o'ynab ko'ring" → Penalti)
-document.addEventListener("click", (e) => {
-  const havola = e.target.closest?.("[data-tab]");
-  if (havola) document.getElementById(havola.dataset.tab)?.click();
-});
-
-
-// ----- 10. Dasturlashdagi kunlar hisoblagichi ("Men haqimda" bo'limida) -----
+// ----- 9. Dasturlashdagi kunlar hisoblagichi ("Men haqimda" bo'limida) -----
 // Boshlagan kun — 1-kun. Sana HTML'da: <div id="kunlar" data-boshlangan="2026-11-13">
 function kunlarniYoz() {
   const quti = document.getElementById("kunlar");
@@ -196,7 +188,7 @@ kunlarniYoz();
 document.addEventListener("til:almashdi", kunlarniYoz);
 
 
-// ----- 11. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
+// ----- 10. Kodni o'qiyotgan dasturchilar uchun yashirin xabar (F12 → Console) -----
 console.log(
   "%c" + T("Salom, dasturchi! 👋", "Hi, developer! 👋") + "\n%c" +
   T("Kodimni ko‘ryapsizmi? Bu mening birinchi loyiham. Yashirin sovg‘a ham bor — terminalga “sir” deb yozing 😉",
