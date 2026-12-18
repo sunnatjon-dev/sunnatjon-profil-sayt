@@ -1,5 +1,5 @@
 // =========================================================
-// tormoz.js — 4-loyiha: tormoz yo'li simulyatori (chizish, animatsiya, vazifalarni tekshirish)
+// tormoz.js — 4-loyiha: tormoz yo'li simulyatori (chizish va animatsiya)
 // =========================================================
 // Hisoblash bu yerda EMAS — formulalar js/tormoz-formula.js faylida.
 (() => {
@@ -41,32 +41,7 @@
   }
 
 
-  // ----- 2. Vazifalarni tekshirish -----
-  // Har bir vazifa uchun ikkita misol: [berilgan qiymatlar, to'g'ri javob]
-  const VAZIFALAR = [
-    { id: "t-v1", nom: "tezlikMs", misollar: [[[36], 10], [[90], 25]] },
-    { id: "t-v2", nom: "reaksiyaYoli", misollar: [[[10, 1], 10], [[20, 1.5], 30]] },
-    { id: "t-v3", nom: "tormozYoli", misollar: [[[10, 0.7], 7.28], [[20, 0.1], 203.87]] },
-  ];
-  function vazifalarniTekshir() {
-    let bajarildi = 0;
-    VAZIFALAR.forEach(({ id, nom, misollar }) => {
-      const xato = misollar.map(([kirish, kerak]) => ({ kirish, kerak, siz: chaqir(nom, ...kirish) }))
-        .find((m) => m.siz === null || Math.abs(m.siz - m.kerak) > m.kerak * 0.01);
-      const li = $(id), holat = li.querySelector(".t-holat");
-      li.classList.toggle("is-ok", !xato);
-      if (!xato) { bajarildi++; holat.textContent = T("✓ To‘g‘ri!", "✓ Correct!"); }
-      else if (xato.siz === null) holat.textContent = T("○ Hali yozilmagan (yoki kodda xato bor: F12 → Console)", "○ Not written yet (or the code has an error: F12 → Console)");
-      else holat.textContent = `✕ ${nom}(${xato.kirish.join(", ")}) → ${T("sizda", "yours")} ${+xato.siz.toFixed(2)}, ${T("kerak", "expected")} ${xato.kerak}`;
-    });
-    // Panel faqat kompyuterda (fayl yoki localhost) va vazifalar tugamaguncha ko'rinadi — mehmonlarga kerak emas
-    const kompyuterda = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
-    $("t-vazifalar").hidden = !kompyuterda || bajarildi === VAZIFALAR.length;
-    $("t-vazifa-son").textContent = `${bajarildi} / ${VAZIFALAR.length}`;
-  }
-
-
-  // ----- 3. Chizish -----
+  // ----- 2. Chizish -----
   let olcham = { w: 0, h: 0 };
   let yurish = null;              // { n, x, tugadi, tez } — ketayotgan yoki tugagan sinov
   let kadrId = 0;
@@ -147,7 +122,7 @@
   }
 
 
-  // ----- 4. Raqamlar va solishtirish -----
+  // ----- 3. Raqamlar va solishtirish -----
   function yozuvlar() {
     const kmh = Number($("t-tezlik").value), t = Number($("t-reaksiya").value);
     $("t-out-tezlik").textContent = kmh + T(" km/soat", " km/h");
@@ -178,31 +153,42 @@
     const soni = n ? Math.max(1, Math.round(n.jami / MASHINA_UZUNLIGI)) : 0;
     $("t-msg").textContent = n
       ? T(`🚗 ${metr(n.jami)} metrda to‘xtadi — taxminan ${soni} ta mashina uzunligi.`, `🚗 Stopped after ${metr(n.jami)} metres — about ${soni} car lengths.`)
-      : hisobla(tanlangan()) ? "" : T("🚧 Loyiha jarayonda: formulalar yozilgach, mashina yuradi.", "🚧 Work in progress: the car will drive once the formulas are written.");
+      : hisobla(tanlangan()) ? "" : T("Hisoblab bo‘lmadi — js/tormoz-formula.js faylini tekshiring.", "Couldn’t calculate — check js/tormoz-formula.js.");
   }
 
 
-  // ----- 5. Animatsiya -----
+  // ----- 4. Animatsiya -----
+  // Takrorlash: mashina to'xtagach, biroz kutib, yana boshidan yuradi.
+  // Faqat maydon ekranda ko'rinib turganda; animatsiyani o'chirganlar uchun ishlamaydi.
+  const KUTISH = 2500;            // natijani o'qib olish uchun, millisekund
+  let takror = !harakatKam, korinadi = false, taymer = 0;
+  function rejala(ms) {
+    clearTimeout(taymer);
+    if (takror && korinadi) taymer = setTimeout(() => { if (korinadi) boshla(true); }, ms);
+  }
+
   function tozala() {
     cancelAnimationFrame(kadrId);
     yurish = null;
     yozuvlar(); xabar(); chiz();
+    rejala(900);                  // surgich qimirlasa — yangi qiymat bilan yana yuradi
   }
 
-  function boshla() {
+  function boshla(ozi = false) {
     const n = hisobla(tanlangan());
-    if (!n || (yurish && !yurish.tugadi)) return;
+    if (!n) return;
+    clearTimeout(taymer);
     cancelAnimationFrame(kadrId);
     const tormozVaqti = n.v > 0 ? (2 * n.s2) / n.v : 0;              // tekis sekinlashishda o'rtacha tezlik = v / 2
     const jamiVaqt = n.t + tormozVaqti;
     const tez = Math.max(1, jamiVaqt / 6);                           // muzda uzoq kutmaslik uchun ko'pi bilan 6 soniya
     yurish = { n, x: 0, tugadi: false, tez };
-    xabar();
+    if (!ozi) xabar();            // o'zi takrorlanganda yozuv o'chib-yonmasin
 
     const joy = canvas.getBoundingClientRect();
-    if (joy.top < 0 || joy.bottom > window.innerHeight) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
+    if (!ozi && (joy.top < 0 || joy.bottom > window.innerHeight)) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
 
-    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); };
+    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); rejala(KUTISH); };
     if (harakatKam) { tugat(); return; }
     let vaqt = 0, oldingi = performance.now();
     const kadr = (hozir) => {
@@ -222,7 +208,7 @@
 
   $("t-form").addEventListener("submit", (e) => { e.preventDefault(); boshla(); });
   $("t-form").addEventListener("input", tozala);
-  document.addEventListener("til:almashdi", () => { vazifalarniTekshir(); yozuvlar(); xabar(); chiz(); });
+  document.addEventListener("til:almashdi", () => { yozuvlar(); xabar(); takrorYoz(); chiz(); });
 
   new ResizeObserver(() => {
     const dpr = window.devicePixelRatio || 1, quti = canvas.getBoundingClientRect();
@@ -233,7 +219,25 @@
     chiz();
   }).observe(canvas);
 
-  vazifalarniTekshir();
   tozala();
   document.fonts?.ready.then(chiz);
+
+  // Maydon ekranga kirganda mashina o'zi yuradi, chiqib ketsa — keyingi safar yurmaydi
+  new IntersectionObserver(([e]) => {
+    korinadi = e.isIntersecting;
+    if (!korinadi) clearTimeout(taymer);
+    else if (!yurish || yurish.tugadi) rejala(600);
+  }, { threshold: 0.5 }).observe(canvas);
+
+  // "To'xtatish" / "Takrorlash" tugmasi
+  const takrorTugma = $("t-takror");
+  const takrorYoz = () => (takrorTugma.textContent = takror ? T("To‘xtatish", "Stop") : T("Takrorlash", "Repeat"));
+  takrorTugma.hidden = harakatKam;
+  takrorTugma.addEventListener("click", () => {
+    takror = !takror;
+    takrorYoz();
+    if (takror) boshla(true);
+    else tozala();
+  });
+  takrorYoz();
 })();

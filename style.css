@@ -1749,10 +1749,10 @@ details[open] > summary.f-qator::after { content: "−"; }
 /* =========================================================
    17. TORMOZ YO'LI SIMULYATORI (loyihalar/tormoz-yoli.html)
    ========================================================= */
-#t-vazifalar[hidden] { display: none; }   /* .panel dagi display: flex "hidden"ni bekor qilmasin */
 .steps code { white-space: nowrap; }
-.t-holat { color: var(--muted); font-size: var(--fs-xs); }
-.is-ok .t-holat { color: var(--accent-text); }
+.btn[hidden] { display: none; }
+#t-form .lab__actions { flex-wrap: wrap; }          /* tor ustunda ikkinchi tugma pastga tushadi */
+#t-form .lab__actions .btn { flex: 1 1 auto !important; }
 #t-boshla:disabled { opacity: 0.45; cursor: not-allowed; }
 .t-solishtir { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .t-qator { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px; align-items: center; gap: 12px; color: var(--text); font-size: var(--fs-sm); }
