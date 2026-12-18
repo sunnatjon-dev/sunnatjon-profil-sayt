@@ -162,20 +162,33 @@
     const soni = n ? Math.max(1, Math.round(n.jami / MASHINA_UZUNLIGI)) : 0;
     $("t-msg").textContent = n
       ? T(`🚗 ${metr(n.jami)} metrda to‘xtadi — taxminan ${soni} ta mashina uzunligi.`, `🚗 Stopped after ${metr(n.jami)} metres — about ${soni} car lengths.`)
-      : yurish?.haydash ? T("Mashina ketyapti. To‘xtatish uchun “To‘xtatish” tugmasini bosing.", "The car is moving. Press “Stop” to stop it.")
+      : yurish?.haydash ? T("Mashina ketyapti. To‘xtatish uchun “Tormoz!” tugmasini bosing.", "The car is moving. Press “Brake!” to stop it.")
       : hisobla(tanlangan()) ? "" : T("Hisoblab bo‘lmadi — js/tormoz-formula.js faylini tekshiring.", "Couldn’t calculate — check js/tormoz-formula.js.");
   }
 
 
   // ----- 4. Animatsiya -----
   // Mashinani faqat tugmalar boshqaradi:
-  //   "Tormoz!"    — mashina yura boshlaydi va to'xtatilmaguncha ketaveradi;
-  //   "To'xtatish" — haydovchi xavfni sezadi (reaksiya), tormozlaydi va mashina to'xtaydi.
+  //   "Yurgizish" — mashina yura boshlaydi va to'xtatilmaguncha ketaveradi;
+  //   "Tormoz!"   — haydovchi xavfni sezadi (reaksiya), tormozlaydi va mashina to'xtaydi.
+  // To'xtagach, KUTISH vaqtidan keyin mashina o'zi yana yuradi (birinchi marta — faqat tugma bilan).
+  const KUTISH = 2500;            // natijani o'qib olish uchun, millisekund
+  let taymer = 0, boshlangan = false;
+  function rejala() {
+    clearTimeout(taymer);
+    if (!boshlangan || harakatKam) return;
+    taymer = setTimeout(() => {
+      const joy = canvas.getBoundingClientRect();
+      if (joy.bottom > 0 && joy.top < window.innerHeight) yurgiz(true);
+      else rejala();              // maydon ko'rinmayapti — keyinroq qayta tekshiramiz
+    }, KUTISH);
+  }
+
   const toxtatTugma = $("t-toxtat");
   const tormozVaqti = (n) => (n.v > 0 ? (2 * n.s2) / n.v : 0);       // tekis sekinlashishda o'rtacha tezlik = v / 2
   const tezlashish = (n) => Math.max(1, (n.t + tormozVaqti(n)) / 6); // muzda uzoq kutmaslik uchun ko'pi bilan 6 soniya
 
-  function holat() {              // "To'xtatish" faqat mashina ketayotganda bosiladi
+  function holat() {              // "Tormoz!" faqat mashina ketayotganda bosiladi
     toxtatTugma.disabled = !yurish?.haydash;
     xabar();
   }
@@ -191,6 +204,7 @@
     cancelAnimationFrame(kadrId);
     yurish = null;
     holat(); chiz();
+    rejala();
   }
 
   // Har kadrda qadam(dt) chaqiriladi; u false qaytarsa, animatsiya tugaydi
@@ -207,14 +221,16 @@
     kadrId = requestAnimationFrame(kadr);
   }
 
-  function yurgiz() {
+  function yurgiz(ozi = false) {
     const n = hisobla(tanlangan());
     if (!n || yurish?.haydash) return;
+    clearTimeout(taymer);
+    boshlangan = true;
     yurish = { n, x: 0, yol: 0, haydash: true, tugadi: false, tez: tezlashish(n) };
     holat(); chiz();
 
     const joy = canvas.getBoundingClientRect();
-    if (joy.top < 0 || joy.bottom > window.innerHeight) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
+    if (!ozi && (joy.top < 0 || joy.bottom > window.innerHeight)) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
 
     if (!harakatKam) aylantir((dt) => { yurish.yol += yurish.n.v * dt; });   // mashina joyida, yo'l orqaga suriladi
   }
@@ -226,7 +242,7 @@
     if (document.activeElement === toxtatTugma) $("t-boshla").focus({ preventScroll: true });
     holat();
 
-    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); return false; };
+    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); rejala(); return false; };
     if (harakatKam) { cancelAnimationFrame(kadrId); tugat(); return; }
     let vaqt = 0;
     aylantir((dt) => {
