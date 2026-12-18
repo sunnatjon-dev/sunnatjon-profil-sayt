@@ -77,7 +77,7 @@ const buyruqlar = {
     ["t-ok", "✔ 01 HTML"],
     ["t-ok", "✔ 02 CSS"],
     ["t-err", T("▶ 03 JavaScript  ← hozir shu yerdaman", "▶ 03 JavaScript  ← I’m here now")],
-    ["t-dim", T("○ 04 Loyihalar", "○ 04 Projects")],
+    ["t-dim", T("◐ 04 Loyihalar  ← boshlandi, 3 ta tayyor", "◐ 04 Projects  ← started, 3 done")],
     ["t-dim", T("○ 05 Dasturchi 🚀", "○ 05 Developer 🚀")],
   ],
   kundalik: () =>
@@ -130,7 +130,7 @@ Object.assign(buyruqlar, {
   projects: buyruqlar.loyihalar, interests: buyruqlar.qiziqishlar, path: buyruqlar.yol, roadmap: buyruqlar.yol,
   diary: buyruqlar.kundalik, contact: buyruqlar.aloqa, site: buyruqlar.sayt, joke: buyruqlar.hazil,
   date: buyruqlar.sana, hello: buyruqlar.salom, hi: buyruqlar.salom, clear: buyruqlar.tozalash, cls: buyruqlar.tozalash,
-  lang: buyruqlar.til, language: buyruqlar.til, penalty: buyruqlar.penalti, football: buyruqlar.penalti,
+  lang: buyruqlar.til, language: buyruqlar.til, penalty: buyruqlar.penalti, football: buyruqlar.futbol,
   scores: buyruqlar.futbol, natijalar: buyruqlar.futbol, secret: buyruqlar.sir, space: buyruqlar.kosmos,
 });
 

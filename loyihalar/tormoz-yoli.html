@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Braking distance — Sunnatjon Gulboyev">Tormoz yo‘li — Sunnatjon Gulboyev</title>
+  <meta name="description" content="Tormoz yo‘li simulyatori: mashina quruq, ho‘l va muzli yo‘lda necha metrda to‘xtaydi? Fizika va JavaScript.">
+  <meta name="theme-color" content="#0a0612">
+  <!-- Sayt hammada bir xil: to'q binafsha ("kosmik") dizaynda -->
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="Tormoz yo‘li — Sunnatjon Gulboyev">
+  <meta property="og:description" content="Mashina quruq, ho‘l va muzli yo‘lda necha metrda to‘xtaydi? Tezlikni tanlab, sinab ko‘ring.">
+  <meta property="og:url" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/tormoz-yoli.html">
+  <meta property="og:site_name" content="Sunnatjon Gulboyev">
+  <meta property="og:image" content="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/images/og-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sunnatjon-dev.github.io/sunnatjon-profil-sayt/loyihalar/tormoz-yoli.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <!-- Mehmon bosh sahifada inglizchani tanlagan bo'lsa — bu sahifa ham inglizcha ochiladi (js/til.js) -->
+  <script>
+    try {
+      if (localStorage.getItem("til") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("til-kutish");
+        setTimeout(function () { document.documentElement.classList.remove("til-kutish"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=20261218b">
+</head>
+<body>
+
+  <a class="skip" href="#asosiy" data-en="Skip to content">Asosiy qismga o‘tish</a>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+
+  <header class="mast">
+    <div class="mast__bar">
+      <a class="back mono" href="../index.html#loyihalar" data-en="← All projects">← Barcha loyihalar</a>
+      <div class="mast__btns">
+        <span class="mono" data-en="Project #004">Loyiha #004</span>
+        <button class="tool tool--til" type="button" id="til-tugma" aria-label="Switch to English" data-en-aria-label="O‘zbek tiliga o‘tish"><span aria-hidden="true">EN</span></button>
+      </div>
+    </div>
+
+    <h1 class="mast__title case__title display" data-en="Braking distance">Tormoz yo‘li</h1>
+  </header>
+
+  <main class="sheet case sheet--ilova" id="asosiy">
+
+    <!-- ===== Vazifalar: formulalar to'g'ri yozilgach, bu panel o'zi yashirinadi ===== -->
+    <section class="panel c-12" id="t-vazifalar" aria-labelledby="h-vazifa" hidden>
+      <header class="panel__head"><span class="idx">✍</span><h2 id="h-vazifa" data-en="Tasks">Vazifalar</h2><span class="code" id="t-vazifa-son">0 / 3</span></header>
+      <p class="prose" data-en="Open <code>js/tormoz-formula.js</code>, replace <code>null</code> with a formula, save, then refresh this page."><code>js/tormoz-formula.js</code> faylini oching, <code>null</code> o‘rniga formulani yozing, saqlang va bu sahifani yangilang.</p>
+      <ol class="steps">
+        <li id="t-v1"><b data-en="km/h → m/s">km/soat → m/s</b> <code>tezlikMs</code><br><span class="t-holat mono"></span></li>
+        <li id="t-v2"><b data-en="Reaction distance">Reaksiya yo‘li</b> <code>reaksiyaYoli</code><br><span class="t-holat mono"></span></li>
+        <li id="t-v3"><b data-en="Braking distance">Tormoz yo‘li</b> <code>tormozYoli</code><br><span class="t-holat mono"></span></li>
+      </ol>
+    </section>
+
+    <!-- ===== Simulyator (js/tormoz.js) ===== -->
+    <section class="panel c-12" aria-labelledby="h-sim">
+      <header class="panel__head"><span class="idx">01</span><h2 id="h-sim" data-en="Simulator">Simulyator</h2><span class="code" data-en="Cars + physics">Mashina + fizika</span></header>
+      <div class="lab">
+        <div class="lab__stage">
+          <p class="label label--row"><span data-en="When will the car stop?">Mashina qayerda to‘xtaydi?</span><span>s = v · t + v² / (2 · μ · g)</span></p>
+          <div class="lab__canvas t-sahna">
+            <canvas id="t-canvas" role="img" aria-label="Yo‘lda ketayotgan mashina: avval haydovchi xavfni sezadi, keyin tormoz bosadi va to‘xtaydi" data-en-aria-label="A car on a road: first the driver reacts, then brakes and stops"></canvas>
+          </div>
+          <p class="small" data-en="Pick a speed and a road, then press <b>Brake!</b> The car is drawn larger than the scale; the distances follow the formula.">Tezlik va yo‘lni tanlab, <b>Tormoz!</b> tugmasini bosing. Mashina masshtabdan kattaroq chizilgan, masofalar esa formula bo‘yicha.</p>
+        </div>
+
+        <form class="lab__controls" id="t-form">
+          <div class="slider">
+            <span class="slider__top"><label for="t-tezlik" data-en="Speed, v">Tezlik, v</label><output id="t-out-tezlik" for="t-tezlik">60 km/soat</output></span>
+            <input type="range" id="t-tezlik" min="20" max="120" step="5" value="60">
+          </div>
+          <div class="slider">
+            <span class="slider__top"><label for="t-reaksiya" data-en="Reaction time, t">Reaksiya vaqti, t</label><output id="t-out-reaksiya" for="t-reaksiya">1.0 s</output></span>
+            <input type="range" id="t-reaksiya" min="0.5" max="2.5" step="0.1" value="1">
+          </div>
+          <fieldset class="seg">
+            <legend data-en="Road">Yo‘l</legend>
+            <label><input type="radio" name="t-yol" value="quruq" checked><span data-en="Dry">Quruq</span></label>
+            <label><input type="radio" name="t-yol" value="hol"><span data-en="Wet">Ho‘l</span></label>
+            <label><input type="radio" name="t-yol" value="muz"><span data-en="Ice">Muz</span></label>
+          </fieldset>
+          <div class="facts readout">
+            <div><b class="display" id="t-s1">—</b><small data-en="Reaction, m">Reaksiya, m</small></div>
+            <div><b class="display" id="t-s2">—</b><small data-en="Braking, m">Tormoz, m</small></div>
+            <div><b class="display" id="t-jami">—</b><small data-en="Total, m">Jami, m</small></div>
+          </div>
+          <div class="lab__actions">
+            <button class="btn" type="submit" id="t-boshla"><span data-en="Brake!">Tormoz!</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="lab__msg" id="t-msg" role="status"></p>
+        </form>
+
+        <div class="pstat t-solishtir">
+          <p class="label label--row"><span data-en="Same speed, three roads">Bir xil tezlik, uch xil yo‘l</span><span class="t-izoh"><i class="t-r"></i><span data-en="reaction">reaksiya</span><i class="t-t"></i><span data-en="braking">tormoz</span></span></p>
+          <p class="t-qator" id="t-q-quruq"><span class="t-nom"></span><span class="t-chiziq" aria-hidden="true"><i class="t-r"></i><i class="t-t"></i></span><b></b></p>
+          <p class="t-qator" id="t-q-hol"><span class="t-nom"></span><span class="t-chiziq" aria-hidden="true"><i class="t-r"></i><i class="t-t"></i></span><b></b></p>
+          <p class="t-qator" id="t-q-muz"><span class="t-nom"></span><span class="t-chiziq" aria-hidden="true"><i class="t-r"></i><i class="t-t"></i></span><b></b></p>
+        </div>
+      </div>
+      <noscript><p class="small">Simulyator ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+    </section>
+
+    <section class="panel c-8" aria-labelledby="s1">
+      <header class="panel__head"><span class="idx">02</span><h2 id="s1" data-en="How it works">Qanday ishlaydi</h2></header>
+      <ol class="steps">
+        <li data-en="<b>Reaction.</b> Until the driver presses the brake, the car keeps its speed: <code>v · t</code>."><b>Reaksiya.</b> Haydovchi tormozni bosguncha mashina o‘sha tezlikda ketaveradi: <code>v · t</code>.</li>
+        <li data-en="<b>Braking.</b> Friction between the tyres and the road slows the car down: <code>v² / (2 · μ · g)</code>."><b>Tormoz.</b> Shina va yo‘l orasidagi ishqalanish mashinani sekinlashtiradi: <code>v² / (2 · μ · g)</code>.</li>
+        <li data-en="<b>The square matters.</b> Twice the speed means a <b>four times</b> longer braking distance."><b>Kvadratga e’tibor bering.</b> Tezlik 2 marta oshsa, tormoz yo‘li <b>4 marta</b> uzayadi.</li>
+      </ol>
+      <p class="prose" data-en="This is a simplified model: a flat road, all wheels braking equally, and approximate friction values (dry 0.7, wet 0.4, ice 0.1). Don’t use it to judge a safe distance on a real road.">Bu soddalashtirilgan model: yo‘l tekis, hamma g‘ildirak bir xil tormozlaydi, ishqalanish qiymatlari taxminiy (quruq 0.7, ho‘l 0.4, muz 0.1). Haqiqiy yo‘lda xavfsiz masofani bu bilan belgilamang.</p>
+    </section>
+
+    <aside class="panel c-4" aria-labelledby="s-author">
+      <header class="panel__head"><span class="idx">i</span><h2 id="s-author" data-en="Credits">Mualliflik</h2></header>
+      <!-- Formulalar yozib bo'lingach, bu matn yangilanadi -->
+      <p class="small" data-en="Work in progress. The page and animation were made with <b>Claude</b> (an AI); writing the formulas is my task.">Loyiha ustida ish ketyapti. Sahifa va animatsiya <b>Claude</b> (sun’iy intellekt) bilan qilingan, formulalarni yozish — mening vazifam.</p>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <a class="next" href="jonli-futbol.html">
+      <span class="mono small" data-en="Next project">Keyingi loyiha</span>
+      <b class="display" data-en="Live football →">Jonli futbol →</b>
+    </a>
+    <div class="foot__side">
+      <p class="mono">© 2026 Sunnatjon Gulboyev</p>
+    </div>
+  </footer>
+
+  <script src="../js/til.js?v=20261218b" defer></script>
+  <script src="../js/effektlar.js?v=20261218b" defer></script>
+  <script src="../js/tormoz-formula.js?v=20261218b" defer></script>
+  <script src="../js/tormoz.js?v=20261218b" defer></script>
+</body>
+</html>

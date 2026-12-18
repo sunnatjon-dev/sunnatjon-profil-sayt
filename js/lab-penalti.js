@@ -366,6 +366,9 @@
     const r = Math.random();
     p.darvozabon.yon = r < 0.4 ? -1 : r < 0.8 ? 1 : 0;
     xabarYoz(null);
+    // Maydon ekranda to'liq ko'rinmayotgan bo'lsa (masalan, yotqizilgan telefonda) — o'sha yerga olib boramiz
+    const joy = canvas.getBoundingClientRect();
+    if (joy.top < 0 || joy.bottom > window.innerHeight) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
 
     // Animatsiya qayerda to'xtaydi: gol — to'rda, ushladi/ustun — chiziqda, aks holda uchib ketadi
     const natijaTuri = hakam(p.zarba.chiziqda);
@@ -499,7 +502,9 @@
       }
     });
     if (!rekord.zarbalar.length) {
-      s += `<text x="300" y="${(tepa + Y0) / 2}" text-anchor="middle" dominant-baseline="middle" fill="${ranglar.muted}" font-family="JetBrains Mono, monospace" font-size="15">${T("Hali zarba yo‘q — birinchisini tepib ko‘ring!", "No shots yet — take your first one!")}</text>`;
+      const yozuv = (y, matn) => `<text x="300" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="${ranglar.muted}" font-family="JetBrains Mono, monospace" font-size="22">${matn}</text>`;
+      const orta = (tepa + Y0) / 2;                           // ikki qator: ustunlarga tegmaydi, telefonda ham o'qiladi
+      s += yozuv(orta - 16, T("Hali zarba yo‘q.", "No shots yet.")) + yozuv(orta + 16, T("Birinchisini tepib ko‘ring!", "Take your first one!"));
     }
     svg.innerHTML = s;
   }

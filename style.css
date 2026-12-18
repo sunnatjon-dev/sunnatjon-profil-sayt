@@ -1728,3 +1728,43 @@ details[open] > summary.f-qator::after { content: "−"; }
   .f-belgi { display: none; }
   .f-jamoa { font-size: var(--fs-sm); }
 }
+
+
+/* =========================================================
+   16. PENALTI: TELEFONDA QULAYLIK VA FIZIKA BELGILARI
+   ========================================================= */
+/* α, φ, v, m, s — katta harfga aylanmasin: fizikada katta harf boshqa ma'noni bildiradi */
+.slider__top label, .readout small { text-transform: none; }
+
+/* Tik turgan telefonda maydon tepaga "yopishib" turadi — surgichlar va "Zarba!" bosilganda ham to'p ko'rinadi */
+@media (max-width: 680px) and (min-height: 560px) {
+  .lab { display: flex; flex-direction: column; gap: 16px; }
+  .lab__stage { display: contents; }
+  .lab__canvas { position: sticky; top: 0; z-index: 2; flex: none; }
+  .lab__controls { margin-top: 12px; }
+  .pstat { position: relative; z-index: 3; background: var(--panel); }   /* rekordlar maydonning ustidan o'tadi */
+}
+
+
+/* =========================================================
+   17. TORMOZ YO'LI SIMULYATORI (loyihalar/tormoz-yoli.html)
+   ========================================================= */
+#t-vazifalar[hidden] { display: none; }   /* .panel dagi display: flex "hidden"ni bekor qilmasin */
+.steps code { white-space: nowrap; }
+.t-holat { color: var(--muted); font-size: var(--fs-xs); }
+.is-ok .t-holat { color: var(--accent-text); }
+#t-boshla:disabled { opacity: 0.45; cursor: not-allowed; }
+.t-solishtir { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.t-qator { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px; align-items: center; gap: 12px; color: var(--text); font-size: var(--fs-sm); }
+.t-qator b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.t-chiziq { display: flex; height: 12px; background: var(--track); }
+.t-chiziq i { width: 0; transition: width .3s var(--ease); }
+.t-r { background: var(--muted); }
+.t-t { background: var(--accent); }
+.t-izoh { display: inline-flex; align-items: center; gap: 6px; }
+.t-izoh i { width: 10px; height: 10px; }
+.t-izoh .t-t { margin-left: 8px; }
+@media (max-width: 680px) {
+  .t-qator { grid-template-columns: 92px minmax(0, 1fr) 54px; gap: 8px; }
+  .t-sahna { aspect-ratio: 16 / 10; }
+}

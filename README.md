@@ -11,6 +11,7 @@
 - **Bosh qism** — kimligim bir jumlada, “Hozir: …” yozuv effekti, loyihalarga va Telegram’ga tugmalar, GitHub havolasi
 - **Men haqimda** — qisqa tanishuv, hozir nima qilayotganim, shior, qiziqishlar, “dasturlashdagi N-kunim” hisoblagichi (o‘zi yangilanadi) va GitHub’dan **avtomatik** olinadigan haqiqiy raqamlar
 - **Loyihalar** — rasmli kartalar va har biri uchun alohida sahifa: maqsad, qanday ishlaydi, qiyinchiliklar, nimani o‘rgandim
+- **🚗 Tormoz yo‘li** (jarayonda) — mashina quruq, ho‘l va muzli yo‘lda necha metrda to‘xtashini ko‘rsatadigan simulyator
 - **📡 Jonli futbol** — Bundesliga, Chempionlar ligasi va Premyer-liga: natijalar, gollar, jadval; ma’lumot [OpenLigaDB](https://www.openligadb.de) dan (ODbL 1.0)
 - **⚽ Penalti o‘yini** — futbol va fizika: 3D uchish, darvozabon, kuch va aniqlik, Yer / Mars / Oy tortishishi, “💡 Bilasizmi?” fakti, rekordlar va zarbalar xaritasi (brauzerda saqlanadi)
 - **Dasturchi yo‘li** va **Ko‘nikmalar** — foizsiz, halol darajalar: tanishman / o‘rganyapman / rejada
@@ -39,6 +40,7 @@
 | `js/pwa.js` · `sw.js` · `manifest.webmanifest` | Ilova sifatida o‘rnatish va internetsiz ishlash |
 | `js/github.js` | GitHub’dan haqiqiy raqamlar |
 | `js/futbol.js` | Jonli futbol: API’dan ma’lumot olish va ko‘rsatish |
+| `js/tormoz.js` · `js/tormoz-formula.js` | Tormoz yo‘li: chizish va animatsiya · formulalar |
 | `js/lab-penalti.js` | Penalti o‘yini |
 | `js/kundalik.js` · `js/terminal.js` | Kundalik va interaktiv terminal |
 

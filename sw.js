@@ -7,8 +7,8 @@
 //     CSS va JS manzillarida "?v=..." versiya bor — versiya o'zgarsa, bu boshqa fayl hisoblanadi.
 // Muhim o'zgarish qilsangiz, pastdagi KESH nomidagi sanani yangilang — eski xotira tozalanadi.
 
-const KESH = "sunnatjon-20261218";
-const ASOSIY = ["./", "index.html", "loyihalar/fizika-laboratoriyasi.html", "loyihalar/profil-sayti.html", "loyihalar/jonli-futbol.html", "favicon.svg", "manifest.webmanifest"];
+const KESH = "sunnatjon-20261218b";
+const ASOSIY = ["./", "index.html", "loyihalar/fizika-laboratoriyasi.html", "loyihalar/profil-sayti.html", "loyihalar/jonli-futbol.html", "loyihalar/tormoz-yoli.html", "favicon.svg", "manifest.webmanifest"];
 
 // 1) O'rnatilganda — asosiy sahifalarni oldindan saqlab qo'yamiz
 self.addEventListener("install", (e) => {

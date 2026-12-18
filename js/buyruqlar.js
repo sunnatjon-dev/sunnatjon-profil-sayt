@@ -40,6 +40,7 @@
     { guruh: T("Amallar", "Actions"), belgi: "⤓", nom: T("Saytni ilova qilib o‘rnatish", "Install as an app"), soz: "install o'rnatish ilova app pwa", korinsin: () => typeof ornatishMumkin === "function" && ornatishMumkin(), qil: () => ilovaniOrnat() },
     { guruh: T("Amallar", "Actions"), belgi: "😄", nom: T("Dasturchilar hazili", "A programmer joke"), soz: "hazil joke kulgi", qil: () => { bor("#terminal"); bajar(T("hazil", "joke")); } },
 
+    { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#004", nom: T("Tormoz yo‘li — simulyator", "Braking distance — simulator"), soz: "tormoz mashina avto car braking brake fizika physics simulyator", qil: () => (location.href = "loyihalar/tormoz-yoli.html") },
     { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#003", nom: T("Jonli futbol — natijalar va jadval", "Live football — results and table"), soz: "futbol football soccer natija scores jadval table bundesliga liga league champions premier api", qil: () => (location.href = "loyihalar/jonli-futbol.html") },
     { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#002", nom: T("Penalti o‘yini — batafsil", "Penalty game — case study"), soz: "penalti penalty futbol fizika lab batafsil case", qil: () => (location.href = "loyihalar/fizika-laboratoriyasi.html") },
     { guruh: T("Loyiha sahifalari", "Project pages"), belgi: "#001", nom: T("Profil sayti — batafsil", "This website — case study"), soz: "sayt profil batafsil case", qil: () => (location.href = "loyihalar/profil-sayti.html") },
