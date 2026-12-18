@@ -43,7 +43,7 @@
 
   // ----- 2. Chizish -----
   let olcham = { w: 0, h: 0 };
-  let yurish = null;              // { n, x, tugadi, tez } — ketayotgan yoki tugagan sinov
+  let yurish = null;              // { n, x, yol, haydash, tugadi, tez } — ketayotgan yoki tugagan sinov
   let kadrId = 0;
   const tanlangan = () => document.querySelector('input[name="t-yol"]:checked').value;
   const metr = (m) => (m < 10 ? m.toFixed(1) : String(Math.round(m)));
@@ -86,6 +86,15 @@
     ctx.strokeStyle = rang.ink; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, yer); ctx.lineTo(w, yer); ctx.stroke();
 
+    // Yo'l chiziqlari: mashina ketayotganda orqaga suriladi
+    ctx.save();
+    ctx.globalAlpha = 0.45;
+    ctx.strokeStyle = rang.ink; ctx.lineWidth = 2;
+    ctx.setLineDash([24, 24]);
+    ctx.lineDashOffset = yurish ? (yurish.yol * K) % 48 : 0;
+    ctx.beginPath(); ctx.moveTo(0, yer + h * 0.09); ctx.lineTo(w, yer + h * 0.09); ctx.stroke();
+    ctx.restore();
+
     // Masshtab: 5 tadan ko'p bo'lmagan belgi
     const qadam = [5, 10, 20, 50, 100, 200, 500].find((q) => uzunlik / q <= 5) || 1000;
     ctx.font = "11px 'JetBrains Mono', monospace";
@@ -110,7 +119,7 @@
     ctx.textAlign = "left"; ctx.fillStyle = rang.muted;
     ctx.fillText(`μ = ${YOLLAR[yol].mu}`, 12, 12);
     if (yurish && !yurish.tugadi) {
-      ctx.fillText(tormozda ? T("TORMOZ!", "BRAKING!") : T("Haydovchi endi sezyapti…", "The driver is reacting…"), 12, 28);
+      ctx.fillText(yurish.haydash ? T("Mashina ketyapti…", "The car is moving…") : tormozda ? T("TORMOZ!", "BRAKING!") : T("Haydovchi endi sezyapti…", "The driver is reacting…"), 12, 28);
       if (yurish.tez > 1.05) { ctx.textAlign = "right"; ctx.fillText(T(`tezlashtirilgan ×${yurish.tez.toFixed(1)}`, `sped up ×${yurish.tez.toFixed(1)}`), w - 12, 12); }
     }
     if (yurish?.tugadi) {
@@ -153,62 +162,88 @@
     const soni = n ? Math.max(1, Math.round(n.jami / MASHINA_UZUNLIGI)) : 0;
     $("t-msg").textContent = n
       ? T(`🚗 ${metr(n.jami)} metrda to‘xtadi — taxminan ${soni} ta mashina uzunligi.`, `🚗 Stopped after ${metr(n.jami)} metres — about ${soni} car lengths.`)
+      : yurish?.haydash ? T("Mashina ketyapti. To‘xtatish uchun “To‘xtatish” tugmasini bosing.", "The car is moving. Press “Stop” to stop it.")
       : hisobla(tanlangan()) ? "" : T("Hisoblab bo‘lmadi — js/tormoz-formula.js faylini tekshiring.", "Couldn’t calculate — check js/tormoz-formula.js.");
   }
 
 
   // ----- 4. Animatsiya -----
-  // Takrorlash: mashina to'xtagach, biroz kutib, yana boshidan yuradi.
-  // Faqat maydon ekranda ko'rinib turganda; animatsiyani o'chirganlar uchun ishlamaydi.
-  const KUTISH = 2500;            // natijani o'qib olish uchun, millisekund
-  let takror = !harakatKam, korinadi = false, taymer = 0;
-  function rejala(ms) {
-    clearTimeout(taymer);
-    if (takror && korinadi) taymer = setTimeout(() => { if (korinadi) boshla(true); }, ms);
+  // Mashinani faqat tugmalar boshqaradi:
+  //   "Tormoz!"    — mashina yura boshlaydi va to'xtatilmaguncha ketaveradi;
+  //   "To'xtatish" — haydovchi xavfni sezadi (reaksiya), tormozlaydi va mashina to'xtaydi.
+  const toxtatTugma = $("t-toxtat");
+  const tormozVaqti = (n) => (n.v > 0 ? (2 * n.s2) / n.v : 0);       // tekis sekinlashishda o'rtacha tezlik = v / 2
+  const tezlashish = (n) => Math.max(1, (n.t + tormozVaqti(n)) / 6); // muzda uzoq kutmaslik uchun ko'pi bilan 6 soniya
+
+  function holat() {              // "To'xtatish" faqat mashina ketayotganda bosiladi
+    toxtatTugma.disabled = !yurish?.haydash;
+    xabar();
   }
 
   function tozala() {
+    const n = hisobla(tanlangan());
+    yozuvlar();
+    if (yurish?.haydash && n) {   // yurib ketayotganda surgich qimirlasa — yangi qiymat bilan ketaveradi
+      yurish.n = n;
+      yurish.tez = tezlashish(n);
+      return;
+    }
     cancelAnimationFrame(kadrId);
     yurish = null;
-    yozuvlar(); xabar(); chiz();
-    rejala(900);                  // surgich qimirlasa — yangi qiymat bilan yana yuradi
+    holat(); chiz();
   }
 
-  function boshla(ozi = false) {
-    const n = hisobla(tanlangan());
-    if (!n) return;
-    clearTimeout(taymer);
+  // Har kadrda qadam(dt) chaqiriladi; u false qaytarsa, animatsiya tugaydi
+  function aylantir(qadam) {
     cancelAnimationFrame(kadrId);
-    const tormozVaqti = n.v > 0 ? (2 * n.s2) / n.v : 0;              // tekis sekinlashishda o'rtacha tezlik = v / 2
-    const jamiVaqt = n.t + tormozVaqti;
-    const tez = Math.max(1, jamiVaqt / 6);                           // muzda uzoq kutmaslik uchun ko'pi bilan 6 soniya
-    yurish = { n, x: 0, tugadi: false, tez };
-    if (!ozi) xabar();            // o'zi takrorlanganda yozuv o'chib-yonmasin
-
-    const joy = canvas.getBoundingClientRect();
-    if (!ozi && (joy.top < 0 || joy.bottom > window.innerHeight)) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
-
-    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); rejala(KUTISH); };
-    if (harakatKam) { tugat(); return; }
-    let vaqt = 0, oldingi = performance.now();
+    let oldingi = performance.now();
     const kadr = (hozir) => {
-      vaqt += Math.max(0, Math.min(0.05, (hozir - oldingi) / 1000)) * tez;
+      const dt = Math.max(0, Math.min(0.05, (hozir - oldingi) / 1000)) * yurish.tez;
       oldingi = hozir;
-      if (vaqt >= jamiVaqt) { tugat(); return; }
-      if (vaqt < n.t) yurish.x = n.s1 * (vaqt / n.t);                // reaksiya: tezlik o'zgarmaydi
-      else {
-        const q = 1 - (vaqt - n.t) / tormozVaqti;                    // tormoz: 1 dan 0 gacha kamayadi
-        yurish.x = n.s1 + n.s2 * (1 - q * q);
-      }
+      if (qadam(dt) === false) return;
       chiz();
       kadrId = requestAnimationFrame(kadr);
     };
     kadrId = requestAnimationFrame(kadr);
   }
 
-  $("t-form").addEventListener("submit", (e) => { e.preventDefault(); boshla(); });
+  function yurgiz() {
+    const n = hisobla(tanlangan());
+    if (!n || yurish?.haydash) return;
+    yurish = { n, x: 0, yol: 0, haydash: true, tugadi: false, tez: tezlashish(n) };
+    holat(); chiz();
+
+    const joy = canvas.getBoundingClientRect();
+    if (joy.top < 0 || joy.bottom > window.innerHeight) canvas.scrollIntoView({ behavior: harakatKam ? "auto" : "smooth", block: "nearest" });
+
+    if (!harakatKam) aylantir((dt) => { yurish.yol += yurish.n.v * dt; });   // mashina joyida, yo'l orqaga suriladi
+  }
+
+  function toxtat() {
+    if (!yurish?.haydash) return;
+    yurish.haydash = false;
+    const { n } = yurish, tv = tormozVaqti(n);
+    if (document.activeElement === toxtatTugma) $("t-boshla").focus({ preventScroll: true });
+    holat();
+
+    const tugat = () => { yurish.x = n.jami; yurish.tugadi = true; xabar(); chiz(); return false; };
+    if (harakatKam) { cancelAnimationFrame(kadrId); tugat(); return; }
+    let vaqt = 0;
+    aylantir((dt) => {
+      vaqt += dt;
+      if (vaqt >= n.t + tv) return tugat();
+      if (vaqt < n.t) yurish.x = n.s1 * (vaqt / n.t);                // reaksiya: tezlik o'zgarmaydi
+      else {
+        const q = 1 - (vaqt - n.t) / tv;                             // tormoz: 1 dan 0 gacha kamayadi
+        yurish.x = n.s1 + n.s2 * (1 - q * q);
+      }
+    });
+  }
+
+  $("t-form").addEventListener("submit", (e) => { e.preventDefault(); yurgiz(); });
   $("t-form").addEventListener("input", tozala);
-  document.addEventListener("til:almashdi", () => { yozuvlar(); xabar(); takrorYoz(); chiz(); });
+  toxtatTugma.addEventListener("click", toxtat);
+  document.addEventListener("til:almashdi", () => { yozuvlar(); xabar(); chiz(); });
 
   new ResizeObserver(() => {
     const dpr = window.devicePixelRatio || 1, quti = canvas.getBoundingClientRect();
@@ -221,23 +256,4 @@
 
   tozala();
   document.fonts?.ready.then(chiz);
-
-  // Maydon ekranga kirganda mashina o'zi yuradi, chiqib ketsa — keyingi safar yurmaydi
-  new IntersectionObserver(([e]) => {
-    korinadi = e.isIntersecting;
-    if (!korinadi) clearTimeout(taymer);
-    else if (!yurish || yurish.tugadi) rejala(600);
-  }, { threshold: 0.5 }).observe(canvas);
-
-  // "To'xtatish" / "Takrorlash" tugmasi
-  const takrorTugma = $("t-takror");
-  const takrorYoz = () => (takrorTugma.textContent = takror ? T("To‘xtatish", "Stop") : T("Takrorlash", "Repeat"));
-  takrorTugma.hidden = harakatKam;
-  takrorTugma.addEventListener("click", () => {
-    takror = !takror;
-    takrorYoz();
-    if (takror) boshla(true);
-    else tozala();
-  });
-  takrorYoz();
 })();

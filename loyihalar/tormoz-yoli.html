@@ -35,7 +35,7 @@
   </script>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20261218c">
+  <link rel="stylesheet" href="../style.css?v=20261218d">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
           <div class="lab__canvas t-sahna">
             <canvas id="t-canvas" role="img" aria-label="Yo‘lda ketayotgan mashina: avval haydovchi xavfni sezadi, keyin tormoz bosadi va to‘xtaydi" data-en-aria-label="A car on a road: first the driver reacts, then brakes and stops"></canvas>
           </div>
-          <p class="small" data-en="Pick a speed and a road, then press <b>Brake!</b> The car is drawn larger than the scale; the distances follow the formula.">Tezlik va yo‘lni tanlab, <b>Tormoz!</b> tugmasini bosing. Mashina masshtabdan kattaroq chizilgan, masofalar esa formula bo‘yicha.</p>
+          <p class="small" data-en="Pick a speed and a road, then press <b>Brake!</b> and the car drives off. Press <b>Stop</b> to see how far it takes to stop. The car is drawn larger than the scale; the distances follow the formula.">Tezlik va yo‘lni tanlab, <b>Tormoz!</b> tugmasini bosing — mashina yuradi. <b>To‘xtatish</b>ni bossangiz, necha metrda to‘xtashini ko‘rasiz. Mashina masshtabdan kattaroq chizilgan, masofalar esa formula bo‘yicha.</p>
         </div>
 
         <form class="lab__controls" id="t-form">
@@ -92,7 +92,7 @@
             <button class="btn" type="submit" id="t-boshla"><span data-en="Brake!">Tormoz!</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="btn btn--ghost" type="button" id="t-takror" hidden>To‘xtatish</button>
+            <button class="btn btn--ghost" type="button" id="t-toxtat" data-en="Stop" disabled>To‘xtatish</button>
           </div>
           <p class="lab__msg" id="t-msg" role="status"></p>
         </form>
@@ -134,9 +134,9 @@
     </div>
   </footer>
 
-  <script src="../js/til.js?v=20261218c" defer></script>
-  <script src="../js/effektlar.js?v=20261218c" defer></script>
-  <script src="../js/tormoz-formula.js?v=20261218c" defer></script>
-  <script src="../js/tormoz.js?v=20261218c" defer></script>
+  <script src="../js/til.js?v=20261218d" defer></script>
+  <script src="../js/effektlar.js?v=20261218d" defer></script>
+  <script src="../js/tormoz-formula.js?v=20261218d" defer></script>
+  <script src="../js/tormoz.js?v=20261218d" defer></script>
 </body>
 </html>

@@ -1753,7 +1753,7 @@ details[open] > summary.f-qator::after { content: "−"; }
 .btn[hidden] { display: none; }
 #t-form .lab__actions { flex-wrap: wrap; }          /* tor ustunda ikkinchi tugma pastga tushadi */
 #t-form .lab__actions .btn { flex: 1 1 auto !important; }
-#t-boshla:disabled { opacity: 0.45; cursor: not-allowed; }
+#t-boshla:disabled, #t-toxtat:disabled { opacity: 0.45; cursor: not-allowed; }
 .t-solishtir { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .t-qator { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px; align-items: center; gap: 12px; color: var(--text); font-size: var(--fs-sm); }
 .t-qator b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
